@@ -17,6 +17,7 @@ const FEATURED_SERVICES = [
     title: "Panel Upgrades",
     desc: "200-amp service upgrades done right. Protect your home with a modern electrical panel.",
     href: "/services#panel-upgrades",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop",
     accent: false,
   },
   {
@@ -24,6 +25,7 @@ const FEATURED_SERVICES = [
     title: "24/7 Emergency",
     desc: "Electrical emergency? We respond fast — day or night, weekends included.",
     href: "/services#emergency",
+    image: "https://images.unsplash.com/photo-1545259741-2ea3ebf61fa3?w=600&q=80&auto=format&fit=crop",
     accent: true,
   },
   {
@@ -31,6 +33,7 @@ const FEATURED_SERVICES = [
     title: "Home Rewiring",
     desc: "Full rewires for older homes. Knob-and-tube, aluminum wiring replaced safely.",
     href: "/services#rewiring",
+    image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80&auto=format&fit=crop",
     accent: false,
   },
   {
@@ -38,6 +41,7 @@ const FEATURED_SERVICES = [
     title: "EV Charger Install",
     desc: "Level 2 EV charging stations wired and permitted. Charge your car overnight at home.",
     href: "/services#ev-charger",
+    image: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80&auto=format&fit=crop",
     accent: false,
   },
   {
@@ -45,6 +49,7 @@ const FEATURED_SERVICES = [
     title: "Generator Hookup",
     desc: "Oklahoma weather demands backup power. We install and wire standby generators.",
     href: "/services#generator",
+    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80&auto=format&fit=crop",
     accent: false,
   },
   {
@@ -52,37 +57,38 @@ const FEATURED_SERVICES = [
     title: "Residential Services",
     desc: "All things residential — from outlet installation to brand-new home wiring.",
     href: "/services#residential",
+    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80&auto=format&fit=crop",
     accent: false,
   },
 ];
 
 export function ServiceHighlights() {
   return (
-    <section className="py-24 bg-navy-900 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-40 bg-navy-900 relative">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-4">
+          <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-5">
             <div className="w-8 h-px bg-electric-500" />
             What We Do
             <div className="w-8 h-px bg-electric-500" />
           </div>
-          <h2 className="text-4xl lg:text-5xl font-black text-white mb-4">
+          <h2 className="text-5xl lg:text-6xl font-black text-white mb-6">
             Electrical Services Done Right
           </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            From simple repairs to complete rewires — we handle every electrical job with the
-            same care, precision, and professional guarantee.
+          <p className="text-slate-400 text-xl max-w-2xl mx-auto leading-relaxed">
+            From simple repairs to complete rewires — we handle every electrical job with
+            care, precision, and a professional guarantee.
           </p>
         </motion.div>
 
         {/* Service grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {FEATURED_SERVICES.map((service, i) => {
             const Icon = ICON_MAP[service.icon] || Zap;
             return (
@@ -95,26 +101,42 @@ export function ServiceHighlights() {
               >
                 <Link
                   href={service.href}
-                  className={`group block p-8 rounded-2xl border transition-all duration-300 card-glow h-full ${
+                  className={`group block rounded-3xl border overflow-hidden transition-all duration-300 card-glow h-full ${
                     service.accent
-                      ? "bg-electric-500/10 border-electric-500/40 hover:border-electric-500"
-                      : "bg-navy-800/50 border-white/10 hover:border-electric-500/40"
+                      ? "border-electric-500/40 hover:border-electric-500"
+                      : "border-white/8 hover:border-electric-500/30"
                   }`}
                 >
-                  <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-colors ${
-                    service.accent
-                      ? "bg-electric-500/20 group-hover:bg-electric-500/30"
-                      : "bg-electric-500/10 group-hover:bg-electric-500/20"
-                  }`}>
-                    <Icon className="w-7 h-7 text-electric-500" />
+                  {/* Photo */}
+                  <div className="relative h-52 overflow-hidden">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    <div className={`absolute top-4 left-4 w-12 h-12 rounded-xl flex items-center justify-center ${
+                      service.accent ? "bg-electric-500" : "bg-black/60 backdrop-blur-sm border border-white/20"
+                    }`}>
+                      <Icon className={`w-6 h-6 ${service.accent ? "text-black" : "text-electric-500"}`} />
+                    </div>
+                    {service.accent && (
+                      <div className="absolute top-4 right-4 bg-electric-500 text-black text-xs font-black px-3 py-1 rounded-full">
+                        24/7
+                      </div>
+                    )}
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-electric-400 transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-slate-400 text-sm leading-relaxed mb-4">{service.desc}</p>
-                  <div className="flex items-center gap-1 text-electric-500 text-sm font-semibold">
-                    Learn More
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+
+                  {/* Content */}
+                  <div className={`p-8 ${service.accent ? "bg-electric-500/8" : "bg-navy-800/80"}`}>
+                    <h3 className="text-xl font-black text-white mb-3 group-hover:text-electric-400 transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-slate-400 text-sm leading-relaxed mb-5">{service.desc}</p>
+                    <div className="flex items-center gap-1 text-electric-500 text-sm font-bold">
+                      Learn More
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
                   </div>
                 </Link>
               </motion.div>
@@ -122,17 +144,17 @@ export function ServiceHighlights() {
           })}
         </div>
 
-        {/* View all CTA */}
+        {/* CTA */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="text-center mt-12"
+          className="text-center mt-16"
         >
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/20 hover:border-electric-500/50 text-white font-bold px-8 py-4 rounded-2xl transition-all duration-200"
+            className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 hover:border-electric-500/50 text-white font-bold px-10 py-5 rounded-2xl transition-all duration-200 text-lg"
           >
             View All Services
             <ArrowRight className="w-5 h-5" />
