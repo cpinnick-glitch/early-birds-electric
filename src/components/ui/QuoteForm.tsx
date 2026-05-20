@@ -1,0 +1,290 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowRight, ArrowLeft, CheckCircle2, Loader2, Phone } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const SERVICES = [
+  "Panel Upgrade / Replacement",
+  "Home Rewiring",
+  "EV Charger Installation",
+  "Generator Hookup",
+  "Electrical Repairs",
+  "Lighting Installation",
+  "New Construction Wiring",
+  "Commercial Electrical",
+  "Emergency Service",
+  "Troubleshooting",
+  "Other",
+];
+
+const URGENCIES = [
+  { value: "emergency", label: "Emergency — ASAP", desc: "Safety issue or no power" },
+  { value: "soon", label: "Within a week", desc: "Needs attention soon" },
+  { value: "flexible", label: "Within a month", desc: "Planning ahead" },
+  { value: "quote", label: "Just getting a quote", desc: "No rush, comparing options" },
+];
+
+type FormData = {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  address: string;
+  city: string;
+  service: string;
+  urgency: string;
+  description: string;
+};
+
+const EMPTY: FormData = {
+  firstName: "", lastName: "", phone: "", email: "",
+  address: "", city: "", service: "", urgency: "", description: "",
+};
+
+const STEPS = ["Contact Info", "Service Details", "Project Description", "Review"];
+
+export function QuoteForm() {
+  const [step, setStep] = useState(0);
+  const [form, setForm] = useState<FormData>(EMPTY);
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const update = (field: keyof FormData, value: string) =>
+    setForm((prev) => ({ ...prev, [field]: value }));
+
+  const handleSubmit = () => {
+    setLoading(true);
+    setTimeout(() => { setLoading(false); setSubmitted(true); }, 1500);
+  };
+
+  if (submitted) {
+    return (
+      <div className="text-center py-8">
+        <CheckCircle2 className="w-20 h-20 text-electric-500 mx-auto mb-6" />
+        <h2 className="text-3xl font-black text-white mb-3">Request Received!</h2>
+        <p className="text-slate-400 mb-6">
+          Thanks, {form.firstName}! We'll reach out to{" "}
+          <span className="text-white">{form.phone}</span> within one business hour.
+        </p>
+        <p className="text-slate-500 text-sm mb-8">
+          For urgent issues, call us directly:
+        </p>
+        <a
+          href="tel:(405) 615-8414"
+          className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black px-8 py-4 rounded-2xl transition-all"
+        >
+          <Phone className="w-5 h-5" />
+          (405) 615-8414
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      {/* Progress bar */}
+      <div className="flex gap-2 mb-8">
+        {STEPS.map((s, i) => (
+          <div key={s} className="flex-1">
+            <div
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i <= step ? "bg-electric-500" : "bg-white/10"
+              }`}
+            />
+            <div className={`text-xs mt-1.5 font-medium hidden sm:block ${i <= step ? "text-electric-400" : "text-slate-600"}`}>
+              {s}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <AnimatePresence mode="wait">
+        {/* Step 0: Contact info */}
+        {step === 0 && (
+          <motion.div key="step0" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+            <h2 className="text-2xl font-black text-white mb-6">Your Contact Info</h2>
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-400 mb-2">First Name *</label>
+                  <input
+                    type="text" required value={form.firstName}
+                    onChange={(e) => update("firstName", e.target.value)}
+                    className="w-full bg-navy-900/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+                    placeholder="John"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-400 mb-2">Last Name *</label>
+                  <input
+                    type="text" required value={form.lastName}
+                    onChange={(e) => update("lastName", e.target.value)}
+                    className="w-full bg-navy-900/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+                    placeholder="Smith"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-400 mb-2">Phone Number *</label>
+                <input
+                  type="tel" required value={form.phone}
+                  onChange={(e) => update("phone", e.target.value)}
+                  className="w-full bg-navy-900/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+                  placeholder="(405) 555-0000"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-400 mb-2">Email</label>
+                <input
+                  type="email" value={form.email}
+                  onChange={(e) => update("email", e.target.value)}
+                  className="w-full bg-navy-900/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+                  placeholder="john@example.com"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-400 mb-2">Address</label>
+                  <input
+                    type="text" value={form.address}
+                    onChange={(e) => update("address", e.target.value)}
+                    className="w-full bg-navy-900/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+                    placeholder="123 Main St"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-400 mb-2">City *</label>
+                  <input
+                    type="text" required value={form.city}
+                    onChange={(e) => update("city", e.target.value)}
+                    className="w-full bg-navy-900/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+                    placeholder="Oklahoma City"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Step 1: Service */}
+        {step === 1 && (
+          <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+            <h2 className="text-2xl font-black text-white mb-6">What Do You Need?</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {SERVICES.map((s) => (
+                <button
+                  key={s} type="button"
+                  onClick={() => update("service", s)}
+                  className={`text-left px-4 py-3 rounded-xl border text-sm font-medium transition-all ${
+                    form.service === s
+                      ? "bg-electric-500/20 border-electric-500 text-electric-400"
+                      : "bg-navy-900/60 border-white/10 text-slate-300 hover:border-electric-500/40"
+                  }`}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {/* Step 2: Urgency + description */}
+        {step === 2 && (
+          <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+            <h2 className="text-2xl font-black text-white mb-6">How Urgent Is This?</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+              {URGENCIES.map((u) => (
+                <button
+                  key={u.value} type="button"
+                  onClick={() => update("urgency", u.value)}
+                  className={`text-left px-4 py-4 rounded-xl border transition-all ${
+                    form.urgency === u.value
+                      ? "bg-electric-500/20 border-electric-500"
+                      : "bg-navy-900/60 border-white/10 hover:border-electric-500/40"
+                  }`}
+                >
+                  <div className={`font-bold text-sm ${form.urgency === u.value ? "text-electric-400" : "text-white"}`}>
+                    {u.label}
+                  </div>
+                  <div className="text-slate-500 text-xs mt-0.5">{u.desc}</div>
+                </button>
+              ))}
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-400 mb-2">
+                Describe Your Project *
+              </label>
+              <textarea
+                required rows={5} value={form.description}
+                onChange={(e) => update("description", e.target.value)}
+                className="w-full bg-navy-900/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600 resize-none"
+                placeholder="Tell us what's going on — as much detail as you can share..."
+              />
+            </div>
+          </motion.div>
+        )}
+
+        {/* Step 3: Review */}
+        {step === 3 && (
+          <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+            <h2 className="text-2xl font-black text-white mb-6">Review Your Request</h2>
+            <div className="bg-navy-900/60 border border-white/10 rounded-2xl p-6 space-y-4 mb-6">
+              {[
+                ["Name", `${form.firstName} ${form.lastName}`],
+                ["Phone", form.phone],
+                ["Email", form.email || "—"],
+                ["City", form.city],
+                ["Service", form.service],
+                ["Urgency", URGENCIES.find((u) => u.value === form.urgency)?.label || "—"],
+                ["Description", form.description],
+              ].map(([label, value]) => (
+                <div key={label} className="flex gap-4">
+                  <span className="text-slate-500 text-sm w-24 flex-shrink-0">{label}</span>
+                  <span className="text-slate-200 text-sm">{value}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-slate-500 text-xs mb-6">
+              By submitting, you agree to be contacted by Early Birds Electric at the number provided.
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Navigation buttons */}
+      <div className="flex justify-between mt-8 gap-4">
+        {step > 0 ? (
+          <button
+            type="button"
+            onClick={() => setStep((s) => s - 1)}
+            className="flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold rounded-xl transition-all text-sm"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back
+          </button>
+        ) : <div />}
+
+        {step < 3 ? (
+          <button
+            type="button"
+            onClick={() => setStep((s) => s + 1)}
+            className="flex items-center gap-2 px-8 py-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black rounded-xl transition-all text-sm hover:shadow-lg hover:shadow-electric-500/30"
+          >
+            Continue
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={handleSubmit}
+            disabled={loading}
+            className="flex items-center gap-2 px-8 py-3 bg-electric-500 hover:bg-electric-400 disabled:opacity-60 text-navy-900 font-black rounded-xl transition-all text-sm hover:shadow-lg hover:shadow-electric-500/30"
+          >
+            {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Submitting...</> : <>Submit Request <CheckCircle2 className="w-4 h-4" /></>}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

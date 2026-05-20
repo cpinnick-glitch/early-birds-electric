@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy-950: #060d1a;
+  --color-navy-900: #0a1628;
+  --color-navy-800: #0f2040;
+  --color-navy-700: #153058;
+  --color-navy-600: #1a4070;
+  --color-electric-400: #fde047;
+  --color-electric-500: #f5c800;
+  --color-electric-600: #d4a800;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --background: #0a1628;
+  --foreground: #f8fafc;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px rgba(245,200,0,0.3), 0 0 40px rgba(245,200,0,0.1); }
+  to   { box-shadow: 0 0 40px rgba(245,200,0,0.6), 0 0 80px rgba(245,200,0,0.2); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-20px); }
+}
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shine {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
+}
+@keyframes flicker {
+  0%,95%,100% { opacity: 1; }
+  96%          { opacity: 0.8; }
+  97%          { opacity: 1; }
+  98%          { opacity: 0.6; }
+}
+
+* { box-sizing: border-box; padding: 0; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a1628; }
+::-webkit-scrollbar-thumb { background: #f5c800; border-radius: 4px; }
+
+.electric-grid {
+  background-image:
+    linear-gradient(rgba(245,200,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,200,0,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.glow-text {
+  text-shadow: 0 0 20px rgba(245,200,0,0.5), 0 0 40px rgba(245,200,0,0.3);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #f5c800 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-glow:hover {
+  box-shadow: 0 0 30px rgba(245,200,0,0.15), 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.electric-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f5c800, #f97316, transparent);
+}
+
+*:focus-visible {
+  outline: 2px solid #f5c800;
+  outline-offset: 2px;
+}

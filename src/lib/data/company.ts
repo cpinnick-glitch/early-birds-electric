@@ -1,0 +1,30 @@
+export const COMPANY = {
+  name: "Early Birds Electric",
+  legalName: "Early Birds Electric, LLC",
+  tagline: "Oklahoma's Trusted Electricians",
+  phone: "(405) 615-8414",
+  email: "earlybirdselectric@gmail.com",
+  address: {
+    street: "16409 Shelby St",
+    city: "Choctaw",
+    state: "OK",
+    zip: "73020",
+    full: "16409 Shelby St, Choctaw, OK 73020",
+  },
+  hours: {
+    weekdays: "Mon – Fri: 7:00 AM – 6:00 PM",
+    weekends: "Sat – Sun: Emergency Service Only",
+    emergency: "24/7 Emergency Available",
+  },
+  social: {
+    facebook: "https://www.facebook.com/earlybirdselectric/",
+  },
+  license: "OK License #092897 / CON-008428",
+  founded: "2013",
+  yearsInBusiness: 12,
+  bbbRating: "A+",
+  buildZoomScore: 99,
+  rating: 4.9,
+  reviewCount: 47,
+  projectsCompleted: 500,
+};
