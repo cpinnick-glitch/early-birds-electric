@@ -80,9 +80,9 @@ export function Hero() {
           >
             <a
               href={`tel:${COMPANY.phone}`}
-              className="group inline-flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-lg sm:text-xl px-7 sm:px-10 py-5 sm:py-6 rounded-2xl transition-all duration-200 hover:shadow-2xl hover:shadow-electric-500/40 active:scale-95 whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-sm sm:text-base px-6 sm:px-8 py-4 sm:py-5 rounded-2xl transition-all duration-200 hover:shadow-2xl hover:shadow-electric-500/40 active:scale-95 whitespace-nowrap"
             >
-              <Phone className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
+              <Phone className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
               {COMPANY.phone}
             </a>
             <Link
