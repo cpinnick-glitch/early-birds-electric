@@ -70,17 +70,17 @@ export function Hero() {
           >
             <a
               href={`tel:${COMPANY.phone}`}
-              className="group inline-flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-xl px-10 py-6 rounded-2xl transition-all duration-200 hover:shadow-2xl hover:shadow-electric-500/40 active:scale-95"
+              className="group inline-flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-lg sm:text-xl px-7 sm:px-10 py-5 sm:py-6 rounded-2xl transition-all duration-200 hover:shadow-2xl hover:shadow-electric-500/40 active:scale-95 whitespace-nowrap"
             >
-              <Phone className="w-6 h-6" />
+              <Phone className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
               {COMPANY.phone}
             </a>
             <Link
               href="/quote"
-              className="group inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold text-xl px-10 py-6 rounded-2xl transition-all duration-200 hover:border-electric-500/50 active:scale-95 backdrop-blur-sm"
+              className="group inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold text-lg sm:text-xl px-7 sm:px-10 py-5 sm:py-6 rounded-2xl transition-all duration-200 hover:border-electric-500/50 active:scale-95 backdrop-blur-sm whitespace-nowrap"
             >
               Get Virtual Estimate
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform flex-shrink-0" />
             </Link>
           </motion.div>
 

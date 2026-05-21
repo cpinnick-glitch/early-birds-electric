@@ -19,14 +19,16 @@ const FEATURED_SERVICES = [
     href: "/services#panel-upgrades",
     image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop",
     accent: false,
+    fullWidth: false,
   },
   {
     icon: "AlertTriangle",
     title: "24/7 Emergency",
     desc: "Electrical emergency? We respond fast — day or night, weekends included.",
     href: "/services#emergency",
-    image: "https://images.unsplash.com/photo-1545259741-2ea3ebf61fa3?w=600&q=80&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&q=80&auto=format&fit=crop",
     accent: true,
+    fullWidth: false,
   },
   {
     icon: "Cable",
@@ -35,6 +37,7 @@ const FEATURED_SERVICES = [
     href: "/services#rewiring",
     image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80&auto=format&fit=crop",
     accent: false,
+    fullWidth: false,
   },
   {
     icon: "Car",
@@ -43,22 +46,34 @@ const FEATURED_SERVICES = [
     href: "/services#ev-charger",
     image: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80&auto=format&fit=crop",
     accent: false,
+    fullWidth: false,
   },
   {
     icon: "Zap",
     title: "Generator Hookup",
     desc: "Oklahoma weather demands backup power. We install and wire standby generators.",
     href: "/services#generator",
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80&auto=format&fit=crop",
     accent: false,
+    fullWidth: false,
   },
   {
     icon: "Home",
     title: "Residential Services",
     desc: "All things residential — from outlet installation to brand-new home wiring.",
     href: "/services#residential",
-    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80&auto=format&fit=crop",
     accent: false,
+    fullWidth: false,
+  },
+  {
+    icon: "Building2",
+    title: "Commercial Electrical",
+    desc: "Office buildouts, retail spaces, warehouses, and restaurants — our licensed electricians handle commercial jobs of any size across the OKC metro.",
+    href: "/services#commercial",
+    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=80&auto=format&fit=crop",
+    accent: false,
+    fullWidth: true,
   },
 ];
 
@@ -98,6 +113,7 @@ export function ServiceHighlights() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
+                className={service.fullWidth ? "sm:col-span-2 lg:col-span-3" : ""}
               >
                 <Link
                   href={service.href}
@@ -108,7 +124,7 @@ export function ServiceHighlights() {
                   }`}
                 >
                   {/* Photo */}
-                  <div className="relative h-52 overflow-hidden">
+                  <div className={`relative overflow-hidden ${service.fullWidth ? "h-72 lg:h-80" : "h-52"}`}>
                     <img
                       src={service.image}
                       alt={service.title}
@@ -125,19 +141,33 @@ export function ServiceHighlights() {
                         24/7
                       </div>
                     )}
+                    {service.fullWidth && (
+                      <div className="absolute bottom-6 left-8 right-8 lg:right-auto lg:max-w-xl">
+                        <h3 className="text-3xl lg:text-4xl font-black text-white mb-2 group-hover:text-electric-400 transition-colors">
+                          {service.title}
+                        </h3>
+                        <p className="text-slate-300 text-base leading-relaxed mb-4">{service.desc}</p>
+                        <div className="flex items-center gap-1 text-electric-500 font-bold">
+                          See Commercial Services
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </div>
+                    )}
                   </div>
 
-                  {/* Content */}
-                  <div className={`p-8 ${service.accent ? "bg-electric-500/8" : "bg-navy-800/80"}`}>
-                    <h3 className="text-xl font-black text-white mb-3 group-hover:text-electric-400 transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="text-slate-400 text-sm leading-relaxed mb-5">{service.desc}</p>
-                    <div className="flex items-center gap-1 text-electric-500 text-sm font-bold">
-                      Learn More
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  {/* Content — hidden for full-width (text is overlaid on photo) */}
+                  {!service.fullWidth && (
+                    <div className={`p-8 ${service.accent ? "bg-electric-500/8" : "bg-navy-800/80"}`}>
+                      <h3 className="text-xl font-black text-white mb-3 group-hover:text-electric-400 transition-colors">
+                        {service.title}
+                      </h3>
+                      <p className="text-slate-400 text-sm leading-relaxed mb-5">{service.desc}</p>
+                      <div className="flex items-center gap-1 text-electric-500 text-sm font-bold">
+                        Learn More
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </Link>
               </motion.div>
             );

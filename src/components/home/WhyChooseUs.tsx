@@ -59,16 +59,19 @@ export function WhyChooseUs() {
                 alt="Licensed electrician at work"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              {/* Floating badge */}
-              <div className="absolute bottom-8 left-8 right-8 bg-black/80 backdrop-blur-md border border-electric-500/30 rounded-2xl p-6">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              {/* Fleet badge */}
+              <div className="absolute bottom-8 left-8 right-8 bg-black/85 backdrop-blur-md border border-electric-500/30 rounded-2xl p-5">
                 <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 bg-electric-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Star className="w-7 h-7 text-electric-500 fill-electric-500" />
-                  </div>
-                  <div>
-                    <div className="text-2xl font-black text-white">4.9 / 5.0</div>
-                    <div className="text-slate-400 text-sm">47+ verified reviews across all platforms</div>
+                  <img
+                    src="/logo-bird.jpg"
+                    alt="Early Birds Electric service van"
+                    className="w-16 h-16 rounded-xl object-cover flex-shrink-0 border border-electric-500/40"
+                  />
+                  <div className="min-w-0">
+                    <div className="text-electric-500 text-xs font-bold uppercase tracking-wider mb-1">Our Fleet</div>
+                    <div className="text-white font-black text-lg leading-tight">Ready to Roll 24/7</div>
+                    <div className="text-slate-400 text-sm">4.9 ★ · 47+ reviews · Since 2013</div>
                   </div>
                 </div>
               </div>

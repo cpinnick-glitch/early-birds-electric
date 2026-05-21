@@ -14,7 +14,7 @@ const SERVICES_LINKS = [
 
 const AREA_LINKS = [
   "Oklahoma City", "Choctaw", "Edmond", "Norman",
-  "Midwest City", "Yukon", "Moore", "Jones",
+  "Midwest City", "Yukon", "Moore", "Jones", "Harrah",
 ];
 
 export function Footer() {
@@ -163,10 +163,10 @@ export function Footer() {
         <div className="electric-divider my-10" />
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
           <p>© {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <Link href="/contact" className="hover:text-electric-400 transition-colors">Contact</Link>
-            <Link href="/quote" className="hover:text-electric-400 transition-colors">Virtual Estimate</Link>
-            <span>{COMPANY.license}</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/contact" className="hover:text-electric-400 transition-colors whitespace-nowrap">Contact</Link>
+            <Link href="/quote" className="hover:text-electric-400 transition-colors whitespace-nowrap">Virtual Estimate</Link>
+            <span className="whitespace-nowrap">{COMPANY.license}</span>
           </div>
         </div>
       </div>

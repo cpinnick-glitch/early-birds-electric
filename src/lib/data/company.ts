@@ -5,11 +5,11 @@ export const COMPANY = {
   phone: "(405) 615-8414",
   email: "earlybirdselectric@gmail.com",
   address: {
-    street: "16409 Shelby St",
+    street: "PO Box 143",
     city: "Choctaw",
     state: "OK",
     zip: "73020",
-    full: "16409 Shelby St, Choctaw, OK 73020",
+    full: "PO Box 143, Choctaw, OK 73020",
   },
   hours: {
     weekdays: "Mon – Fri: 7:00 AM – 6:00 PM",
