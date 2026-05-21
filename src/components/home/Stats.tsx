@@ -10,10 +10,10 @@ const STATS = [
   { value: 100, suffix: "%", label: "Licensed & Insured", description: "Every tech, every job" },
 ];
 
-function AnimatedNumber({ target, suffix, duration = 2000 }: { target: number; suffix: string; duration?: number }) {
+function AnimatedNumber({ target, suffix, duration = 1800 }: { target: number; suffix: string; duration?: number }) {
   const [current, setCurrent] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
+  const inView = useInView(ref, { once: true, margin: "-50px" });
   const isDecimal = target % 1 !== 0;
 
   useEffect(() => {

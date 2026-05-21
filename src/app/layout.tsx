@@ -111,7 +111,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-full flex flex-col bg-navy-900 text-slate-50">
         <Navbar />
-        <main className="flex-1">{children}</main>
+        {/* pb-16 on mobile reserves space above the sticky CTA bar */}
+        <main className="flex-1 pb-16 lg:pb-0">{children}</main>
         <Footer />
         <StickyMobileCTA />
       </body>

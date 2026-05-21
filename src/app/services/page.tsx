@@ -99,24 +99,24 @@ export default function ServicesPage() {
                         ))}
                       </ul>
                     </div>
-                    <div className={`flex flex-col sm:flex-row gap-3 ${isEmergency ? "lg:flex-col lg:min-w-[220px]" : ""}`}>
+                    <div className={`flex flex-col gap-3 ${isEmergency ? "lg:min-w-[220px]" : ""}`}>
                       <a
                         href={`tel:${COMPANY.phone}`}
-                        className={`flex items-center justify-center gap-2 font-bold py-3 px-6 rounded-xl transition-all ${
+                        className={`w-full flex items-center justify-center gap-2 font-bold py-3 px-6 rounded-xl transition-all ${
                           isEmergency
-                            ? "bg-electric-500 hover:bg-electric-400 text-navy-900 text-lg hover:shadow-lg hover:shadow-electric-500/30"
-                            : "bg-electric-500 hover:bg-electric-400 text-navy-900 text-sm"
+                            ? "bg-electric-500 hover:bg-electric-400 text-black text-lg hover:shadow-lg hover:shadow-electric-500/30"
+                            : "bg-electric-500 hover:bg-electric-400 text-black text-sm"
                         }`}
                       >
-                        <Phone className="w-4 h-4" />
+                        <Phone className="w-4 h-4 flex-shrink-0" />
                         {isEmergency ? "Call 24/7" : "Call Now"}
                       </a>
                       <Link
                         href="/quote"
-                        className="flex items-center justify-center gap-2 text-sm font-bold py-3 px-6 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20 text-white transition-all"
+                        className="w-full flex items-center justify-center gap-2 text-sm font-bold py-3 px-6 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20 text-white transition-all"
                       >
-                        {service.cta}
-                        <ArrowRight className="w-4 h-4" />
+                        <span className="truncate">{service.cta}</span>
+                        <ArrowRight className="w-4 h-4 flex-shrink-0" />
                       </Link>
                     </div>
                   </div>
