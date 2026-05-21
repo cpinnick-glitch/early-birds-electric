@@ -49,13 +49,30 @@ export function QuoteForm() {
   const [form, setForm] = useState<FormData>(EMPTY);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
 
   const update = (field: keyof FormData, value: string) =>
     setForm((prev) => ({ ...prev, [field]: value }));
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     setLoading(true);
-    setTimeout(() => { setLoading(false); setSubmitted(true); }, 1500);
+    setError(false);
+    try {
+      const res = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        setError(true);
+      }
+    } catch {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (submitted) {
@@ -251,6 +268,13 @@ export function QuoteForm() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {error && (
+        <div className="mt-6 px-4 py-3 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-sm">
+          Something went wrong. Call us directly at{" "}
+          <a href="tel:(405) 615-8414" className="font-bold underline">(405) 615-8414</a> and we'll take care of you.
+        </div>
+      )}
 
       {/* Navigation buttons */}
       <div className="flex justify-between mt-8 gap-4">
