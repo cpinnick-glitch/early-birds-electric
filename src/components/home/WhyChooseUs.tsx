@@ -59,7 +59,7 @@ export function WhyChooseUs() {
                 alt="Early Birds Electric service truck"
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+              <div className="absolute inset-0 bg-black/60" />
               {/* Owner badge */}
               <div className="absolute bottom-8 left-8 right-8 bg-black/85 backdrop-blur-md border border-electric-500/30 rounded-2xl p-5">
                 <div className="flex items-center gap-4">

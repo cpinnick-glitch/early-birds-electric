@@ -14,7 +14,7 @@ export function Hero() {
         style={{ backgroundImage: `url('/birds-truck.png')` }}
       />
       {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/80" />
+      <div className="absolute inset-0 bg-black/88" />
       {/* Grid overlay */}
       <div className="absolute inset-0 electric-grid opacity-60" />
 
@@ -23,14 +23,14 @@ export function Hero() {
       <div className="absolute bottom-1/4 left-1/4 w-[400px] h-[400px] bg-electric-500/5 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-36 pb-28 lg:pt-48 lg:pb-40">
-        <div className="max-w-4xl">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-36 pb-28 lg:pt-48 lg:pb-40">
+        <div className="max-w-4xl mx-auto text-center">
           {/* Logo */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-8"
+            className="flex justify-center mb-8"
           >
             <div className="inline-block bg-white rounded-2xl p-3 shadow-2xl shadow-electric-500/20">
               <img src="/birds-logo.jpg" alt="Early Birds Electric" className="w-24 h-24 sm:w-32 sm:h-32 object-contain" />
@@ -42,10 +42,12 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.05 }}
-            className="inline-flex items-center gap-2 bg-electric-500/15 border border-electric-500/40 text-electric-400 text-xs sm:text-sm font-bold px-4 py-2 rounded-full mb-8"
+            className="flex justify-center mb-8"
           >
-            <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-electric-400 flex-shrink-0" />
-            <span>4.9 Stars · Oklahoma's Trusted Electricians</span>
+            <div className="inline-flex items-center gap-2 bg-electric-500/15 border border-electric-500/40 text-electric-400 text-xs sm:text-sm font-bold px-4 py-2 rounded-full">
+              <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-electric-400 flex-shrink-0" />
+              <span>4.9 Stars · Oklahoma's Trusted Electricians</span>
+            </div>
           </motion.div>
 
           {/* Headline */}
@@ -65,7 +67,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl lg:text-2xl text-slate-300 max-w-2xl mb-12 leading-relaxed"
+            className="text-xl lg:text-2xl text-slate-300 max-w-2xl mx-auto mb-12 leading-relaxed"
           >
             Licensed, insured, and local since 2013. From panel upgrades to full rewires —
             Early Birds Electric gets it done right the first time.
@@ -76,7 +78,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-5 mb-20"
+            className="flex flex-col sm:flex-row gap-5 justify-center mb-20"
           >
             <a
               href={`tel:${COMPANY.phone}`}
@@ -99,7 +101,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-wrap gap-8"
+            className="flex flex-wrap justify-center gap-6 sm:gap-8"
           >
             {[
               { icon: Shield, text: "Licensed & Insured" },
@@ -107,10 +109,10 @@ export function Hero() {
               { icon: Clock, text: "24/7 Emergency Service" },
             ].map(({ icon: Icon, text }) => (
               <div key={text} className="flex items-center gap-3 text-slate-400">
-                <div className="w-8 h-8 bg-electric-500/15 rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 bg-electric-500/15 rounded-lg flex items-center justify-center flex-shrink-0">
                   <Icon className="w-4 h-4 text-electric-500" />
                 </div>
-                <span className="text-sm font-medium">{text}</span>
+                <span className="text-sm font-medium whitespace-nowrap">{text}</span>
               </div>
             ))}
           </motion.div>

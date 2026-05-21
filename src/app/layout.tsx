@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { StickyMobileCTA } from "@/components/layout/StickyMobileCTA";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { COMPANY } from "@/lib/data/company";
 
 const inter = Inter({
@@ -113,7 +114,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col bg-navy-900 text-slate-50">
         <Navbar />
         {/* pb-16 on mobile reserves space above the sticky CTA bar */}
-        <main className="flex-1 pb-16 lg:pb-0">{children}</main>
+        <main className="flex-1 pb-16 lg:pb-0">
+          <PageTransition>{children}</PageTransition>
+        </main>
         <Footer />
         <StickyMobileCTA />
       </body>

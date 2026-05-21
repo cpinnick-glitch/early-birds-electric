@@ -1,8 +1,6 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const URGENCY_LABELS: Record<string, string> = {
   emergency: "Emergency — ASAP",
   soon: "Within a week",
@@ -11,6 +9,7 @@ const URGENCY_LABELS: Record<string, string> = {
 };
 
 export async function POST(request: Request) {
+  const resend = new Resend(process.env.RESEND_API_KEY);
   const body = await request.json();
   const { firstName, lastName, phone, email, address, city, service, urgency, description } = body;
 
