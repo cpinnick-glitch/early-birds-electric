@@ -165,7 +165,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/contact" className="hover:text-electric-400 transition-colors">Contact</Link>
-            <Link href="/quote" className="hover:text-electric-400 transition-colors">Free Estimate</Link>
+            <Link href="/quote" className="hover:text-electric-400 transition-colors">Virtual Estimate</Link>
             <span>{COMPANY.license}</span>
           </div>
         </div>

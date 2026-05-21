@@ -3,9 +3,9 @@ import { QuoteForm } from "@/components/ui/QuoteForm";
 import { Shield, Clock, Star } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Free Estimate | Early Birds Electric Oklahoma",
+  title: "Virtual Estimate | Early Birds Electric Oklahoma",
   description:
-    "Request a free electrical estimate from Early Birds Electric. Serving OKC, Choctaw, Edmond, Norman and surrounding areas. No obligation quote — call (405) 615-8414.",
+    "Request a virtual electrical estimate from Early Birds Electric. Serving OKC, Choctaw, Edmond, Norman and surrounding areas. No obligation quote — call (405) 615-8414.",
   alternates: { canonical: "/quote" },
 };
 
@@ -19,10 +19,10 @@ export default function QuotePage() {
             <div className="pt-4">
               <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-4">
                 <div className="w-8 h-px bg-electric-500" />
-                Free Estimate
+                Virtual Estimate
               </div>
               <h1 className="text-5xl font-black text-white mb-6 leading-tight">
-                Get Your Free
+                Get Your Virtual
                 <br />
                 <span className="gradient-text">Electrical Estimate</span>
               </h1>
@@ -32,7 +32,7 @@ export default function QuotePage() {
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: Shield, text: "No obligation — free quote, no commitment required" },
+                  { icon: Shield, text: "No obligation — virtual quote, no commitment required" },
                   { icon: Clock, text: "Response within 1 business hour (calls answered immediately)" },
                   { icon: Star, text: "Upfront pricing — no hidden fees or surprise charges" },
                 ].map(({ icon: Icon, text }) => (

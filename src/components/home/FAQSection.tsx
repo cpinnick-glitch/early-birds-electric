@@ -30,8 +30,8 @@ const FAQS = [
     a: "We're based in Choctaw, OK and serve the entire OKC metro including Oklahoma City, Edmond, Norman, Midwest City, Yukon, Moore, Jones, Del City, Harrah, Mustang, and surrounding communities.",
   },
   {
-    q: "Do you offer free estimates?",
-    a: "Yes — free estimates for all projects. Call us at (405) 615-8414 or fill out our online quote form and we'll get back to you with a fair, transparent price.",
+    q: "Do you offer virtual estimates?",
+    a: "Yes — virtual estimates for all projects. Call us at (405) 615-8414 or fill out our online quote form and we'll get back to you with a fair, transparent price.",
   },
 ];
 

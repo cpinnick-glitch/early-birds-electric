@@ -54,7 +54,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-[6px]">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -79,7 +79,7 @@ export function Navbar() {
               href="/quote"
               className="bg-electric-500 hover:bg-electric-400 text-black font-bold px-5 py-2.5 rounded-full text-sm transition-all hover:shadow-lg hover:shadow-electric-500/30 active:scale-95 whitespace-nowrap"
             >
-              Free Estimate
+              Virtual Estimate
             </Link>
           </div>
 
@@ -137,7 +137,7 @@ export function Navbar() {
                   onClick={() => setOpen(false)}
                   className="text-center bg-electric-500 hover:bg-electric-400 text-black font-bold px-5 py-3 rounded-xl transition-all"
                 >
-                  Get Free Estimate
+                  Get Virtual Estimate
                 </Link>
               </div>
             </div>

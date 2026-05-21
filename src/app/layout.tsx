@@ -102,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 "Midwest City, OK",
                 "Yukon, OK",
                 "Moore, OK",
+                "Harrah, OK",
               ],
               hasCredential: COMPANY.license,
               foundingDate: COMPANY.founded,

@@ -20,7 +20,7 @@ export function StickyMobileCTA() {
           className="flex-1 flex items-center justify-center gap-2 bg-electric-500 py-4 text-navy-900 font-bold text-sm active:bg-electric-400 transition-colors"
         >
           <FileText className="w-5 h-5" />
-          Free Estimate
+          Virtual Estimate
         </Link>
       </div>
     </div>

@@ -79,7 +79,7 @@ export function Hero() {
               href="/quote"
               className="group inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold text-xl px-10 py-6 rounded-2xl transition-all duration-200 hover:border-electric-500/50 active:scale-95 backdrop-blur-sm"
             >
-              Get Free Estimate
+              Get Virtual Estimate
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>

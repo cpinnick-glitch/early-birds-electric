@@ -100,7 +100,7 @@ export default function AboutPage() {
                   href="/quote"
                   className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold px-6 py-3 rounded-xl transition-all"
                 >
-                  Free Estimate
+                  Virtual Estimate
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

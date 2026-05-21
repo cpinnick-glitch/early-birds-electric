@@ -16,7 +16,7 @@ export const SERVICES: Service[] = [
     fullDesc: "From new home wiring to troubleshooting, we handle every residential electrical need with care and precision. Your family's safety is our top priority.",
     icon: "Home",
     features: ["New construction wiring", "Outlet & switch installation", "Ceiling fan & light fixtures", "Home safety inspections"],
-    cta: "Get a Free Estimate",
+    cta: "Get a Virtual Estimate",
   },
   {
     id: "commercial",

@@ -7,7 +7,7 @@ const BADGES = [
   { icon: Award,        label: "BBB A+ Rated",         sub: "Better Business Bureau"   },
   { icon: Star,         label: "4.9 Stars",            sub: "47+ Verified Reviews"     },
   { icon: Zap,          label: "Since 2013",           sub: "12 Years Experience"      },
-  { icon: CheckCircle2, label: "Free Estimates",       sub: "No Obligation Quote"      },
+  { icon: CheckCircle2, label: "Virtual Estimates",    sub: "No Obligation Quote"      },
 ];
 
 export function TrustBar() {
