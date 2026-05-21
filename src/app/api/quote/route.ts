@@ -18,7 +18,7 @@ export async function POST(request: Request) {
 
   try {
     await resend.emails.send({
-      from: "Early Birds Electric <onboarding@resend.dev>",
+      from: "Early Birds Electric <estimates@earlybirdselectric.com>",
       to: "earlybirdselectric@gmail.com",
       replyTo: email || undefined,
       subject: `New Estimate Request: ${service} — ${firstName} ${lastName} (${phone})`,
