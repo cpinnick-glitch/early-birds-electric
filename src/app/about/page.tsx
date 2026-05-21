@@ -58,6 +58,49 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Meet the owner */}
+      <section className="py-16 bg-navy-900 border-b border-white/5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid sm:grid-cols-[auto,1fr] gap-10 lg:gap-16 items-center">
+            <div className="flex flex-col items-center sm:items-start">
+              <div className="relative">
+                <img
+                  src="/owner-headshot.png"
+                  alt="Chris Pinnick, Founder & Owner"
+                  className="w-52 h-52 rounded-2xl object-cover border-4 border-electric-500/30 shadow-xl shadow-black/60"
+                />
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-electric-500 text-black text-xs font-black px-4 py-1.5 rounded-full whitespace-nowrap">
+                  Founder & Owner
+                </div>
+              </div>
+              <div className="mt-8 text-center sm:text-left">
+                <div className="font-black text-white text-xl">Chris Pinnick</div>
+                <div className="text-slate-400 text-sm">Licensed Electrical Contractor</div>
+              </div>
+            </div>
+            <div>
+              <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-4">
+                <div className="w-8 h-px bg-electric-500" />
+                Meet the Owner
+              </div>
+              <h2 className="text-3xl lg:text-4xl font-black text-white mb-5 leading-tight">
+                Built on Hard Work
+                <br />
+                <span className="gradient-text">& Honest Service</span>
+              </h2>
+              <div className="space-y-4 text-slate-300 leading-relaxed">
+                <p>
+                  Chris Pinnick founded Early Birds Electric in 2013 with one simple goal: deliver honest, reliable electrical work that Oklahoma families and businesses can truly count on. A licensed electrical contractor with over a decade of hands-on experience, Chris personally ensures every job is done to code — and done right the first time.
+                </p>
+                <p>
+                  From Choctaw to all across the OKC metro, Chris and his team have built a reputation for showing up on time, being straight with customers, and standing behind their work. When you call Early Birds, you're talking to your neighbor — not a call center.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Story section */}
       <section className="py-20 bg-navy-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

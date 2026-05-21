@@ -40,11 +40,11 @@ export function Navbar() {
 
           {/* Logo — real bird photo + name */}
           <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
-            <div className="w-11 h-11 rounded-xl overflow-hidden border-2 border-electric-500/40 group-hover:border-electric-500 transition-colors flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-white p-1 flex-shrink-0 shadow-md group-hover:shadow-electric-500/30 transition-shadow">
               <img
-                src="/logo-bird.jpg"
+                src="/birds-logo.jpg"
                 alt="Early Birds Electric"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="flex flex-col leading-none">

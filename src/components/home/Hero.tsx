@@ -8,12 +8,10 @@ import { COMPANY } from "@/lib/data/company";
 export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Background photo */}
+      {/* Background photo — company truck */}
       <div
         className="absolute inset-0 bg-center bg-cover bg-no-repeat"
-        style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1920&q=85&auto=format&fit=crop')`,
-        }}
+        style={{ backgroundImage: `url('/birds-truck.png')` }}
       />
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/80" />
@@ -27,15 +25,27 @@ export function Hero() {
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-36 pb-28 lg:pt-48 lg:pb-40">
         <div className="max-w-4xl">
-          {/* Badge */}
+          {/* Logo */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-electric-500/10 border border-electric-500/30 text-electric-500 text-sm font-bold px-5 py-2.5 rounded-full mb-10"
+            className="mb-8"
           >
-            <Star className="w-4 h-4 fill-electric-500" />
-            Oklahoma City's #1 Rated Electricians — 4.9 Stars
+            <div className="inline-block bg-white rounded-2xl p-3 shadow-2xl shadow-electric-500/20">
+              <img src="/birds-logo.jpg" alt="Early Birds Electric" className="w-24 h-24 sm:w-32 sm:h-32 object-contain" />
+            </div>
+          </motion.div>
+
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.05 }}
+            className="inline-flex items-center gap-2 bg-electric-500/15 border border-electric-500/40 text-electric-400 text-xs sm:text-sm font-bold px-4 py-2 rounded-full mb-8"
+          >
+            <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-electric-400 flex-shrink-0" />
+            <span>4.9 Stars · Oklahoma's Trusted Electricians</span>
           </motion.div>
 
           {/* Headline */}
@@ -43,7 +53,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-black text-white leading-[0.92] tracking-tight mb-8"
+            className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black text-white leading-[0.92] tracking-tight mb-8"
           >
             Oklahoma's
             <span className="block gradient-text glow-text">Trusted</span>

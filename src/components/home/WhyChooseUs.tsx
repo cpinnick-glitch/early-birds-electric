@@ -55,23 +55,23 @@ export function WhyChooseUs() {
           >
             <div className="relative h-[600px] rounded-3xl overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=85&auto=format&fit=crop"
-                alt="Licensed electrician at work"
-                className="w-full h-full object-cover"
+                src="/birds-truck.png"
+                alt="Early Birds Electric service truck"
+                className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              {/* Fleet badge */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+              {/* Owner badge */}
               <div className="absolute bottom-8 left-8 right-8 bg-black/85 backdrop-blur-md border border-electric-500/30 rounded-2xl p-5">
                 <div className="flex items-center gap-4">
                   <img
-                    src="/logo-bird.jpg"
-                    alt="Early Birds Electric service van"
-                    className="w-16 h-16 rounded-xl object-cover flex-shrink-0 border border-electric-500/40"
+                    src="/owner-headshot.png"
+                    alt="Chris Pinnick, Owner"
+                    className="w-16 h-16 rounded-xl object-cover flex-shrink-0 border-2 border-electric-500/40"
                   />
                   <div className="min-w-0">
-                    <div className="text-electric-500 text-xs font-bold uppercase tracking-wider mb-1">Our Fleet</div>
-                    <div className="text-white font-black text-lg leading-tight">Ready to Roll 24/7</div>
-                    <div className="text-slate-400 text-sm">4.9 ★ · 47+ reviews · Since 2013</div>
+                    <div className="text-electric-500 text-xs font-bold uppercase tracking-wider mb-0.5">Founder & Owner</div>
+                    <div className="text-white font-black text-lg leading-tight">Chris Pinnick</div>
+                    <div className="text-slate-400 text-sm">Licensed Electrician · Since 2013</div>
                   </div>
                 </div>
               </div>
