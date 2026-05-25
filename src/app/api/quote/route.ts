@@ -74,8 +74,7 @@ export async function POST(request: Request) {
   if (email) payload.reply_to = [email];
 
   try {
-    const apiKey = process.env.RESEND_API_KEY ?? "";
-    console.log("KEY_LEN:", apiKey.length, "KEY_CODES:", [...apiKey].map(c => c.charCodeAt(0)).join(","));
+    const apiKey = (process.env.RESEND_API_KEY ?? "").trim();
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
