@@ -15,7 +15,7 @@ export default function ServiceAreasPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-b from-navy-950 to-navy-900 overflow-hidden electric-grid">
+      <section className="relative pt-40 pb-20 bg-gradient-to-b from-navy-950 to-navy-900 overflow-hidden electric-grid">
         <div className="absolute top-0 left-1/2 w-96 h-96 -translate-x-1/2 bg-electric-500/5 rounded-full blur-[100px]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-4">

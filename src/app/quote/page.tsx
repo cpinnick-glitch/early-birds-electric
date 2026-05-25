@@ -13,7 +13,7 @@ export default function QuotePage() {
   return (
     <>
       <section className="relative min-h-screen flex items-center bg-gradient-to-b from-navy-950 to-navy-900 electric-grid">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-20">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left: info */}
             <div>
@@ -33,7 +33,7 @@ export default function QuotePage() {
               <div className="space-y-4">
                 {[
                   { icon: Shield, text: "No obligation — virtual quote, no commitment required" },
-                  { icon: Clock, text: "Response within 1 business hour (calls answered immediately)" },
+                  { icon: Clock, text: "We'll reach out as soon as we can (calls answered immediately)" },
                   { icon: Star, text: "Upfront pricing — no hidden fees or surprise charges" },
                 ].map(({ icon: Icon, text }) => (
                   <div key={text} className="flex items-center gap-4">
