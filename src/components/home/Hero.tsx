@@ -11,7 +11,7 @@ export function Hero() {
       {/* Background photo — company truck */}
       <div
         className="absolute inset-0 bg-center bg-cover bg-no-repeat"
-        style={{ backgroundImage: `url('/birds-truck.png')` }}
+        style={{ backgroundImage: `url('/ebe_van.jpg')` }}
       />
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/88" />

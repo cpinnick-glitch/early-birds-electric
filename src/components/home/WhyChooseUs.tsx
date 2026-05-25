@@ -55,7 +55,7 @@ export function WhyChooseUs() {
           >
             <div className="relative h-[600px] rounded-3xl overflow-hidden">
               <img
-                src="/birds-truck.png"
+                src="/ebe_van.jpg"
                 alt="Early Birds Electric service truck"
                 className="w-full h-full object-cover object-center"
               />
