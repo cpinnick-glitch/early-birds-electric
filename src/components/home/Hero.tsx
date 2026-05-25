@@ -7,7 +7,7 @@ import { COMPANY } from "@/lib/data/company";
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
+    <section className="relative -mt-20 min-h-screen flex items-center overflow-hidden">
       {/* Background photo — company truck */}
       <div
         className="absolute inset-0 bg-center bg-cover bg-no-repeat"

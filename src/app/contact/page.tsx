@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-48 pb-20 bg-gradient-to-b from-navy-950 to-navy-900 overflow-hidden electric-grid">
+      <section className="relative pt-16 pb-20 bg-gradient-to-b from-navy-950 to-navy-900 overflow-hidden electric-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-4">
             <div className="w-8 h-px bg-electric-500" />
