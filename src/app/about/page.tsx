@@ -37,7 +37,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-40 pb-20 bg-gradient-to-b from-navy-950 to-navy-900 overflow-hidden electric-grid">
+      <section className="relative pt-48 pb-20 bg-gradient-to-b from-navy-950 to-navy-900 overflow-hidden electric-grid">
         <div className="absolute -right-40 top-20 w-96 h-96 bg-electric-500/5 rounded-full blur-[100px]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">

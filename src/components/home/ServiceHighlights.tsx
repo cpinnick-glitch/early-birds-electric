@@ -117,14 +117,14 @@ export function ServiceHighlights() {
               >
                 <Link
                   href={service.href}
-                  className={`group block rounded-3xl border overflow-hidden transition-all duration-300 card-glow h-full ${
+                  className={`group block rounded-3xl border transition-all duration-300 card-glow h-full ${
                     service.accent
                       ? "border-electric-500/40 hover:border-electric-500"
                       : "border-white/8 hover:border-electric-500/30"
                   }`}
                 >
                   {/* Photo */}
-                  <div className={`relative overflow-hidden ${service.fullWidth ? "h-72 lg:h-80" : "h-52"}`}>
+                  <div className={`relative overflow-hidden rounded-t-3xl ${service.fullWidth ? "h-72 lg:h-80 rounded-3xl" : "h-52"}`}>
                     <img
                       src={service.image}
                       alt={service.title}
@@ -157,7 +157,7 @@ export function ServiceHighlights() {
 
                   {/* Content — hidden for full-width (text is overlaid on photo) */}
                   {!service.fullWidth && (
-                    <div className={`pl-12 pr-10 py-8 ${service.accent ? "bg-electric-500/8" : "bg-navy-800/80"}`}>
+                    <div className={`pl-12 pr-10 py-8 rounded-b-3xl ${service.accent ? "bg-electric-500/8" : "bg-navy-800/80"}`}>
                       <h3 className="text-xl font-black text-white mb-3 group-hover:text-electric-400 transition-colors">
                         {service.title}
                       </h3>
