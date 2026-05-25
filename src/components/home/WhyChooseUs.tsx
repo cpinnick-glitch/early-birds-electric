@@ -40,10 +40,10 @@ const REASONS = [
 
 export function WhyChooseUs() {
   return (
-    <section className="py-40 bg-navy-950 relative overflow-hidden">
+    <section className="w-full py-40 bg-navy-950 relative overflow-hidden">
       <div className="absolute inset-0 electric-grid opacity-30" />
 
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div className="relative w-full max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Centered section header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

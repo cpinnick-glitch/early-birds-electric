@@ -79,8 +79,8 @@ const FEATURED_SERVICES = [
 
 export function ServiceHighlights() {
   return (
-    <section className="py-40 bg-navy-900 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <section className="w-full py-40 bg-navy-900 relative">
+      <div className="w-full max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
