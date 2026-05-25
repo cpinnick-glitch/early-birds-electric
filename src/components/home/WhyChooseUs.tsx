@@ -44,6 +44,29 @@ export function WhyChooseUs() {
       <div className="absolute inset-0 electric-grid opacity-30" />
 
       <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        {/* Centered section header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex flex-col items-center text-center mb-20"
+        >
+          <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-5">
+            <div className="w-8 h-px bg-electric-500" />
+            Why Early Birds?
+            <div className="w-8 h-px bg-electric-500" />
+          </div>
+          <h2 className="text-5xl lg:text-6xl font-black text-white mb-6 leading-tight">
+            We're the Electricians
+            <br />
+            <span className="gradient-text">Oklahoma Calls Back</span>
+          </h2>
+          <p className="text-slate-400 text-xl max-w-2xl leading-relaxed">
+            Founded in 2013 by Chris Pinnick, Early Birds Electric has built its reputation
+            one job at a time. Local, honest, and built to last.
+          </p>
+        </motion.div>
+
         <div className="grid lg:grid-cols-2 gap-24 items-center">
           {/* Left: photo */}
           <motion.div
@@ -80,29 +103,8 @@ export function WhyChooseUs() {
             <div className="absolute -inset-4 bg-electric-500/5 rounded-3xl blur-2xl -z-10" />
           </motion.div>
 
-          {/* Right: text + grid */}
+          {/* Right: reasons grid */}
           <div>
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="mb-14"
-            >
-              <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-5">
-                <div className="w-8 h-px bg-electric-500" />
-                Why Early Birds?
-              </div>
-              <h2 className="text-4xl lg:text-5xl font-black text-white mb-6 leading-tight">
-                We're the Electricians
-                <br />
-                <span className="gradient-text">Oklahoma Calls Back</span>
-              </h2>
-              <p className="text-slate-400 text-lg leading-relaxed">
-                Founded in 2013 by Chris Pinnick, Early Birds Electric has built its reputation
-                one job at a time. Local, honest, and built to last.
-              </p>
-            </motion.div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {REASONS.map((reason, i) => (

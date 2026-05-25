@@ -86,7 +86,7 @@ export function ServiceHighlights() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="flex flex-col items-center text-center mb-20"
         >
           <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-5">
             <div className="w-8 h-px bg-electric-500" />
@@ -96,7 +96,7 @@ export function ServiceHighlights() {
           <h2 className="text-5xl lg:text-6xl font-black text-white mb-6">
             Electrical Services Done Right
           </h2>
-          <p className="text-slate-400 text-xl max-w-2xl mx-auto leading-relaxed">
+          <p className="text-slate-400 text-xl max-w-2xl leading-relaxed">
             From simple repairs to complete rewires — we handle every electrical job with
             care, precision, and a professional guarantee.
           </p>
