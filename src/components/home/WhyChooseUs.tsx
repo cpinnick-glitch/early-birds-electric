@@ -43,13 +43,13 @@ export function WhyChooseUs() {
     <section className="w-full py-40 bg-navy-950 relative overflow-hidden">
       <div className="absolute inset-0 electric-grid opacity-30" />
 
-      <div className="relative w-full max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Centered section header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex flex-col items-center text-center mb-20"
+          className="text-center mb-20"
         >
           <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-5">
             <div className="w-8 h-px bg-electric-500" />
@@ -61,7 +61,7 @@ export function WhyChooseUs() {
             <br />
             <span className="gradient-text">Oklahoma Calls Back</span>
           </h2>
-          <p className="text-slate-400 text-xl max-w-2xl leading-relaxed">
+          <p className="text-slate-400 text-xl max-w-2xl leading-relaxed mx-auto">
             Founded in 2013 by Chris Pinnick, Early Birds Electric has built its reputation
             one job at a time. Local, honest, and built to last.
           </p>
