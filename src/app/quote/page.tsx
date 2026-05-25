@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function QuotePage() {
   return (
     <>
-      <section className="relative min-h-screen flex items-center bg-gradient-to-b from-navy-950 to-navy-900 electric-grid">
+      <section className="relative min-h-screen bg-gradient-to-b from-navy-950 to-navy-900 electric-grid">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left: info */}
