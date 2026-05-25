@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     from: "Early Birds Electric <estimates@earlybirdselectric.com>",
     to: "earlybirdselectric@gmail.com",
     ...(email ? { replyTo: email } : {}),
-    subject: `New Estimate Request: ${service} — ${firstName} ${lastName} (${phone})`,
+    subject: `New Estimate Request: ${service} - ${firstName} ${lastName} (${phone})`,
     html: `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
         <div style="background:#78C829;padding:24px 32px;">
