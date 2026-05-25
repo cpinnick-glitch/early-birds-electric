@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Phone, ArrowRight, CheckCircle2 } from "lucide-react";
 import {
   Home, Building2, Cpu, Wrench, Zap, Car,
-  Lightbulb, Search, Cable, AlertTriangle,
+  Lightbulb, Search, Cable, AlertTriangle, HardHat,
 } from "lucide-react";
 import { SERVICES } from "@/lib/data/services";
 import { COMPANY } from "@/lib/data/company";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Home, Building2, Cpu, Wrench, Zap, Car, Lightbulb, Search, Cable, AlertTriangle,
+  Home, Building2, Cpu, Wrench, Zap, Car, Lightbulb, Search, Cable, AlertTriangle, HardHat,
 };
 
 export default function ServicesPage() {

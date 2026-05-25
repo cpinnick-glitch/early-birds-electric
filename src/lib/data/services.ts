@@ -91,6 +91,15 @@ export const SERVICES: Service[] = [
     cta: "Make It Safe",
   },
   {
+    id: "new-construction",
+    title: "New Construction Wiring",
+    shortDesc: "Full electrical installs for new homes and builds across the OKC metro.",
+    fullDesc: "Building a new home or addition? Early Birds Electric handles the complete electrical rough-in and finish work — coordinating with your builder from foundation to final inspection.",
+    icon: "HardHat",
+    features: ["Full rough-in wiring", "Panel installation", "Code-compliant finish work", "Builder coordination"],
+    cta: "Get a Quote",
+  },
+  {
     id: "emergency",
     title: "Emergency Electrician",
     shortDesc: "24/7 emergency electrical service when you need it most.",

@@ -4,11 +4,11 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Home, Building2, Cpu, Wrench, Zap, Car,
-  Lightbulb, Search, Cable, AlertTriangle, ArrowRight,
+  Lightbulb, Search, Cable, AlertTriangle, ArrowRight, HardHat,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Home, Building2, Cpu, Wrench, Zap, Car, Lightbulb, Search, Cable, AlertTriangle,
+  Home, Building2, Cpu, Wrench, Zap, Car, Lightbulb, Search, Cable, AlertTriangle, HardHat,
 };
 
 const FEATURED_SERVICES = [
@@ -58,11 +58,11 @@ const FEATURED_SERVICES = [
     fullWidth: false,
   },
   {
-    icon: "Home",
-    title: "Residential Services",
-    desc: "All things residential — from outlet installation to brand-new home wiring.",
-    href: "/services#residential",
-    image: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80&auto=format&fit=crop",
+    icon: "HardHat",
+    title: "New Construction",
+    desc: "Full electrical rough-in and finish work for new homes and additions. We coordinate with your builder start to finish.",
+    href: "/services#new-construction",
+    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80&auto=format&fit=crop",
     accent: false,
     fullWidth: false,
   },
