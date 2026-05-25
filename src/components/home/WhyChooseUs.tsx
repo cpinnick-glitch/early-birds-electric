@@ -62,8 +62,8 @@ export function WhyChooseUs() {
             <span className="gradient-text">Oklahoma Calls Back</span>
           </h2>
           <p className="text-slate-400 text-xl max-w-2xl leading-relaxed mx-auto">
-            Founded in 2013 by Chris Pinnick, Early Birds Electric has built its reputation
-            one job at a time. Local, honest, and built to last.
+            Chris Pinnick has been doing electrical work since 2002 and founded Early Birds Electric in 2013.
+            Local, honest, and built to last.
           </p>
         </motion.div>
 
@@ -94,7 +94,7 @@ export function WhyChooseUs() {
                   <div className="min-w-0">
                     <div className="text-electric-500 text-xs font-bold uppercase tracking-wider mb-0.5">Founder & Owner</div>
                     <div className="text-white font-black text-lg leading-tight">Chris Pinnick</div>
-                    <div className="text-slate-400 text-sm">Licensed Electrician · Since 2013</div>
+                    <div className="text-slate-400 text-sm">Licensed Electrician · Since 2002</div>
                   </div>
                 </div>
               </div>

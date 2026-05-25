@@ -157,7 +157,7 @@ export function ServiceHighlights() {
 
                   {/* Content — hidden for full-width (text is overlaid on photo) */}
                   {!service.fullWidth && (
-                    <div className={`p-8 ${service.accent ? "bg-electric-500/8" : "bg-navy-800/80"}`}>
+                    <div className={`px-10 py-8 ${service.accent ? "bg-electric-500/8" : "bg-navy-800/80"}`}>
                       <h3 className="text-xl font-black text-white mb-3 group-hover:text-electric-400 transition-colors">
                         {service.title}
                       </h3>
