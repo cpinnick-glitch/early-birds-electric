@@ -7,13 +7,29 @@ const URGENCY_LABELS: Record<string, string> = {
   quote: "Just getting a quote",
 };
 
+async function sendEmail(apiKey: string, payload: Record<string, unknown>) {
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store",
+  });
+  const json = await res.json() as { id?: string; name?: string; message?: string };
+  if (!res.ok) throw new Error(json.message ?? "Send failed");
+  return json.id;
+}
+
 export async function POST(request: Request) {
   const body = await request.json();
   const { firstName, lastName, phone, email, address, city, service, urgency, description } = body;
 
   const locationLine = [address, city].filter(Boolean).join(", ");
+  const apiKey = (process.env.RESEND_API_KEY ?? "").trim();
 
-  const htmlBody = `
+  const notifyHtml = `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
       <div style="background:#78C829;padding:24px 32px;">
         <h1 style="color:#000;margin:0;font-size:22px;font-weight:900;">New Virtual Estimate Request</h1>
@@ -58,43 +74,60 @@ export async function POST(request: Request) {
         </table>
       </div>
       <div style="padding:20px 32px;background:#f9fafb;border-top:1px solid #e5e7eb;">
-        <p style="margin:0;color:#9ca3af;font-size:12px;">
-          Sent from the virtual estimate form at earlybirdselectric.com
-        </p>
+        <p style="margin:0;color:#9ca3af;font-size:12px;">Sent from earlybirdselectric.com</p>
       </div>
     </div>
   `;
 
-  const payload: Record<string, unknown> = {
-    from: "Early Birds Electric <estimates@earlybirdselectric.com>",
-    to: ["earlybirdselectric@gmail.com"],
-    subject: `New Estimate Request: ${service} - ${firstName} ${lastName} (${phone})`,
-    html: htmlBody,
-  };
-  if (email) payload.reply_to = [email];
+  const confirmHtml = `
+    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
+      <div style="background:#78C829;padding:24px 32px;">
+        <h1 style="color:#000;margin:0;font-size:22px;font-weight:900;">We Got Your Request!</h1>
+        <p style="color:#000;margin:4px 0 0;font-size:14px;">Early Birds Electric - earlybirdselectric.com</p>
+      </div>
+      <div style="padding:32px;background:#ffffff;">
+        <p style="color:#111827;font-size:16px;margin:0 0 16px;">Hey ${firstName},</p>
+        <p style="color:#374151;font-size:15px;line-height:1.7;margin:0 0 16px;">
+          Thanks for reaching out! We received your estimate request for <strong>${service}</strong> and we'll get back to you as soon as we can.
+        </p>
+        <p style="color:#374151;font-size:15px;line-height:1.7;margin:0 0 24px;">
+          If you have an urgent situation or need to reach us right away, give us a call:
+        </p>
+        <a href="tel:4056158414" style="display:inline-block;background:#78C829;color:#000;font-weight:900;font-size:16px;padding:14px 28px;border-radius:10px;text-decoration:none;">(405) 615-8414</a>
+        <p style="color:#6b7280;font-size:13px;margin:24px 0 0;">
+          - Chris &amp; the Early Birds Electric team<br/>
+          Licensed Oklahoma Electricians since 2013
+        </p>
+      </div>
+      <div style="padding:20px 32px;background:#f9fafb;border-top:1px solid #e5e7eb;">
+        <p style="margin:0;color:#9ca3af;font-size:12px;">Early Birds Electric - Choctaw, OK - earlybirdselectric.com</p>
+      </div>
+    </div>
+  `;
 
   try {
-    const apiKey = (process.env.RESEND_API_KEY ?? "").trim();
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-      cache: "no-store",
-    });
+    const notifyPayload: Record<string, unknown> = {
+      from: "Early Birds Electric <estimates@earlybirdselectric.com>",
+      to: ["earlybirdselectric@gmail.com"],
+      subject: `New Estimate Request: ${service} - ${firstName} ${lastName} (${phone})`,
+      html: notifyHtml,
+    };
+    if (email) notifyPayload.reply_to = [email];
 
-    const json = await res.json() as { id?: string; name?: string; message?: string };
+    await sendEmail(apiKey, notifyPayload);
 
-    if (!res.ok) {
-      console.error("Resend API error:", json);
-      return NextResponse.json({ ok: false, error: json.message ?? "Send failed" }, { status: 500 });
+    if (email) {
+      await sendEmail(apiKey, {
+        from: "Early Birds Electric <estimates@earlybirdselectric.com>",
+        to: [email],
+        subject: `We received your estimate request - Early Birds Electric`,
+        html: confirmHtml,
+      });
     }
 
-    return NextResponse.json({ ok: true, id: json.id });
+    return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error("Fetch error:", err);
-    return NextResponse.json({ ok: false, error: "Network error" }, { status: 500 });
+    console.error("Email error:", err);
+    return NextResponse.json({ ok: false, error: "Failed to send" }, { status: 500 });
   }
 }
