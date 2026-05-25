@@ -82,7 +82,7 @@ export function QuoteForm() {
         <h2 className="text-3xl font-black text-white mb-3">Request Received!</h2>
         <p className="text-slate-400 mb-6">
           Thanks, {form.firstName}! We'll reach out to{" "}
-          <span className="text-white">{form.phone}</span> within one business hour.
+          <span className="text-white">{form.phone}</span> as soon as we can.
         </p>
         <p className="text-slate-500 text-sm mb-8">
           For urgent issues, call us directly:
