@@ -81,6 +81,14 @@ export function Navbar() {
             >
               Virtual Estimate
             </Link>
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSd3Uu5nVYmqx9lcQKTGAj8Uw5DcB0jvHZJBr9EqEhUC0G6auA/viewform?usp=header"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center bg-electric-500/15 hover:bg-electric-500/25 border border-electric-500/50 hover:border-electric-500 text-electric-400 hover:text-electric-300 font-bold px-5 py-2.5 rounded-full text-sm transition-all active:scale-95 whitespace-nowrap"
+            >
+              Apply Here
+            </a>
           </div>
 
           {/* Mobile: phone + hamburger */}
@@ -139,6 +147,14 @@ export function Navbar() {
                 >
                   Get Virtual Estimate
                 </Link>
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSd3Uu5nVYmqx9lcQKTGAj8Uw5DcB0jvHZJBr9EqEhUC0G6auA/viewform?usp=header"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-center bg-electric-500/15 border border-electric-500/50 text-electric-400 font-bold px-5 py-3 rounded-xl transition-all whitespace-nowrap"
+                >
+                  Apply Here
+                </a>
               </div>
             </div>
           </motion.div>
