@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 
 // AI chat assistant for the website, powered by Claude.
-// Env vars: ANTHROPIC_API_KEY (required), CHAT_MODEL (optional).
+// Uses an Anthropic API key if ANTHROPIC_API_KEY is set. Otherwise it goes through
+// Vercel AI Gateway, signed in automatically with the project's Vercel OIDC token
+// (or AI_GATEWAY_API_KEY if set). CHAT_MODEL is optional.
 
 const MODEL = process.env.CHAT_MODEL || "claude-haiku-5-5";
 
@@ -45,8 +47,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ reply: "You've sent a lot of messages. Please call or text us at [(405) 615-8414](tel:4056158414)." });
   }
 
-  const apiKey = (process.env.ANTHROPIC_API_KEY ?? "").trim();
-  if (!apiKey) return NextResponse.json({ reply: FALLBACK });
+  const anthropicKey = (process.env.ANTHROPIC_API_KEY ?? "").trim();
+  const gatewayToken =
+    (process.env.AI_GATEWAY_API_KEY ?? "").trim() ||
+    (request.headers.get("x-vercel-oidc-token") ?? "").trim() ||
+    (process.env.VERCEL_OIDC_TOKEN ?? "").trim();
+  if (!anthropicKey && !gatewayToken) return NextResponse.json({ reply: FALLBACK });
 
   let messages: { role: "user" | "assistant"; content: string }[] = [];
   try {
@@ -67,14 +73,20 @@ export async function POST(request: Request) {
   if (!messages.length) return NextResponse.json({ reply: FALLBACK }, { status: 400 });
 
   try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
+    const viaGateway = !anthropicKey;
+    const res = await fetch(viaGateway ? "https://ai-gateway.vercel.sh/v1/messages" : "https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: {
-        "x-api-key": apiKey,
+        ...(viaGateway ? { Authorization: `Bearer ${gatewayToken}` } : { "x-api-key": anthropicKey }),
         "anthropic-version": "2023-06-01",
         "content-type": "application/json",
       },
-      body: JSON.stringify({ model: MODEL, max_tokens: 350, system: SYSTEM, messages }),
+      body: JSON.stringify({
+        model: viaGateway && !MODEL.includes("/") ? `anthropic/${MODEL}` : MODEL,
+        max_tokens: 350,
+        system: SYSTEM,
+        messages,
+      }),
       cache: "no-store",
     });
     const json = (await res.json()) as { content?: { type: string; text?: string }[]; error?: { message?: string } };
