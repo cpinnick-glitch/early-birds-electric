@@ -1,0 +1,47 @@
+/* Christmas theme — remove this file and template.tsx after the holidays */
+
+.candy-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #d32f2f 0 12px,
+    #ffffff 12px 24px,
+    #78c829 24px 36px,
+    #ffffff 36px 48px
+  );
+}
+
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px 2px currentColor; }
+  50% { opacity: 0.45; box-shadow: 0 0 1px 0 currentColor; }
+}
+.holiday-bulb {
+  animation: bulb-twinkle 1.8s ease-in-out infinite;
+}
+
+@keyframes snow-fall {
+  0% { transform: translate3d(0, -10px, 0); }
+  100% { transform: translate3d(var(--drift, 0px), 105vh, 0); }
+}
+.snowflake {
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: blur(0.5px);
+}
+
+@keyframes call-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(120, 200, 41, 0.6); }
+  50% { box-shadow: 0 0 0 14px rgba(120, 200, 41, 0); }
+}
+.call-pulse {
+  animation: call-pulse 2s ease-out infinite;
+}
+
+/* Make every phone link on the site bolder and larger */
+a[href^="tel:"] {
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-bulb, .snowflake, .call-pulse { animation: none; }
+}

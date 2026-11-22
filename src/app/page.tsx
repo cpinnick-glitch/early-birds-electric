@@ -8,6 +8,8 @@ import { ReviewsSection } from "@/components/home/ReviewsSection";
 import { ServiceAreaMap } from "@/components/home/ServiceAreaMap";
 import { EmergencyBanner } from "@/components/home/EmergencyBanner";
 import { FAQSection } from "@/components/home/FAQSection";
+import { BigPhoneBanner } from "@/components/home/BigPhoneBanner";
+import { HolidaySpecials } from "@/components/home/HolidaySpecials";
 
 export const metadata: Metadata = {
   title: "Early Birds Electric | Licensed Oklahoma City Electricians",
@@ -20,6 +22,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <HolidaySpecials />
+      <BigPhoneBanner />
       <Stats />
       <TrustBar />
       <ServiceHighlights />
