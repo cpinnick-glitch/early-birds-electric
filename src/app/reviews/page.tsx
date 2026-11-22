@@ -37,6 +37,15 @@ export default function ReviewsPage() {
           <p className="text-slate-500 text-sm">
             Google · HomeAdvisor · Facebook · BBB
           </p>
+          <a
+            href={COMPANY.googleReviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-xl bg-electric-500 hover:bg-electric-400 text-navy-950 font-bold transition-colors"
+          >
+            <Star className="w-5 h-5 fill-navy-950" />
+            Leave Us a Google Review
+          </a>
         </div>
       </section>
 
@@ -105,6 +114,15 @@ export default function ReviewsPage() {
             trustworthy electrician — and they mean the world to our team.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href={COMPANY.googleReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-navy-900 font-bold px-6 py-3 rounded-xl transition-all"
+            >
+              <Star className="w-4 h-4 fill-electric-500 text-electric-500" />
+              Review on Google
+            </a>
             <a
               href={COMPANY.social.facebook}
               target="_blank"

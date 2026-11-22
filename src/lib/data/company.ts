@@ -16,6 +16,7 @@ export const COMPANY = {
     weekends: "Sat – Sun: Emergency Service Only",
     emergency: "24/7 Emergency Available",
   },
+  googleReviewUrl: "https://g.page/r/CT7gu8VdCNf6EBM/review",
   social: {
     facebook: "https://www.facebook.com/earlybirdselectric/",
   },
