@@ -8,12 +8,12 @@ import { COMPANY } from "@/lib/data/company";
 export function Hero() {
   return (
     <section className="relative -mt-20 min-h-screen flex items-center overflow-hidden">
-      {/* Background: deep black with a brand-yellow glow (no photo) */}
+      {/* Background: deep black with a brand-green glow (no photo) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 55% at 50% 28%, rgba(250,204,21,0.16) 0%, rgba(250,204,21,0.05) 35%, rgba(0,0,0,0) 70%), linear-gradient(180deg, #050505 0%, #0b0b0b 55%, #080808 100%)",
+            "radial-gradient(ellipse 70% 55% at 50% 28%, rgba(120,200,41,0.16) 0%, rgba(120,200,41,0.05) 35%, rgba(0,0,0,0) 70%), linear-gradient(180deg, #050505 0%, #0b0b0b 55%, #080808 100%)",
         }}
       />
       {/* Grid overlay, fading out toward the edges */}
@@ -24,7 +24,7 @@ export function Hero() {
           WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 85%)",
         }}
       />
-      {/* Thin yellow light line along the top */}
+      {/* Thin green light line along the top */}
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[70%] h-px bg-gradient-to-r from-transparent via-electric-500/50 to-transparent" />
 
       {/* Neon glow orbs */}
@@ -44,7 +44,7 @@ export function Hero() {
             <img
               src="/eb-logo.png"
               alt="Early Birds Electric"
-              className="w-40 sm:w-52 lg:w-60 h-auto drop-shadow-[0_10px_40px_rgba(250,204,21,0.25)]"
+              className="w-40 sm:w-52 lg:w-60 h-auto drop-shadow-[0_10px_40px_rgba(120,200,41,0.25)]"
             />
           </motion.div>
 
