@@ -1,6 +1,9 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, Clock, Zap, Star, Shield, Award, ExternalLink } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Zap, Star, Shield, Award, ExternalLink, Users } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
+
+const APPLY_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSd3Uu5nVYmqx9lcQKTGAj8Uw5DcB0jvHZJBr9EqEhUC0G6auA/viewform?usp=header";
 
 const SERVICES_LINKS = [
   { href: "/services#residential", label: "Residential Electrical" },
@@ -32,6 +35,27 @@ export function Footer() {
             className="bg-navy-900 text-electric-500 font-bold px-6 py-1.5 rounded-full text-sm hover:bg-navy-800 transition-colors"
           >
             Call Now: {COMPANY.phone}
+          </a>
+        </div>
+      </div>
+
+      {/* Careers bar */}
+      <div className="bg-navy-900 border-b border-white/10 py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-3 text-center sm:text-left">
+            <Users className="w-5 h-5 text-electric-500 flex-shrink-0 hidden sm:block" />
+            <div>
+              <div className="text-white font-bold">Thinking about joining our team?</div>
+              <div className="text-slate-400 text-sm">We&apos;re always glad to hear from people who take pride in good work.</div>
+            </div>
+          </div>
+          <a
+            href={APPLY_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center bg-electric-500/15 hover:bg-electric-500/25 border border-electric-500/50 hover:border-electric-500 text-electric-400 hover:text-electric-300 font-bold px-6 py-2 rounded-full text-sm transition-all whitespace-nowrap"
+          >
+            Apply Here
           </a>
         </div>
       </div>
