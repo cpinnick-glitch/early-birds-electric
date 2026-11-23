@@ -42,9 +42,9 @@ export function Hero() {
             className="flex justify-center mb-8"
           >
             <img
-              src="/eb-logo.png"
+              src="/eb-logo-white.png"
               alt="Early Birds Electric"
-              className="w-40 sm:w-52 lg:w-60 h-auto drop-shadow-[0_10px_40px_rgba(120,200,41,0.25)]"
+              className="w-52 sm:w-64 lg:w-72 h-auto drop-shadow-[0_10px_40px_rgba(120,200,41,0.25)]"
             />
           </motion.div>
 
