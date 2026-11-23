@@ -4,7 +4,7 @@
 // Required env vars:
 //   ST_CLIENT_ID, ST_CLIENT_SECRET, ST_APP_KEY, ST_TENANT_ID
 // For online booking:
-//   ST_BOOKING_PROVIDER_ID   (id of the "Website" booking provider tag)
+//   ST_BOOKING_PROVIDER_ID   optional; otherwise the "Website" booking provider tag is found or created automatically
 //   ST_DEFAULT_CAMPAIGN_ID   (campaign used for website bookings)
 // Optional:
 //   ST_ENV = "integration" to use ServiceTitan's test environment
@@ -83,9 +83,37 @@ export type BookingInput = {
   priority?: "Low" | "Normal" | "High" | "Urgent";
 };
 
+// Finds the "Website" booking provider tag, creating it if needed, unless
+// ST_BOOKING_PROVIDER_ID is set. Cached for the life of the server instance.
+let cachedProviderId: string | null = null;
+const PROVIDER_TAG_NAME = "Website";
+
+async function getBookingProviderId(): Promise<string> {
+  const fromEnv = env("ST_BOOKING_PROVIDER_ID");
+  if (fromEnv) return fromEnv;
+  if (cachedProviderId) return cachedProviderId;
+  type Tag = { id: number; tagName?: string; name?: string };
+  const list = await stFetch<{ data?: Tag[] }>(
+    `/crm/v2/tenant/{tenant}/booking-provider-tags?name=${encodeURIComponent(PROVIDER_TAG_NAME)}&pageSize=50`,
+  );
+  const match = (list.data ?? []).find(
+    (t) => (t.tagName ?? t.name ?? "").trim().toLowerCase() === PROVIDER_TAG_NAME.toLowerCase(),
+  );
+  if (match) {
+    cachedProviderId = String(match.id);
+    return cachedProviderId;
+  }
+  const created = await stFetch<{ id: number }>(`/crm/v2/tenant/{tenant}/booking-provider-tags`, {
+    method: "POST",
+    body: JSON.stringify({ tagName: PROVIDER_TAG_NAME, description: "Online bookings from earlybirdselectric.com" }),
+  });
+  cachedProviderId = String(created.id);
+  console.log("[servicetitan] created Website booking provider tag", cachedProviderId);
+  return cachedProviderId;
+}
+
 export async function createBooking(input: BookingInput): Promise<{ id: number }> {
-  const providerId = env("ST_BOOKING_PROVIDER_ID");
-  if (!providerId) throw new Error("ST_BOOKING_PROVIDER_ID is not set");
+  const providerId = await getBookingProviderId();
 
   const contacts: { type: string; value: string }[] = [{ type: "MobilePhone", value: input.phone }];
   if (input.email) contacts.push({ type: "Email", value: input.email });

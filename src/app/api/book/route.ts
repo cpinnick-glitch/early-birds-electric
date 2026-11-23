@@ -110,7 +110,7 @@ export async function POST(request: Request) {
     campaignId: campaignId ?? "", details,
   };
 
-  if (isServiceTitanConfigured() && process.env.ST_BOOKING_PROVIDER_ID) {
+  if (isServiceTitanConfigured()) {
     try {
       const booking = await createBooking({
         name: `${firstName} ${lastName}`,
