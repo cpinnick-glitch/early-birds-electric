@@ -42,7 +42,7 @@ export function Navbar() {
           <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
             <div className="w-12 h-12 rounded-xl bg-white p-1 flex-shrink-0 shadow-md group-hover:shadow-electric-500/30 transition-shadow">
               <img
-                src="/birds-logo.jpg"
+                src="/eb-logo-sm.png"
                 alt="Early Birds Electric"
                 className="w-full h-full object-contain"
               />

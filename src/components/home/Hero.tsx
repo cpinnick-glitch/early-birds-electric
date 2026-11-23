@@ -8,15 +8,24 @@ import { COMPANY } from "@/lib/data/company";
 export function Hero() {
   return (
     <section className="relative -mt-20 min-h-screen flex items-center overflow-hidden">
-      {/* Background photo — company truck */}
+      {/* Background: deep black with a brand-yellow glow (no photo) */}
       <div
-        className="absolute inset-0 bg-center bg-cover bg-no-repeat"
-        style={{ backgroundImage: `url('/ebe_van.jpg')` }}
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 55% at 50% 28%, rgba(250,204,21,0.16) 0%, rgba(250,204,21,0.05) 35%, rgba(0,0,0,0) 70%), linear-gradient(180deg, #050505 0%, #0b0b0b 55%, #080808 100%)",
+        }}
       />
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/88" />
-      {/* Grid overlay */}
-      <div className="absolute inset-0 electric-grid opacity-60" />
+      {/* Grid overlay, fading out toward the edges */}
+      <div
+        className="absolute inset-0 electric-grid opacity-70"
+        style={{
+          maskImage: "radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 85%)",
+          WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 85%)",
+        }}
+      />
+      {/* Thin yellow light line along the top */}
+      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[70%] h-px bg-gradient-to-r from-transparent via-electric-500/50 to-transparent" />
 
       {/* Neon glow orbs */}
       <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-electric-500/8 rounded-full blur-[120px] pointer-events-none" />
@@ -32,9 +41,11 @@ export function Hero() {
             transition={{ duration: 0.5 }}
             className="flex justify-center mb-8"
           >
-            <div className="inline-block bg-white rounded-2xl p-3 shadow-2xl shadow-electric-500/20">
-              <img src="/birds-logo.jpg" alt="Early Birds Electric" className="w-24 h-24 sm:w-32 sm:h-32 object-contain" />
-            </div>
+            <img
+              src="/eb-logo.png"
+              alt="Early Birds Electric"
+              className="w-40 sm:w-52 lg:w-60 h-auto drop-shadow-[0_10px_40px_rgba(250,204,21,0.25)]"
+            />
           </motion.div>
 
           {/* Badge */}
