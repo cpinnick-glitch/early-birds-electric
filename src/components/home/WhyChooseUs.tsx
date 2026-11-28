@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Shield, Clock, Star, Award, Wrench, ThumbsUp } from "lucide-react";
-import Image from "next/image";
 
 const REASONS = [
   {
@@ -18,13 +17,13 @@ const REASONS = [
   },
   {
     icon: Star,
-    title: "4.9-Star Reputation",
-    desc: "Dozens of verified 5-star reviews from real Oklahoma homeowners and businesses.",
+    title: "5-Star Reputation",
+    desc: "Every one of our Google and Facebook reviews is 5 stars, from real Oklahoma homeowners and builders.",
   },
   {
     icon: Award,
     title: "BBB A+ Rated",
-    desc: "Accredited through the Better Business Bureau with an A+ rating, earned honestly.",
+    desc: "Rated A+ by the Better Business Bureau, earned honestly.",
   },
   {
     icon: Wrench,
@@ -76,15 +75,15 @@ export function WhyChooseUs() {
             transition={{ duration: 0.7 }}
             className="relative"
           >
-            <div className="relative h-[600px] rounded-3xl overflow-hidden">
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden">
               <img
-                src="/ebe_van.jpg"
-                alt="Early Birds Electric service truck"
-                className="w-full h-full object-cover object-center"
+                src="/team/truck-front.jpg"
+                alt="An Early Birds Electric service truck"
+                className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-black/60" />
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/80 to-transparent" />
               {/* Owner badge */}
-              <div className="absolute bottom-8 left-8 right-8 bg-black/85 backdrop-blur-md border border-electric-500/30 rounded-2xl p-5">
+              <div className="absolute bottom-6 left-6 right-6 bg-black/85 backdrop-blur-md border border-electric-500/30 rounded-2xl p-5">
                 <div className="flex items-center gap-4">
                   <img
                     src="/owner-headshot.png"

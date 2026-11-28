@@ -5,7 +5,7 @@ import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
 import { COMPANY } from "@/lib/data/company";
 
 export const metadata: Metadata = {
-  title: "Service Areas | Early Birds Electric Oklahoma",
+  title: "Electrician Service Areas in the OKC Metro",
   description:
     "Early Birds Electric serves Oklahoma City, Choctaw, Edmond, Norman, Midwest City, Yukon, Moore, Jones and surrounding OKC metro communities. Call (405) 615-8414.",
   alternates: { canonical: "/service-areas" },
@@ -55,12 +55,15 @@ export default function ServiceAreasPage() {
                   </div>
                   <div>
                     <h2 className="font-black text-white text-xl group-hover:text-electric-400 transition-colors">
-                      {area.name}, OK
+                      <Link href={`/service-areas/${area.slug}`}>Electrician in {area.name}, OK</Link>
                     </h2>
                     <p className="text-slate-500 text-sm">{area.county}</p>
                   </div>
                 </div>
-                <p className="text-slate-400 text-sm leading-relaxed mb-6">{area.description}</p>
+                <p className="text-slate-400 text-sm leading-relaxed mb-4">{area.description}</p>
+                <Link href={`/service-areas/${area.slug}`} className="inline-flex items-center gap-1.5 text-electric-500 hover:text-electric-400 text-sm font-bold mb-5">
+                  Electricians in {area.name} <ArrowRight className="w-4 h-4" />
+                </Link>
                 <div className="space-y-1.5">
                   {[
                     "Panel Upgrades & Rewiring",

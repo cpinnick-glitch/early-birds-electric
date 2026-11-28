@@ -5,11 +5,11 @@ import { CalendarCheck, MessageSquare, Phone } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
 
 /** Big, always-visible call button on desktop, with Text and Book Online above it
- *  (mobile already has the sticky bottom bar). */
+ *  (below lg the sticky bottom bar handles this). */
 export function FloatingCallButton() {
   const digits = COMPANY.phone.replace(/[^\d+]/g, "");
   return (
-    <div className="hidden md:flex fixed bottom-6 right-6 z-[60] flex-col items-end gap-3">
+    <div className="hidden lg:flex fixed bottom-6 right-6 z-[60] flex-col items-end gap-3">
       <div className="flex gap-2">
         <a
           href={`sms:${digits}`}

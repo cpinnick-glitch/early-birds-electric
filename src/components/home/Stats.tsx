@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import { COMPANY } from "@/lib/data/company";
 
 const STATS = [
-  { value: 12, suffix: "+", label: "Years in Business", description: "Serving Oklahoma since 2013" },
+  { value: COMPANY.yearsInBusiness, suffix: "+", label: "Years in Business", description: "Serving Oklahoma since 2013" },
   { value: 500, suffix: "+", label: "Projects Completed", description: "Homes & businesses wired right" },
-  { value: 4.9, suffix: "★", label: "Star Rating", description: "Across Google & HomeAdvisor" },
+  { value: 5, suffix: ".0★", label: "Star Rating", description: "Across Google & Facebook" },
   { value: 100, suffix: "%", label: "Licensed & Insured", description: "Every tech, every job" },
 ];
 

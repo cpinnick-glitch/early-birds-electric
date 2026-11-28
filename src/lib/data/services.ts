@@ -102,10 +102,10 @@ export const SERVICES: Service[] = [
   {
     id: "emergency",
     title: "Emergency Electrician",
-    shortDesc: "24/7 emergency electrical service when you need it most.",
-    fullDesc: "Electrical emergencies don't wait for business hours. Call us any time — we respond fast, work safe, and restore your power quickly.",
+    shortDesc: "Emergency electrical service when you need it most. Text or call us.",
+    fullDesc: "Electrical emergencies don't wait for business hours. Text or call us — we respond fast, work safe, and restore your power quickly.",
     icon: "AlertTriangle",
     features: ["Same-day response", "After-hours service", "Power restoration", "Safety shutoffs"],
-    cta: "Call 24/7",
+    cta: "Text or Call Us",
   },
 ];

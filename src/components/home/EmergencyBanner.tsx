@@ -33,7 +33,7 @@ export function EmergencyBanner() {
                 <Zap className="w-5 h-5 text-electric-500" />
               </div>
               <span className="text-electric-500 font-bold text-sm uppercase tracking-widest">
-                24/7 Emergency Electrical Service
+                Emergency Electrical Service · Text or Call Us
               </span>
             </div>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-5">
@@ -60,7 +60,7 @@ export function EmergencyBanner() {
               <Phone className="w-8 h-8 group-hover:animate-pulse" />
               {COMPANY.phone}
             </a>
-            <span className="text-slate-400 text-sm">Live answer — not a recording</span>
+            <span className="text-slate-400 text-sm">Text or call (405) 615-8414</span>
           </motion.div>
         </div>
       </div>

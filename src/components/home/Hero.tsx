@@ -7,7 +7,7 @@ import { COMPANY } from "@/lib/data/company";
 
 export function Hero() {
   return (
-    <section className="relative -mt-20 min-h-screen flex items-center overflow-hidden">
+    <section className="relative -mt-20 overflow-hidden">
       {/* Background: deep black with a brand-green glow (no photo) */}
       <div
         className="absolute inset-0"
@@ -32,22 +32,8 @@ export function Hero() {
       <div className="absolute bottom-1/4 left-1/4 w-[400px] h-[400px] bg-electric-500/5 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-36 pb-28 lg:pt-48 lg:pb-40">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Logo */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex justify-center mb-8"
-          >
-            <img
-              src="/eb-logo-white.png"
-              alt="Early Birds Electric"
-              className="w-52 sm:w-64 lg:w-72 h-auto drop-shadow-[0_10px_40px_rgba(120,200,41,0.25)]"
-            />
-          </motion.div>
-
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-32 pb-0 lg:pt-40">
+        <div className="max-w-6xl mx-auto text-center">
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -57,7 +43,7 @@ export function Hero() {
           >
             <div className="inline-flex items-center gap-2 bg-electric-500/15 border border-electric-500/40 text-electric-400 text-xs sm:text-sm font-bold px-4 py-2 rounded-full">
               <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-electric-400 flex-shrink-0" />
-              <span>4.9 Stars · Oklahoma's Trusted Electricians</span>
+              <span>Locally Owned · Oklahoma City</span>
             </div>
           </motion.div>
 
@@ -66,11 +52,13 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black text-white leading-[0.92] tracking-tight mb-8"
+            className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black text-white leading-[0.92] tracking-tight mb-3"
           >
-            Oklahoma's
-            <span className="block gradient-text glow-text">Trusted</span>
-            Electricians.
+            Early Birds{" "}
+            <span className="block lg:inline gradient-text glow-text">Electric</span>
+            <span className="block text-2xl lg:text-3xl font-bold tracking-normal leading-snug text-white mt-6">
+              Oklahoma City&apos;s Trusted Electricians
+            </span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -78,10 +66,10 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl lg:text-2xl text-slate-300 max-w-2xl mx-auto mb-12 leading-relaxed"
+            className="text-xl lg:text-2xl text-slate-300 max-w-4xl mx-auto mb-10 leading-relaxed"
           >
-            Licensed, insured, and local since 2013. From panel upgrades to full rewires —
-            Early Birds Electric gets it done right the first time.
+            Licensed, insured, and local since 2013. From panel upgrades to full rewires,
+            we get it done right the first time.
           </motion.p>
 
           {/* CTAs */}
@@ -89,18 +77,18 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-5 justify-center mb-20"
+            className="flex flex-col sm:flex-row gap-4 justify-center mb-10"
           >
             <a
               href={`tel:${COMPANY.phone}`}
-              className="group inline-flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-sm sm:text-base px-6 sm:px-8 py-4 sm:py-5 rounded-2xl transition-all duration-200 hover:shadow-2xl hover:shadow-electric-500/40 active:scale-95 whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-3 font-black text-lg h-16 px-8 sm:w-80 rounded-2xl transition-all duration-200 active:scale-95 whitespace-nowrap bg-electric-500 hover:bg-electric-400 text-black hover:shadow-2xl hover:shadow-electric-500/40"
             >
-              <Phone className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+              <Phone className="w-5 h-5 flex-shrink-0" />
               {COMPANY.phone}
             </a>
             <Link
               href="/quote"
-              className="group inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold text-lg sm:text-xl px-7 sm:px-10 py-5 sm:py-6 rounded-2xl transition-all duration-200 hover:border-electric-500/50 active:scale-95 backdrop-blur-sm whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-3 font-black text-lg h-16 px-8 sm:w-80 rounded-2xl transition-all duration-200 active:scale-95 whitespace-nowrap bg-white/5 hover:bg-white/10 border border-white/20 text-white hover:border-electric-500/50 backdrop-blur-sm"
             >
               Get Virtual Estimate
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform flex-shrink-0" />
@@ -112,26 +100,43 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-wrap justify-center gap-6 sm:gap-8"
+            className="flex flex-wrap justify-center gap-3 sm:gap-4"
           >
             {[
               { icon: Shield, text: "Licensed & Insured" },
-              { icon: Star, text: "4.9 Stars · 47+ Reviews" },
-              { icon: Clock, text: "24/7 Emergency Service" },
+              { icon: Star, text: "5-Star Rated" },
+              { icon: Clock, text: "Text or Call Us" },
             ].map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-3 text-slate-400">
-                <div className="w-8 h-8 bg-electric-500/15 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-4 h-4 text-electric-500" />
+              <div
+                key={text}
+                className="flex items-center gap-2.5 rounded-full bg-black/70 backdrop-blur-sm border border-white/15 pl-2 pr-4 py-1.5 shadow-lg shadow-black/40"
+              >
+                <div className="w-7 h-7 bg-electric-500 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Icon className="w-4 h-4 text-black" />
                 </div>
-                <span className="text-sm font-medium whitespace-nowrap">{text}</span>
+                <span className="text-sm font-bold text-white whitespace-nowrap">{text}</span>
               </div>
             ))}
           </motion.div>
         </div>
       </div>
 
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-navy-900 to-transparent pointer-events-none" />
+      {/* Full-width crew photo. It starts behind the buttons (ladders/sky only),
+          darkened at the top for the text; every face sits below the text. */}
+      <div className="relative z-0 -mt-[19.75vw] sm:-mt-[21.75vw] lg:-mt-[25.75vw] pointer-events-none select-none">
+        <img
+          src="/team/hero-crew-tall.jpg"
+          alt="The Early Birds Electric crew with their work truck"
+          className="block w-full max-w-[1920px] mx-auto h-auto"
+          style={{
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.18) 10%, rgba(0,0,0,0.45) 20%, rgba(0,0,0,0.8) 28%, black 34%, black 90%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.18) 10%, rgba(0,0,0,0.45) 20%, rgba(0,0,0,0.8) 28%, black 34%, black 90%, transparent 100%)",
+          }}
+        />
+      </div>
+
     </section>
   );
 }

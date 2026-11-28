@@ -10,17 +10,20 @@ import { EmergencyBanner } from "@/components/home/EmergencyBanner";
 import { FAQSection } from "@/components/home/FAQSection";
 import { BigPhoneBanner } from "@/components/home/BigPhoneBanner";
 import { HolidaySpecials } from "@/components/home/HolidaySpecials";
+import { JsonLd, faqLd } from "@/components/seo/JsonLd";
+import { FAQS } from "@/lib/data/faqs";
 
 export const metadata: Metadata = {
-  title: "Early Birds Electric | Licensed Oklahoma City Electricians",
+  title: { absolute: "Electrician in Oklahoma City, OK | Early Birds Electric" },
   description:
-    "Early Birds Electric — trusted Oklahoma electricians since 2013. Panel upgrades, rewiring, EV chargers, emergency service & more. Serving OKC, Choctaw, Edmond, Norman. Call (405) 615-8414.",
+    "Licensed Oklahoma City electricians since 2013. Repairs, panel upgrades, rewiring, EV chargers and emergency service across the OKC metro. Call (405) 615-8414.",
   alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={faqLd(FAQS)} />
       <Hero />
       <HolidaySpecials />
       <BigPhoneBanner />

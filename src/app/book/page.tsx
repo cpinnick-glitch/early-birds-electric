@@ -3,7 +3,7 @@ import { Clock, Phone, ShieldCheck } from "lucide-react";
 import { BookingForm } from "@/components/booking/BookingForm";
 
 export const metadata: Metadata = {
-  title: "Book Online | Early Birds Electric Oklahoma",
+  title: "Book an Electrician Online in OKC",
   description:
     "Book an electrician online with Early Birds Electric. Pick a day and time window and we'll confirm fast. Serving OKC, Choctaw, Edmond, Norman and the metro.",
   alternates: { canonical: "/book" },

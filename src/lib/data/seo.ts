@@ -1,0 +1,548 @@
+// SEO content for the individual service and city pages.
+// Keep claims factual: only what Early Birds Electric actually does and offers.
+
+export interface FAQ {
+  q: string;
+  a: string;
+}
+
+export interface ServiceSEO {
+  id: string; // matches SERVICES[].id
+  slug: string; // URL: /services/<slug>
+  keyword: string; // main search phrase, e.g. "panel upgrade"
+  metaTitle: string;
+  metaDesc: string;
+  h1: string;
+  intro: string[];
+  signsTitle: string;
+  signs: string[];
+  faqs: FAQ[];
+  related: string[]; // other service slugs
+}
+
+export const SERVICE_SEO: ServiceSEO[] = [
+  {
+    id: "residential",
+    slug: "residential-electrician",
+    keyword: "residential electrician",
+    metaTitle: "Residential Electrician in Oklahoma City",
+    metaDesc:
+      "Licensed residential electrician serving Oklahoma City and the metro. Outlets, lighting, ceiling fans, safety inspections and more. Call or text (405) 615-8414.",
+    h1: "Residential Electrician in Oklahoma City",
+    intro: [
+      "Early Birds Electric is a licensed residential electrician serving homeowners across the Oklahoma City metro. From adding an outlet to wiring a whole addition, we handle the electrical work in your home safely, cleanly and up to code.",
+      "We're locally owned and based in Choctaw, so our trucks are already working in your area. You get a straight answer, an upfront price, and an electrician who treats your home with respect.",
+    ],
+    signsTitle: "Common home electrical jobs we handle",
+    signs: [
+      "Adding or moving outlets and switches",
+      "Installing ceiling fans, light fixtures and dimmers",
+      "Dedicated circuits for appliances, shops and hot tubs",
+      "GFCI and AFCI protection for kitchens, baths and bedrooms",
+      "Whole-home electrical safety inspections",
+      "Wiring for remodels, additions and garages",
+    ],
+    faqs: [
+      {
+        q: "Do you do small residential electrical jobs?",
+        a: "Yes. No job is too small, whether it's one outlet, a light fixture or a breaker that keeps tripping. Many of our home repairs are flat-rate, so you know the price before we start.",
+      },
+      {
+        q: "Are your electricians licensed in Oklahoma?",
+        a: "Yes. Early Birds Electric, LLC is a licensed Oklahoma electrical contractor (OK License #092897 / CON-008428) and fully insured.",
+      },
+      {
+        q: "Can I get a price before you come out?",
+        a: "For many jobs, yes. Send us photos through our virtual estimate form or text us and we'll give you a fair, upfront price.",
+      },
+    ],
+    related: ["electrical-repairs", "lighting-installation", "panel-upgrades"],
+  },
+  {
+    id: "commercial",
+    slug: "commercial-electrician",
+    keyword: "commercial electrician",
+    metaTitle: "Commercial Electrician in Oklahoma City",
+    metaDesc:
+      "Commercial electrical contractor for OKC businesses: office and retail wiring, lighting, buildouts and code upgrades. Licensed and insured. Call (405) 615-8414.",
+    h1: "Commercial Electrician in Oklahoma City",
+    intro: [
+      "Early Birds Electric provides commercial electrical service for offices, retail spaces, shops and small businesses across the Oklahoma City metro. We work around your schedule to keep your doors open while the job gets done.",
+      "From a tenant buildout to new lighting or a code-compliance upgrade, our licensed electricians handle the wiring, permits and inspections so you can focus on running your business.",
+    ],
+    signsTitle: "Commercial electrical services",
+    signs: [
+      "Office and retail wiring and lighting",
+      "Tenant finish-outs and buildouts",
+      "LED lighting upgrades and retrofits",
+      "Dedicated circuits for equipment",
+      "Code compliance corrections and inspections",
+      "Exterior and parking lot lighting",
+    ],
+    faqs: [
+      {
+        q: "Can you work after hours so we don't have to close?",
+        a: "In many cases, yes. Tell us your business hours and we'll plan the work to keep disruption to a minimum.",
+      },
+      {
+        q: "Do you pull commercial permits?",
+        a: "Yes. We handle the permits and schedule the inspections for the work we do.",
+      },
+      {
+        q: "Do you work with general contractors?",
+        a: "Yes. We coordinate with builders and general contractors on buildouts and new construction.",
+      },
+    ],
+    related: ["lighting-installation", "new-construction-wiring", "electrical-troubleshooting"],
+  },
+  {
+    id: "panel-upgrades",
+    slug: "panel-upgrades",
+    keyword: "panel upgrade",
+    metaTitle: "Electrical Panel Upgrade in Oklahoma City",
+    metaDesc:
+      "Electrical panel upgrades and 200-amp service upgrades in Oklahoma City. Permitted, inspected work by a licensed electrician. Call or text (405) 615-8414.",
+    h1: "Electrical Panel Upgrades in Oklahoma City",
+    intro: [
+      "Your electrical panel is the heart of your home's power. Older panels, and panels that are simply too small for today's appliances, EV chargers and HVAC systems, can overheat, trip constantly or become a fire risk.",
+      "Early Birds Electric replaces outdated panels and upgrades homes to 200-amp service across the Oklahoma City metro. We pull the permit, coordinate with the utility when needed, and leave you with a clean, labeled panel that's ready for the future.",
+    ],
+    signsTitle: "Signs you may need a panel upgrade",
+    signs: [
+      "Breakers trip often or won't stay reset",
+      "Your home still has a 100-amp (or smaller) service",
+      "Lights dim when the AC or a big appliance turns on",
+      "The panel is warm, buzzing, rusty or shows scorch marks",
+      "You're adding an EV charger, hot tub, shop or addition",
+      "Your insurance company or home inspector flagged the panel",
+    ],
+    faqs: [
+      {
+        q: "How long does a panel upgrade take?",
+        a: "Most panel replacements are done in one day. Your power will be off for part of that day while we swap the panel.",
+      },
+      {
+        q: "Do you handle the permit and inspection?",
+        a: "Yes. We pull the permit and schedule the inspection, and we coordinate with the utility if the meter needs to be disconnected.",
+      },
+      {
+        q: "Do I need 200-amp service?",
+        a: "Many homes do, especially if you're adding an EV charger, electric HVAC or a shop. We'll look at your current load and tell you honestly what you need.",
+      },
+    ],
+    related: ["ev-charger-installation", "home-rewiring", "generator-installation"],
+  },
+  {
+    id: "electrical-repairs",
+    slug: "electrical-repairs",
+    keyword: "electrical repair",
+    metaTitle: "Electrical Repair in Oklahoma City",
+    metaDesc:
+      "Fast electrical repairs in Oklahoma City: dead outlets, tripping breakers, flickering lights and damaged wiring. Flat-rate pricing. Call or text (405) 615-8414.",
+    h1: "Electrical Repair in Oklahoma City",
+    intro: [
+      "Dead outlets, flickering lights, breakers that keep tripping or a switch that feels warm are all signs something isn't right. Early Birds Electric finds the cause and fixes it safely, so the problem doesn't come back.",
+      "Most of our repairs are priced flat-rate, so you know the cost before the work starts. We serve homes and businesses across the Oklahoma City metro.",
+    ],
+    signsTitle: "Electrical problems we fix",
+    signs: [
+      "Outlets or switches that stopped working",
+      "Breakers that trip again and again",
+      "Flickering or dimming lights",
+      "Warm, buzzing or discolored outlets and switches",
+      "Burning smell or sparks from an outlet",
+      "Damaged wiring from pests, storms or DIY work",
+    ],
+    faqs: [
+      {
+        q: "Is a burning smell from an outlet an emergency?",
+        a: "Yes. Stop using the outlet, turn off that breaker if you can do so safely, and text or call us right away. If you see smoke or flames, call 911 first.",
+      },
+      {
+        q: "Do you charge a trip fee?",
+        a: "If we only diagnose the problem, there's a service call fee. When we do the repair, the flat-rate price covers it.",
+      },
+      {
+        q: "Do you repair commercial electrical too?",
+        a: "Yes. We handle repairs for homes and businesses.",
+      },
+    ],
+    related: ["electrical-troubleshooting", "emergency-electrician", "residential-electrician"],
+  },
+  {
+    id: "generator",
+    slug: "generator-installation",
+    keyword: "generator installation",
+    metaTitle: "Generator Installation in Oklahoma City",
+    metaDesc:
+      "Standby and portable generator installation in Oklahoma City, with transfer switches and safe hookups for storm season. Call or text (405) 615-8414.",
+    h1: "Generator Installation in Oklahoma City",
+    intro: [
+      "Oklahoma storms, ice and high winds can knock the power out for hours or days. A properly installed generator keeps your lights, fridge, well pump and HVAC running when the grid goes down.",
+      "Early Birds Electric installs standby generators and safe hookups for portable generators, including transfer switches and interlock kits, so you never have to run extension cords through a window or back-feed your home.",
+    ],
+    signsTitle: "Generator services",
+    signs: [
+      "Whole-home standby generator hookup",
+      "Transfer switch installation",
+      "Generator interlock kits and inlet boxes for portable generators",
+      "Choosing which circuits to back up",
+      "Permits and inspections",
+      "Ongoing service and maintenance",
+    ],
+    faqs: [
+      {
+        q: "Can I plug my portable generator into my house?",
+        a: "Only through a transfer switch or an approved interlock kit. Back-feeding through an outlet is dangerous for you and for utility workers. We install the right hookup so you can do it safely.",
+      },
+      {
+        q: "What size generator do I need?",
+        a: "It depends on what you want to run during an outage. We'll walk through your must-have circuits and help you pick the right setup.",
+      },
+      {
+        q: "How long does a generator hookup take?",
+        a: "A transfer switch or interlock for a portable generator is usually done in a day. Standby generator installs depend on the unit and site prep.",
+      },
+    ],
+    related: ["panel-upgrades", "emergency-electrician", "residential-electrician"],
+  },
+  {
+    id: "ev-charger",
+    slug: "ev-charger-installation",
+    keyword: "EV charger installation",
+    metaTitle: "EV Charger Installation in Oklahoma City",
+    metaDesc:
+      "Level 2 home EV charger installation in Oklahoma City. Dedicated 240V circuit, permit and inspection, any EV brand. Call or text (405) 615-8414.",
+    h1: "EV Charger Installation in Oklahoma City",
+    intro: [
+      "A Level 2 home charger can fully charge most electric vehicles overnight. Early Birds Electric installs Level 2 EV chargers for Tesla, Ford, Chevy, Rivian and every other brand across the Oklahoma City metro.",
+      "We check whether your panel can handle the load, run a dedicated 240-volt circuit to your garage or driveway, mount the charger or install the outlet, and handle the permit and inspection.",
+    ],
+    signsTitle: "What's included in an EV charger install",
+    signs: [
+      "Load check of your electrical panel",
+      "Dedicated 240V circuit sized for your charger",
+      "Hardwired charger or NEMA 14-50 outlet",
+      "Indoor garage or outdoor-rated installs",
+      "Panel upgrade if your service is too small",
+      "Permit and inspection",
+    ],
+    faqs: [
+      {
+        q: "Do I need a panel upgrade for an EV charger?",
+        a: "Not always. Many homes have room for the circuit. If your panel is full or your service is too small, we'll explain the options, including load management or a panel upgrade.",
+      },
+      {
+        q: "Hardwired charger or outlet: which is better?",
+        a: "Both work. Hardwired chargers can usually charge a little faster and hold up well outdoors. A 14-50 outlet lets you plug in the mobile charger that came with your car. We'll help you choose.",
+      },
+      {
+        q: "Can you install a charger outside?",
+        a: "Yes. We use outdoor-rated equipment and wiring methods for driveway and carport installs.",
+      },
+    ],
+    related: ["panel-upgrades", "residential-electrician", "generator-installation"],
+  },
+  {
+    id: "lighting",
+    slug: "lighting-installation",
+    keyword: "lighting installation",
+    metaTitle: "Lighting Installation in Oklahoma City",
+    metaDesc:
+      "Recessed LED lighting, light fixtures, ceiling fans, outdoor security and landscape lighting installed in Oklahoma City. Call or text (405) 615-8414.",
+    h1: "Lighting Installation in Oklahoma City",
+    intro: [
+      "Good lighting changes how a home feels and how safe it is at night. Early Birds Electric installs indoor and outdoor lighting across the Oklahoma City metro, from a single fixture to a full recessed LED layout.",
+      "We plan the layout with you, run new circuits when needed, and add dimmers and smart switches so your lighting works the way you want it to.",
+    ],
+    signsTitle: "Lighting we install",
+    signs: [
+      "Recessed (can) LED lighting",
+      "Light fixtures, chandeliers and pendants",
+      "Ceiling fans, including new fan boxes",
+      "Outdoor security and motion lights",
+      "Landscape and porch lighting",
+      "Dimmers and smart switches",
+    ],
+    faqs: [
+      {
+        q: "Can you add recessed lights to a finished ceiling?",
+        a: "Yes. In most homes we can add LED recessed lights through the ceiling with very little drywall repair.",
+      },
+      {
+        q: "Can you hang a ceiling fan where there's only a light?",
+        a: "Usually, yes. We'll make sure the box is fan-rated and replace it if it isn't.",
+      },
+      {
+        q: "Can you put outdoor lights on a timer or motion sensor?",
+        a: "Yes. We can add motion sensors, timers, photocells or smart switches to outdoor lighting.",
+      },
+    ],
+    related: ["residential-electrician", "commercial-electrician", "electrical-repairs"],
+  },
+  {
+    id: "troubleshooting",
+    slug: "electrical-troubleshooting",
+    keyword: "electrical troubleshooting",
+    metaTitle: "Electrical Troubleshooting in OKC",
+    metaDesc:
+      "Can't find the electrical problem? Our licensed electricians diagnose tripping breakers, dead circuits and GFCI issues in Oklahoma City. Call (405) 615-8414.",
+    h1: "Electrical Troubleshooting in Oklahoma City",
+    intro: [
+      "Some electrical problems are easy to spot. Others, like a circuit that dies at random or a breaker that trips only at night, take real testing to track down. That's where we come in.",
+      "Early Birds Electric uses step-by-step testing to find the actual cause, then explains what we found and what it will cost to fix before we do any work.",
+    ],
+    signsTitle: "Problems we track down",
+    signs: [
+      "Part of the house lost power",
+      "Breakers or GFCIs that trip with no clear reason",
+      "Lights that flicker or outlets that work some of the time",
+      "Shocks or tingles from appliances or fixtures",
+      "Problems after a storm or a remodel",
+      "Failed inspection items",
+    ],
+    faqs: [
+      {
+        q: "How much does troubleshooting cost?",
+        a: "We charge a service call and diagnostic fee to find the problem. If you approve the repair, we quote it upfront before we start.",
+      },
+      {
+        q: "Half my house has no power. What should I check first?",
+        a: "Check your panel for a tripped breaker and reset it once. If it trips again or nothing is tripped, text or call us. It can be a loose connection, which needs a pro.",
+      },
+      {
+        q: "Do you fix the problem the same day?",
+        a: "Often, yes. Our trucks carry common parts, so many problems are diagnosed and fixed in one visit.",
+      },
+    ],
+    related: ["electrical-repairs", "emergency-electrician", "panel-upgrades"],
+  },
+  {
+    id: "rewiring",
+    slug: "home-rewiring",
+    keyword: "home rewiring",
+    metaTitle: "Home Rewiring in Oklahoma City",
+    metaDesc:
+      "Whole-home and partial rewiring in Oklahoma City. Replace knob-and-tube, aluminum or damaged wiring with safe, code-compliant work. Call (405) 615-8414.",
+    h1: "Home Rewiring in Oklahoma City",
+    intro: [
+      "Old wiring wears out. Knob-and-tube, early aluminum branch wiring and brittle cloth-covered wire weren't made for today's electrical loads, and some insurance companies won't cover homes that still have them.",
+      "Early Birds Electric rewires homes across the Oklahoma City metro, room by room or the whole house. We plan the work to keep drywall damage low, handle the permit and inspection, and leave your home safe and up to code.",
+    ],
+    signsTitle: "Signs your home may need rewiring",
+    signs: [
+      "Knob-and-tube or cloth-covered wiring",
+      "Aluminum branch-circuit wiring",
+      "Two-prong outlets with no ground",
+      "Frequent tripping or warm outlets and switches",
+      "An insurance company or home inspector flagged the wiring",
+      "Remodeling an older home",
+    ],
+    faqs: [
+      {
+        q: "How long does a whole-home rewire take?",
+        a: "Most full rewires take several days, depending on the size of the home and how easy the attic and walls are to reach. We'll give you a timeline before we start.",
+      },
+      {
+        q: "Can I stay in my home during a rewire?",
+        a: "Usually, yes. We plan the work in stages and will let you know ahead of time when the power needs to be off.",
+      },
+      {
+        q: "Can you rewire just part of the house?",
+        a: "Yes. We can rewire the problem areas first and do the rest later.",
+      },
+    ],
+    related: ["panel-upgrades", "electrical-repairs", "residential-electrician"],
+  },
+  {
+    id: "new-construction",
+    slug: "new-construction-wiring",
+    keyword: "new construction electrician",
+    metaTitle: "New Construction Electrician in OKC",
+    metaDesc:
+      "New construction electrical for homes and additions in the OKC metro: rough-in, panel, finish and inspections. We work with builders. Call (405) 615-8414.",
+    h1: "New Construction Electrician in Oklahoma City",
+    intro: [
+      "Early Birds Electric wires new homes, additions and shops across the Oklahoma City metro. We handle the full job, from temporary power and rough-in to the panel, trim-out and final inspection.",
+      "We work directly with builders and homeowners, show up when the schedule says we will, and keep the job site clean.",
+    ],
+    signsTitle: "New construction services",
+    signs: [
+      "Temporary power poles",
+      "Rough-in wiring",
+      "Service entrance and panel installation",
+      "Trim-out: devices, fixtures and fans",
+      "Additions, garages and shops",
+      "Inspections and builder coordination",
+    ],
+    faqs: [
+      {
+        q: "Do you work with custom home builders?",
+        a: "Yes. We work with builders and owner-builders across the metro.",
+      },
+      {
+        q: "Can you wire an addition or a detached shop?",
+        a: "Yes, including running a new feeder or sub-panel if needed.",
+      },
+      {
+        q: "Do you handle inspections?",
+        a: "Yes. We schedule the rough-in and final inspections for our work.",
+      },
+    ],
+    related: ["panel-upgrades", "commercial-electrician", "lighting-installation"],
+  },
+  {
+    id: "emergency",
+    slug: "emergency-electrician",
+    keyword: "emergency electrician",
+    metaTitle: "Emergency Electrician in Oklahoma City",
+    metaDesc:
+      "Electrical emergency in the OKC metro? Text or call Early Birds Electric at (405) 615-8414 for fast help with power loss, burning smells and storm damage.",
+    h1: "Emergency Electrician in Oklahoma City",
+    intro: [
+      "Some electrical problems can't wait: a burning smell, sparks, a hot panel, or no power after a storm. Text or call Early Birds Electric and we'll get someone to you as quickly as we can.",
+      "We serve the whole Oklahoma City metro from our base in Choctaw. When we arrive, we make things safe first, then explain the fix and the price before we do the repair.",
+    ],
+    signsTitle: "When to text or call us right away",
+    signs: [
+      "Burning smell, smoke or sparks from an outlet or panel",
+      "A warm or buzzing electrical panel",
+      "Power out in part of the house but not the neighbors'",
+      "Storm damage to your meter, mast or service line",
+      "Water near outlets or the panel",
+      "A breaker that trips again as soon as it's reset",
+    ],
+    faqs: [
+      {
+        q: "What should I do first in an electrical emergency?",
+        a: "If there's smoke or fire, get out and call 911. Otherwise, if it's safe, turn off the affected breaker or the main breaker, then text or call us at (405) 615-8414.",
+      },
+      {
+        q: "Do you work weekends?",
+        a: "Yes, for emergencies. Text or call us and we'll get back to you as fast as we can.",
+      },
+      {
+        q: "My meter or service mast was damaged in a storm. Can you fix it?",
+        a: "Yes. We repair storm-damaged meter bases and service masts and coordinate with the utility to get your power back on.",
+      },
+    ],
+    related: ["electrical-repairs", "electrical-troubleshooting", "generator-installation"],
+  },
+];
+
+export function serviceBySlug(slug: string) {
+  return SERVICE_SEO.find((s) => s.slug === slug);
+}
+
+export function serviceById(id: string) {
+  return SERVICE_SEO.find((s) => s.id === id);
+}
+
+export interface CitySEO {
+  slug: string; // matches SERVICE_AREAS[].slug
+  intro: string;
+  nearby: string[]; // other city slugs
+}
+
+export const CITY_SEO: CitySEO[] = [
+  {
+    slug: "oklahoma-city",
+    intro:
+      "From older neighborhoods near downtown to newer subdivisions on the edges of town, Oklahoma City homes need everything from panel upgrades to full rewires. Our crews work across OKC every week, so help is never far away.",
+    nearby: ["midwest-city", "del-city", "nichols-hills", "edmond"],
+  },
+  {
+    slug: "choctaw",
+    intro:
+      "Choctaw is our hometown and where Early Birds Electric got its start in 2013. We know the area's homes, from established neighborhoods to acreage properties and new builds, and we're usually just minutes away.",
+    nearby: ["harrah", "midwest-city", "jones", "del-city"],
+  },
+  {
+    slug: "edmond",
+    intro:
+      "Edmond homeowners call us for panel upgrades, EV charger installs, lighting and remodel wiring. Whether your home is a newer build or an established one, we bring the same licensed, permitted work.",
+    nearby: ["oklahoma-city", "nichols-hills", "jones"],
+  },
+  {
+    slug: "norman",
+    intro:
+      "We serve Norman homes and businesses with repairs, panel upgrades, generator hookups and new construction wiring. Text or call for an upfront price before any work starts.",
+    nearby: ["moore", "oklahoma-city", "del-city"],
+  },
+  {
+    slug: "midwest-city",
+    intro:
+      "Midwest City is right next door to our Choctaw home base. Many homes here are decades old, so we do a lot of panel replacements, rewiring and outlet upgrades, along with everyday repairs.",
+    nearby: ["del-city", "choctaw", "oklahoma-city", "harrah"],
+  },
+  {
+    slug: "yukon",
+    intro:
+      "Yukon homeowners and businesses count on us for repairs, lighting, EV chargers and panel upgrades on the west side of the metro.",
+    nearby: ["mustang", "oklahoma-city"],
+  },
+  {
+    slug: "moore",
+    intro:
+      "Moore knows Oklahoma storms. We install generator hookups and transfer switches, repair storm-damaged meters and service lines, and handle everyday electrical work across Moore.",
+    nearby: ["norman", "oklahoma-city", "del-city"],
+  },
+  {
+    slug: "jones",
+    intro:
+      "We serve Jones and the surrounding rural area, including acreage homes, shops and barns that need long circuit runs, sub-panels and outdoor lighting.",
+    nearby: ["choctaw", "harrah", "edmond"],
+  },
+  {
+    slug: "del-city",
+    intro:
+      "Del City is just down the road from our base in Choctaw. We handle repairs, panel upgrades, rewiring and safety inspections for Del City homes and businesses.",
+    nearby: ["midwest-city", "oklahoma-city", "choctaw"],
+  },
+  {
+    slug: "nichols-hills",
+    intro:
+      "Many Nichols Hills homes are larger, established properties where careful work matters. We handle panel upgrades, rewiring, lighting design and remodel wiring with clean, respectful crews.",
+    nearby: ["oklahoma-city", "edmond"],
+  },
+  {
+    slug: "harrah",
+    intro:
+      "Harrah is close to home for us. We serve homes, acreage properties and shops with repairs, sub-panels, generator hookups and new construction wiring.",
+    nearby: ["choctaw", "jones", "midwest-city"],
+  },
+  {
+    slug: "mustang",
+    intro:
+      "Mustang keeps growing, and we're growing with it. We wire new construction and additions and handle repairs, EV chargers and panel upgrades for existing homes.",
+    nearby: ["yukon", "oklahoma-city"],
+  },
+  {
+    slug: "spencer",
+    intro:
+      "Spencer is a short drive from our base in Choctaw. We handle outlet and wiring repairs, panel upgrades, rewiring of older homes and generator hookups across Spencer.",
+    nearby: ["midwest-city", "oklahoma-city", "choctaw"],
+  },
+  {
+    slug: "nicoma-park",
+    intro:
+      "Nicoma Park sits right next to Choctaw, so our crews are close by. We handle everyday repairs, panel upgrades, rewiring and generator hookups for Nicoma Park homes.",
+    nearby: ["choctaw", "midwest-city", "harrah"],
+  },
+  {
+    slug: "goldsby",
+    intro:
+      "Goldsby is growing fast, and new homes need wiring done right. We handle new construction rough-in and finish, plus panel upgrades, EV chargers and generator hookups for existing homes.",
+    nearby: ["norman", "moore"],
+  },
+  {
+    slug: "kingfisher",
+    intro:
+      "We serve Kingfisher homeowners and builders with new construction wiring, panel upgrades, generator hookups and repairs, including acreage homes and shops.",
+    nearby: ["oklahoma-city", "edmond"],
+  },
+];
+
+export function cityBySlug(slug: string) {
+  return CITY_SEO.find((c) => c.slug === slug);
+}

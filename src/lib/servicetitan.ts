@@ -178,3 +178,12 @@ export async function getCustomerMobile(customerId: number): Promise<string | nu
   const mobile = res.data.find((c) => c.type === "MobilePhone");
   return mobile?.value ?? null;
 }
+
+export async function getCustomerEmail(customerId: number): Promise<string | null> {
+  const res = await stFetch<{ data: { type: string; value: string }[] }>(
+    `/crm/v2/tenant/{tenant}/customers/${customerId}/contacts`,
+  );
+  const email = res.data.find((c) => c.type === "Email" && /.+@.+\..+/.test(c.value));
+  return email?.value.trim() ?? null;
+}
+

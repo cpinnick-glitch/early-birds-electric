@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { trackConversion, getAdSource } from "@/lib/ads";
 import { CheckCircle2, Loader2, Phone } from "lucide-react";
 
 const SERVICES = [
@@ -108,7 +109,7 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
   const [form, setForm] = useState<Form>(EMPTY);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
-  const days = useMemo(upcomingDays, []);
+  const days = useMemo(() => upcomingDays(), []);
 
   const set = <K extends keyof Form>(key: K, value: Form[K]) => setForm((f) => ({ ...f, [key]: value }));
 
@@ -125,11 +126,12 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
       const res = await fetch("/api/book", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, campaign }),
+        body: JSON.stringify({ ...form, campaign, adSource: getAdSource() }),
       });
       const json = (await res.json()) as { ok: boolean; error?: string };
       if (!json.ok) throw new Error(json.error ?? "Something went wrong.");
       setStatus("done");
+      trackConversion("lead");
     } catch (err) {
       setError((err as Error).message);
       setStatus("error");

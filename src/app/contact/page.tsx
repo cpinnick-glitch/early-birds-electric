@@ -4,9 +4,9 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { COMPANY } from "@/lib/data/company";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Early Birds Electric Oklahoma",
+  title: "Contact Our Oklahoma City Electricians",
   description:
-    "Contact Early Birds Electric — Oklahoma City's trusted electricians. Call (405) 615-8414, email us, or fill out our contact form. Emergency service available 24/7.",
+    "Contact Early Birds Electric, Oklahoma City's trusted electricians. Call or text (405) 615-8414, email us, or use our contact form.",
   alternates: { canonical: "/contact" },
 };
 
@@ -64,7 +64,7 @@ export default function ContactPage() {
                     <div className="font-bold text-white text-xl group-hover:text-electric-400 transition-colors">
                       {COMPANY.phone}
                     </div>
-                    <div className="text-slate-500 text-sm">24/7 for emergencies</div>
+                    <div className="text-slate-500 text-sm">Text or call us</div>
                   </div>
                 </a>
                 <a href={`mailto:${COMPANY.email}`} className="flex items-start gap-4 group">

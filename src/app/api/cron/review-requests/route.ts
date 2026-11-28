@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCustomerMobile, getCustomerName, isServiceTitanConfigured, listCompletedJobs } from "@/lib/servicetitan";
+import { getCustomerEmail, getCustomerMobile, getCustomerName, isServiceTitanConfigured, listCompletedJobs } from "@/lib/servicetitan";
 import { isSmsConfigured, sendSms, toE164 } from "@/lib/sms";
 
 // Runs once a day (see vercel.json). Texts a Google review link to customers
@@ -10,6 +10,8 @@ import { isSmsConfigured, sendSms, toE164 } from "@/lib/sms";
 //   GOOGLE_REVIEW_URL            your Google review link
 //   REVIEW_TEXTS_ENABLED=true    actually send; otherwise it only reports who would get a text
 //   REVIEW_BUSINESS_UNIT_IDS     optional, comma-separated (e.g. only "Electrical - Service")
+//   REVIEW_EMAILS_ENABLED=true   when texting isn't set up (no Twilio), email the review link instead
+//                                to customers with an email on file (uses RESEND_API_KEY)
 
 export const maxDuration = 60;
 
@@ -23,6 +25,8 @@ export async function GET(request: Request) {
   }
   const reviewUrl = (process.env.GOOGLE_REVIEW_URL ?? "").trim();
   const sending = process.env.REVIEW_TEXTS_ENABLED === "true" && isSmsConfigured() && Boolean(reviewUrl);
+  const resendKey = (process.env.RESEND_API_KEY ?? "").trim();
+  const emailing = !sending && process.env.REVIEW_EMAILS_ENABLED === "true" && Boolean(resendKey) && Boolean(reviewUrl);
 
   const until = new Date();
   const since = new Date(until.getTime() - 24 * 3600_000);
@@ -39,14 +43,26 @@ export async function GET(request: Request) {
     if (seen.has(job.customerId)) continue;
     seen.add(job.customerId);
     try {
+      if (!sending) {
+        // Email fallback (or dry run of it) when texting isn't configured.
+        const email = await getCustomerEmail(job.customerId);
+        if (!email) {
+          results.push({ jobId: job.id, status: "no email on file" });
+          continue;
+        }
+        if (!emailing) {
+          results.push({ jobId: job.id, status: "would email (dry run)" });
+          continue;
+        }
+        const first = firstName(await getCustomerName(job.customerId));
+        await sendReviewEmail(resendKey, email, first, reviewUrl);
+        results.push({ jobId: job.id, status: "emailed" });
+        continue;
+      }
       const mobile = await getCustomerMobile(job.customerId);
       const to = mobile ? toE164(mobile) : null;
       if (!to) {
         results.push({ jobId: job.id, status: "no mobile number" });
-        continue;
-      }
-      if (!sending) {
-        results.push({ jobId: job.id, status: "would send (dry run)" });
         continue;
       }
       const name = await getCustomerName(job.customerId);
@@ -64,6 +80,46 @@ export async function GET(request: Request) {
     }
   }
 
-  console.log("[review-requests]", JSON.stringify({ sending, count: results.length, results }));
-  return NextResponse.json({ ok: true, sending, window: { since, until }, results });
+  console.log("[review-requests]", JSON.stringify({ sending, emailing, count: results.length, results }));
+  return NextResponse.json({ ok: true, sending, emailing, window: { since, until }, results });
+}
+
+function firstName(name: string): string {
+  const first = name.trim().split(/\s+/)[0] ?? "";
+  if (!first || /[^A-Za-z'-]/.test(first)) return "";
+  return first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
+}
+
+function esc(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+async function sendReviewEmail(apiKey: string, to: string, first: string, reviewUrl: string) {
+  const hi = first ? `Hi ${esc(first)},` : "Hi there,";
+  const html = `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#111;max-width:560px">
+<p>${hi}</p>
+<p>Thank you for choosing Early Birds Electric. We hope everything is working perfectly.</p>
+<p>If you have a minute, would you share your experience on Google? Reviews help neighbors find a local electrician they can trust, and they mean a lot to our crew.</p>
+<p style="margin:28px 0"><a href="${esc(reviewUrl)}" style="background:#84cc16;color:#000;font-weight:bold;text-decoration:none;padding:14px 22px;border-radius:8px;display:inline-block">Leave a Google review</a></p>
+<p>If anything isn't right, just reply to this email or call or text (405) 615-8414 and we'll make it right.</p>
+<p>Thanks again,<br>Chris Pinnick<br>Early Birds Electric</p>
+</div>`;
+  const text = `${hi.replace(/&[a-z]+;/g, "")}\n\nThank you for choosing Early Birds Electric. If you have a minute, would you share your experience on Google? ${reviewUrl}\n\nIf anything isn't right, reply to this email or call or text (405) 615-8414.\n\nThanks again,\nChris Pinnick, Early Birds Electric`;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: "Early Birds Electric <reviews@earlybirdselectric.com>",
+      to: [to],
+      reply_to: "earlybirdselectric@gmail.com",
+      subject: "Thanks from Early Birds Electric",
+      html,
+      text,
+    }),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    const j = (await res.json().catch(() => ({}))) as { message?: string };
+    throw new Error(j.message ?? `Resend ${res.status}`);
+  }
 }

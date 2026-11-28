@@ -7,11 +7,12 @@ import {
 } from "lucide-react";
 import { SERVICES } from "@/lib/data/services";
 import { COMPANY } from "@/lib/data/company";
+import { serviceById } from "@/lib/data/seo";
 
 export const metadata: Metadata = {
-  title: "Electrical Services | Early Birds Electric Oklahoma",
+  title: "Electrical Services in Oklahoma City",
   description:
-    "Full-service electricians in Oklahoma City: panel upgrades, rewiring, EV chargers, generator hookup, emergency electrical, residential & commercial. Call (405) 615-8414.",
+    "Oklahoma City electricians for panel upgrades, rewiring, EV chargers, generators, repairs and emergencies. Residential and commercial. Call (405) 615-8414.",
   alternates: { canonical: "/services" },
 };
 
@@ -52,7 +53,7 @@ export default function ServicesPage() {
               href="/quote"
               className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold text-lg px-8 py-4 rounded-2xl transition-all"
             >
-              Request Virtual Estimate
+              Get Virtual Estimate
               <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
@@ -63,7 +64,7 @@ export default function ServicesPage() {
       <section className="py-20 bg-navy-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {SERVICES.map((service, i) => {
+            {SERVICES.map((service) => {
               const Icon = ICON_MAP[service.icon] || Zap;
               const isEmergency = service.id === "emergency";
               return (
@@ -84,12 +85,17 @@ export default function ServicesPage() {
                         </div>
                         <div>
                           <h2 className={`font-black text-white mb-1 ${isEmergency ? "text-2xl lg:text-3xl" : "text-xl"}`}>
-                            {service.title}
+                            <Link href={`/services/${serviceById(service.id)?.slug}`} className="hover:text-electric-400 transition-colors">
+                              {service.title}
+                            </Link>
                           </h2>
                           <p className="text-slate-400 text-sm leading-relaxed">{service.shortDesc}</p>
                         </div>
                       </div>
-                      <p className="text-slate-300 leading-relaxed mb-6">{service.fullDesc}</p>
+                      <p className="text-slate-300 leading-relaxed mb-4">{service.fullDesc}</p>
+                      <Link href={`/services/${serviceById(service.id)?.slug}`} className="inline-flex items-center gap-1.5 text-electric-500 hover:text-electric-400 text-sm font-bold mb-6">
+                        More about {service.title.toLowerCase()} <ArrowRight className="w-4 h-4" />
+                      </Link>
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
                         {service.features.map((f) => (
                           <li key={f} className="flex items-center gap-2 text-sm text-slate-300">
@@ -109,7 +115,7 @@ export default function ServicesPage() {
                         }`}
                       >
                         <Phone className="w-4 h-4 flex-shrink-0" />
-                        {isEmergency ? "Call 24/7" : "Call Now"}
+                        {isEmergency ? "Text or Call Us" : "Call Now"}
                       </a>
                       <Link
                         href="/quote"

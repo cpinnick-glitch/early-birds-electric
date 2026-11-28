@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackConversion, getAdSource } from "@/lib/ads";
 import { ArrowRight, ArrowLeft, CheckCircle2, Loader2, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -45,7 +46,7 @@ const EMPTY: FormData = {
 const STEPS = ["Contact Info", "Service Details", "Project Description", "Review"];
 
 function canAdvance(step: number, form: FormData): boolean {
-  if (step === 0) return !!(form.firstName && form.lastName && form.phone && form.email && form.address && form.city);
+  if (step === 0) return !!(form.firstName && form.lastName && form.phone.replace(/\D/g, "").length >= 10 && /^\S+@\S+\.\S+$/.test(form.email) && form.address && form.city);
   if (step === 1) return !!form.service;
   if (step === 2) return !!(form.urgency && form.description);
   return true;
@@ -75,9 +76,9 @@ export function QuoteForm() {
       const res = await fetch("/api/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, adSource: getAdSource() }),
       });
-      if (res.ok) { setSubmitted(true); } else { setError(true); }
+      if (res.ok) { setSubmitted(true); trackConversion("lead"); } else { setError(true); }
     } catch { setError(true); } finally { setLoading(false); }
   };
 
@@ -141,12 +142,12 @@ export function QuoteForm() {
               <div>
                 <label className="block text-sm font-medium text-slate-400 mb-2">Phone Number</label>
                 <input type="tel" value={form.phone} onChange={(e) => update("phone", e.target.value)}
-                  className={fieldClass(form.phone)} placeholder="(405) 555-0000" />
+                  className={fieldClass(form.phone.replace(/\D/g, "").length >= 10 ? form.phone : "")} placeholder="(405) 555-0000" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-400 mb-2">Email</label>
                 <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)}
-                  className={fieldClass(form.email)} placeholder="john@example.com" />
+                  className={fieldClass(/^\S+@\S+\.\S+$/.test(form.email) ? form.email : "")} placeholder="john@example.com" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>

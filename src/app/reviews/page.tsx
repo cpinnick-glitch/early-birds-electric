@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Star, Quote, Phone, ArrowRight } from "lucide-react";
 import { REVIEWS } from "@/lib/data/reviews";
 import { COMPANY } from "@/lib/data/company";
 
 export const metadata: Metadata = {
-  title: "Reviews & Testimonials | Early Birds Electric Oklahoma",
+  title: "Customer Reviews",
   description:
-    "Read verified customer reviews for Early Birds Electric — 4.9 stars from Oklahoma homeowners and businesses. See why we're the OKC metro's most trusted electricians.",
+    "Read verified customer reviews for Early Birds Electric — 5.0 stars from Oklahoma homeowners and businesses. See why we're the OKC metro's most trusted electricians.",
   alternates: { canonical: "/reviews" },
 };
 
@@ -32,10 +31,10 @@ export default function ReviewsPage() {
             ))}
           </div>
           <p className="text-slate-400 text-xl mb-4">
-            <span className="text-white font-bold">4.9 average</span> from 47+ verified reviews
+            <span className="text-white font-bold">5-star rated</span>{" "}on Google &amp; Facebook
           </p>
           <p className="text-slate-500 text-sm">
-            Google · HomeAdvisor · Facebook · BBB
+            Google · Facebook · BBB A+ Rated
           </p>
           <a
             href={COMPANY.googleReviewUrl}
@@ -52,17 +51,16 @@ export default function ReviewsPage() {
       {/* Overall score bar */}
       <section className="py-10 bg-navy-800/40 border-y border-white/5">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
+          <div className="grid grid-cols-3 gap-8 text-center">
             {[
-              { platform: "Google", rating: "5.0", reviews: "4" },
-              { platform: "HomeAdvisor", rating: "4.9", reviews: "20+" },
-              { platform: "Facebook", rating: "5.0", reviews: "10+" },
-              { platform: "BBB", rating: "A+", reviews: "Rated" },
+              { platform: "Google", rating: "5.0" },
+              { platform: "Facebook", rating: "5.0" },
+              { platform: "BBB", rating: "A+" },
             ].map((p) => (
               <div key={p.platform}>
                 <div className="text-3xl font-black text-electric-500 mb-1">{p.rating}</div>
                 <div className="text-white text-sm font-semibold mb-0.5">{p.platform}</div>
-                <div className="text-slate-500 text-xs">{p.reviews} reviews</div>
+                <div className="text-slate-500 text-xs">Rating</div>
               </div>
             ))}
           </div>

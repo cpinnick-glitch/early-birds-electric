@@ -14,7 +14,7 @@ export const COMPANY = {
   hours: {
     weekdays: "Mon – Fri: 7:00 AM – 6:00 PM",
     weekends: "Sat – Sun: Emergency Service Only",
-    emergency: "24/7 Emergency Available",
+    emergency: "Text or Call Us",
   },
   googleReviewUrl: "https://g.page/r/CT7gu8VdCNf6EBM/review",
   social: {
@@ -22,10 +22,9 @@ export const COMPANY = {
   },
   license: "OK License #092897 / CON-008428",
   founded: "2013",
-  yearsInBusiness: 12,
+  yearsInBusiness: new Date().getFullYear() - 2013,
   bbbRating: "A+",
   buildZoomScore: 99,
-  rating: 4.9,
-  reviewCount: 47,
+  rating: "5.0",
   projectsCompleted: 500,
 };

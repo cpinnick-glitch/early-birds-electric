@@ -6,13 +6,13 @@ const APPLY_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSd3Uu5nVYmqx9lcQKTGAj8Uw5DcB0jvHZJBr9EqEhUC0G6auA/viewform?usp=header";
 
 const SERVICES_LINKS = [
-  { href: "/services#residential", label: "Residential Electrical" },
-  { href: "/services#commercial", label: "Commercial Electrical" },
-  { href: "/services#panel-upgrades", label: "Panel Upgrades" },
-  { href: "/services#rewiring", label: "Rewiring" },
-  { href: "/services#ev-charger", label: "EV Charger Installation" },
-  { href: "/services#generator", label: "Generator Installation" },
-  { href: "/services#emergency", label: "Emergency Electrician" },
+  { href: "/services/residential-electrician", label: "Residential Electrical" },
+  { href: "/services/commercial-electrician", label: "Commercial Electrical" },
+  { href: "/services/panel-upgrades", label: "Panel Upgrades" },
+  { href: "/services/home-rewiring", label: "Rewiring" },
+  { href: "/services/ev-charger-installation", label: "EV Charger Installation" },
+  { href: "/services/generator-installation", label: "Generator Installation" },
+  { href: "/services/emergency-electrician", label: "Emergency Electrician" },
 ];
 
 const AREA_LINKS = [
@@ -22,13 +22,13 @@ const AREA_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="bg-navy-950 border-t border-white/10">
+    <footer className="bg-navy-950 border-t border-white/10 pb-16 lg:pb-0">
       {/* Emergency bar */}
       <div className="bg-electric-500 py-3">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-navy-900 font-bold">
             <Zap className="w-5 h-5" />
-            <span>24/7 Emergency Electrical Service Available</span>
+            <span>Electrical Emergency? Text or Call Us</span>
           </div>
           <a
             href={`tel:${COMPANY.phone}`}
@@ -88,7 +88,7 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-400">
                 <Star className="w-4 h-4 text-electric-500 flex-shrink-0 fill-electric-500" />
-                <span>4.9 Stars · 47+ Verified Reviews</span>
+                <span>5-Star Rated on Google &amp; Facebook</span>
               </div>
             </div>
             <a

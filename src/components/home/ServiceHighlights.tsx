@@ -16,16 +16,16 @@ const FEATURED_SERVICES = [
     icon: "Cpu",
     title: "Panel Upgrades",
     desc: "200-amp service upgrades done right. Protect your home with a modern electrical panel.",
-    href: "/services#panel-upgrades",
-    image: "https://images.unsplash.com/photo-1566417110090-6b15a06ec800?w=600&q=80&auto=format&fit=crop",
+    href: "/services/panel-upgrades",
+    image: "/jobs/panel-upgrade-labeled.jpg",
     accent: false,
     fullWidth: false,
   },
   {
     icon: "AlertTriangle",
-    title: "24/7 Emergency",
-    desc: "Electrical emergency? We respond fast — day or night, weekends included.",
-    href: "/services#emergency",
+    title: "Emergency Service",
+    desc: "Electrical emergency? Text or call us and we respond fast, weekends included.",
+    href: "/services/emergency-electrician",
     image: "https://images.unsplash.com/photo-1607631697491-61972eecf928?w=600&q=80&auto=format&fit=crop",
     accent: true,
     fullWidth: false,
@@ -34,8 +34,8 @@ const FEATURED_SERVICES = [
     icon: "Cable",
     title: "Home Rewiring",
     desc: "Full rewires for older homes. Knob-and-tube, aluminum wiring replaced safely.",
-    href: "/services#rewiring",
-    image: "https://images.unsplash.com/photo-1635335874521-7987db781153?w=600&q=80&auto=format&fit=crop",
+    href: "/services/home-rewiring",
+    image: "/jobs/home-rewiring-box.jpg",
     accent: false,
     fullWidth: false,
   },
@@ -43,7 +43,7 @@ const FEATURED_SERVICES = [
     icon: "Car",
     title: "EV Charger Install",
     desc: "Level 2 EV charging stations wired and permitted. Charge your car overnight at home.",
-    href: "/services#ev-charger",
+    href: "/services/ev-charger-installation",
     image: "https://images.unsplash.com/photo-1672149165274-5991710f3881?w=600&q=80&auto=format&fit=crop",
     accent: false,
     fullWidth: false,
@@ -52,8 +52,8 @@ const FEATURED_SERVICES = [
     icon: "Zap",
     title: "Generator Hookup",
     desc: "Oklahoma weather demands backup power. We install and wire standby generators.",
-    href: "/services#generator",
-    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80&auto=format&fit=crop",
+    href: "/services/generator-installation",
+    image: "/jobs/generator-install.jpg",
     accent: false,
     fullWidth: false,
   },
@@ -61,8 +61,8 @@ const FEATURED_SERVICES = [
     icon: "HardHat",
     title: "New Construction",
     desc: "Full electrical rough-in and finish work for new homes and additions. We coordinate with your builder start to finish.",
-    href: "/services#new-construction",
-    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80&auto=format&fit=crop",
+    href: "/services/new-construction-wiring",
+    image: "/jobs/new-construction-rough-in.jpg",
     accent: false,
     fullWidth: false,
   },
@@ -70,8 +70,8 @@ const FEATURED_SERVICES = [
     icon: "Building2",
     title: "Commercial Electrical",
     desc: "Office buildouts, retail spaces, warehouses, and restaurants — our licensed electricians handle commercial jobs of any size across the OKC metro.",
-    href: "/services#commercial",
-    image: "https://images.unsplash.com/photo-1608574839637-2f7d0290d01d?w=1400&q=80&auto=format&fit=crop",
+    href: "/services/commercial-electrician",
+    image: "/jobs/commercial-panels.jpg",
     accent: false,
     fullWidth: true,
   },
@@ -138,7 +138,7 @@ export function ServiceHighlights() {
                     </div>
                     {service.accent && (
                       <div className="absolute top-4 right-4 bg-electric-500 text-black text-xs font-black px-3 py-1 rounded-full">
-                        24/7
+                        Text or Call
                       </div>
                     )}
                     {service.fullWidth && (

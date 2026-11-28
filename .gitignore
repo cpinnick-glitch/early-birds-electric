@@ -41,3 +41,10 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+deploy-log.txt
+publish-website.cmd
+
+# local tools / scratch
+/.claude/settings.local.json
+/.logo-tmp/

@@ -4,7 +4,7 @@ import { Phone, ArrowRight, Shield, Award, CheckCircle2, MapPin, Zap } from "luc
 import { COMPANY } from "@/lib/data/company";
 
 export const metadata: Metadata = {
-  title: "About Us | Early Birds Electric Oklahoma",
+  title: "About Our Oklahoma City Electricians",
   description:
     "Early Birds Electric — founded in Choctaw, Oklahoma in 2013 by Chris Pinnick. Licensed, insured, A+ BBB rated electrical contractor serving the OKC metro area.",
   alternates: { canonical: "/about" },
@@ -101,6 +101,39 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Meet the crew */}
+      <section className="py-16 bg-navy-900 border-b border-white/5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-4">
+              <div className="w-8 h-px bg-electric-500" />
+              Meet the Crew
+              <div className="w-8 h-px bg-electric-500" />
+            </div>
+            <h2 className="text-3xl lg:text-4xl font-black text-white leading-tight">
+              The Team Behind <span className="gradient-text">Early Birds</span>
+            </h2>
+            <p className="text-slate-400 text-lg mt-4 max-w-2xl mx-auto">
+              Local electricians you&apos;ll actually see at your door: uniformed, licensed and insured, rolling up in the green trucks.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            <img
+              src="/team/hero-crew.jpg"
+              alt="The Early Birds Electric crew with one of our service trucks"
+              loading="lazy"
+              className="w-full h-auto rounded-2xl border border-white/10"
+            />
+            <img
+              src="/team/truck-side.jpg"
+              alt="Early Birds Electric service truck"
+              loading="lazy"
+              className="w-full h-auto rounded-2xl border border-white/10"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Story section */}
       <section className="py-20 bg-navy-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -119,7 +152,7 @@ export default function AboutPage() {
                   in the OKC metro area.
                 </p>
                 <p>
-                  Over the past 12 years, we've completed hundreds of permitted projects
+                  Over the past {COMPANY.yearsInBusiness} years, we've completed hundreds of permitted projects
                   ranging from simple outlet repairs to complete home rewires and commercial
                   buildouts. Our BuildZoom score of 99 puts us in the top 15% of all licensed
                   electrical contractors in Oklahoma — a ranking earned job by job.
@@ -152,11 +185,11 @@ export default function AboutPage() {
             {/* Stats / credentials card */}
             <div className="space-y-4">
               {[
-                { label: "Founded", value: "2013", desc: "12 years serving Oklahoma" },
+                { label: "Founded", value: "2013", desc: `${COMPANY.yearsInBusiness} years serving Oklahoma` },
                 { label: "License", value: "Active", desc: "OK License CON-008428 / #092897" },
                 { label: "BBB Rating", value: "A+", desc: "Better Business Bureau" },
                 { label: "BuildZoom Score", value: "99", desc: "Top 15% of OK contractors" },
-                { label: "Reviews", value: "4.9★", desc: "47+ verified customer reviews" },
+                { label: "Reviews", value: "5.0★", desc: "5-star rated on Google & Facebook" },
                 { label: "Projects", value: "500+", desc: "Permitted electrical projects" },
               ].map((item) => (
                 <div

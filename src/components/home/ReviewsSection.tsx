@@ -31,7 +31,7 @@ export function ReviewsSection() {
               <Star key={i} className="w-7 h-7 fill-electric-500 text-electric-500" />
             ))}
           </div>
-          <p className="text-slate-400 text-lg">4.9 average across 47+ verified reviews</p>
+          <p className="text-slate-400 text-lg">5-star rated on Google &amp; Facebook</p>
         </motion.div>
 
         {/* Review cards */}

@@ -3,9 +3,9 @@ import { QuoteForm } from "@/components/ui/QuoteForm";
 import { Shield, Clock, Star } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Virtual Estimate | Early Birds Electric Oklahoma",
+  title: "Virtual Electrical Estimate",
   description:
-    "Request a virtual electrical estimate from Early Birds Electric. Serving OKC, Choctaw, Edmond, Norman and surrounding areas. No obligation quote — call (405) 615-8414.",
+    "Get a virtual electrical estimate from Early Birds Electric. Send photos, get an upfront price. Serving the OKC metro. Call (405) 615-8414.",
   alternates: { canonical: "/quote" },
 };
 

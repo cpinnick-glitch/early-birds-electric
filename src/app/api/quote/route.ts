@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { logLead } from "@/lib/leads";
 
 const URGENCY_LABELS: Record<string, string> = {
   emergency: "Emergency - ASAP",
@@ -22,9 +23,62 @@ async function sendEmail(apiKey: string, payload: Record<string, unknown>) {
   return json.id;
 }
 
+function clean(v: unknown, max = 200): string {
+  return typeof v === "string" ? v.trim().slice(0, max) : "";
+}
+
+// Anything a visitor typed is escaped before it goes into an email's HTML.
+function esc(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(request: Request) {
-  const body = await request.json();
-  const { firstName, lastName, phone, email, address, city, service, urgency, description } = body;
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: "Invalid request" }, { status: 400 });
+  }
+
+  // Spam trap: real visitors never fill this hidden field.
+  if (clean(body.company)) return NextResponse.json({ ok: true, via: "filtered" });
+
+  const raw = {
+    firstName: clean(body.firstName, 60),
+    lastName: clean(body.lastName, 60),
+    phone: clean(body.phone, 30),
+    email: clean(body.email, 120),
+    address: clean(body.address, 150),
+    city: clean(body.city, 60),
+    service: clean(body.service, 80),
+    urgency: clean(body.urgency, 20),
+    description: clean(body.description, 2000),
+  };
+  if (raw.email && !/^\S+@\S+\.\S+$/.test(raw.email)) raw.email = "";
+  const isContact = clean(body.source, 20) === "contact";
+  const isBooking = clean(body.source, 20) === "booking";
+  const kind = isBooking ? "booking request" : isContact ? "message" : "estimate request";
+  const adSource = clean(body.adSource, 30) === "Google Ads" ? "Google Ads" : "";
+
+  if (!raw.firstName || !raw.lastName || raw.phone.replace(/\D/g, "").length < 10 || !raw.service || !raw.description) {
+    return NextResponse.json({ ok: false, error: "Please fill in all required fields." }, { status: 400 });
+  }
+
+  // HTML-safe copies for the email bodies.
+  const firstName = esc(raw.firstName);
+  const lastName = esc(raw.lastName);
+  const phone = esc(raw.phone);
+  const email = esc(raw.email);
+  const address = esc(raw.address);
+  const city = esc(raw.city);
+  const service = esc(raw.service);
+  const urgency = esc(raw.urgency);
+  const description = esc(raw.description).replace(/\n/g, "<br/>");
 
   const locationLine = [address, city].filter(Boolean).join(", ");
   const apiKey = (process.env.RESEND_API_KEY ?? "").trim();
@@ -32,7 +86,7 @@ export async function POST(request: Request) {
   const notifyHtml = `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
       <div style="background:#78C829;padding:24px 32px;">
-        <h1 style="color:#000;margin:0;font-size:22px;font-weight:900;">New Virtual Estimate Request</h1>
+        <h1 style="color:#000;margin:0;font-size:22px;font-weight:900;">${isBooking ? "New Online Booking (already in ServiceTitan)" : isContact ? "New Contact Form Message" : "New Virtual Estimate Request"}</h1>
         <p style="color:#000;margin:4px 0 0;font-size:14px;">Early Birds Electric - earlybirdselectric.com</p>
       </div>
       <div style="padding:32px;background:#ffffff;">
@@ -63,10 +117,16 @@ export async function POST(request: Request) {
             <td style="padding:12px 0;color:#6b7280;font-size:13px;">Service</td>
             <td style="padding:12px 0;color:#111827;font-size:14px;font-weight:600;">${service}</td>
           </tr>
+          ${urgency ? `
           <tr style="border-bottom:1px solid #f3f4f6;">
             <td style="padding:12px 0;color:#6b7280;font-size:13px;">Urgency</td>
             <td style="padding:12px 0;color:#111827;font-size:14px;">${URGENCY_LABELS[urgency] ?? urgency}</td>
-          </tr>
+          </tr>` : ""}
+          ${adSource ? `
+          <tr style="border-bottom:1px solid #f3f4f6;">
+            <td style="padding:12px 0;color:#6b7280;font-size:13px;">Lead source</td>
+            <td style="padding:12px 0;color:#111827;font-size:14px;font-weight:700;">Google Ads (use the "Google Ads" campaign in ServiceTitan)</td>
+          </tr>` : ""}
           <tr>
             <td style="padding:12px 0;color:#6b7280;font-size:13px;vertical-align:top;">Description</td>
             <td style="padding:12px 0;color:#111827;font-size:14px;line-height:1.6;">${description}</td>
@@ -88,7 +148,7 @@ export async function POST(request: Request) {
       <div style="padding:32px;background:#ffffff;">
         <p style="color:#111827;font-size:16px;margin:0 0 16px;">Hey ${firstName},</p>
         <p style="color:#374151;font-size:15px;line-height:1.7;margin:0 0 16px;">
-          Thanks for reaching out! We received your estimate request for <strong>${service}</strong> and we'll get back to you as soon as we can.
+          Thanks for reaching out! We received your ${kind} about <strong>${service}</strong> and we'll get back to you as soon as we can.
         </p>
         <p style="color:#374151;font-size:15px;line-height:1.7;margin:0 0 24px;">
           If you have an urgent situation or need to reach us right away, give us a call:
@@ -109,19 +169,36 @@ export async function POST(request: Request) {
     const notifyPayload: Record<string, unknown> = {
       from: "Early Birds Electric <estimates@earlybirdselectric.com>",
       to: ["earlybirdselectric@gmail.com"],
-      subject: `New Estimate Request: ${service} - ${firstName} ${lastName} (${phone})`,
+      subject: `${adSource ? "[Google Ads] " : ""}${isBooking ? "New Online Booking" : isContact ? "New Contact Message" : "New Estimate Request"}: ${raw.service} - ${raw.firstName} ${raw.lastName} (${raw.phone})`,
       html: notifyHtml,
     };
-    if (email) notifyPayload.reply_to = [email];
+    if (raw.email) notifyPayload.reply_to = [raw.email];
 
     await sendEmail(apiKey, notifyPayload);
 
-    if (email) {
+    if (raw.email) {
       await sendEmail(apiKey, {
         from: "Early Birds Electric <estimates@earlybirdselectric.com>",
-        to: [email],
-        subject: `We received your estimate request - Early Birds Electric`,
+        to: [raw.email],
+        subject: `We received your ${kind} - Early Birds Electric`,
         html: confirmHtml,
+      });
+    }
+
+    // Online bookings are already logged by /api/book; log estimate requests and contact messages here.
+    if (!isBooking) {
+      await logLead({
+        source: isContact ? "Contact form" : "Virtual estimate",
+        sentTo: "Email",
+        firstName: raw.firstName,
+        lastName: raw.lastName,
+        phone: raw.phone,
+        email: raw.email,
+        street: raw.address,
+        city: raw.city,
+        service: raw.service,
+        adSource,
+        details: [raw.urgency ? `Urgency: ${URGENCY_LABELS[raw.urgency] ?? raw.urgency}` : "", raw.description].filter(Boolean).join(" | "),
       });
     }
 

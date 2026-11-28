@@ -7,6 +7,8 @@ import { StickyMobileCTA } from "@/components/layout/StickyMobileCTA";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { COMPANY } from "@/lib/data/company";
 import { Analytics } from "@vercel/analytics/next";
+import { GoogleAds } from "@/components/analytics/GoogleAds";
+import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -56,15 +58,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} h-full`}>
       <head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ElectricalContractor",
+              "@id": "https://earlybirdselectric.com/#business",
               name: COMPANY.legalName,
-              image: "/logo.svg",
+              alternateName: COMPANY.name,
+              image: "https://earlybirdselectric.com/og-image.jpg",
+              logo: "https://earlybirdselectric.com/eb-logo.png",
+              sameAs: [COMPANY.social.facebook],
+              foundingDate: COMPANY.founded,
               telephone: COMPANY.phone,
               email: COMPANY.email,
               address: {
@@ -90,37 +96,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 },
               ],
               priceRange: "$$",
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "4.9",
-                reviewCount: "47",
-                bestRating: "5",
-              },
-              areaServed: [
-                "Oklahoma City, OK",
-                "Choctaw, OK",
-                "Edmond, OK",
-                "Norman, OK",
-                "Midwest City, OK",
-                "Yukon, OK",
-                "Moore, OK",
-                "Harrah, OK",
-              ],
+              areaServed: SERVICE_AREAS.map((a) => ({ "@type": "City", name: `${a.name}, OK` })),
               hasCredential: COMPANY.license,
-              foundingDate: COMPANY.founded,
             }),
           }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-navy-900 text-slate-50">
         <Navbar />
-        {/* pt-20 clears the fixed navbar (h-20); pb-16 on mobile reserves space for sticky CTA */}
-        <main className="flex-1 pt-20 pb-16 lg:pb-0">
+        {/* pt-20 clears the fixed navbar (h-20); footer carries pb-16 below lg to clear the sticky CTA */}
+        <main className="flex-1 pt-20">
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer />
         <StickyMobileCTA />
         <Analytics />
+        <GoogleAds />
       </body>
     </html>
   );

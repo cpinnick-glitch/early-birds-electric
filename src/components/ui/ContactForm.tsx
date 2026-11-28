@@ -1,19 +1,51 @@
 "use client";
 
 import { useState } from "react";
+import { getAdSource, trackConversion } from "@/lib/ads";
 import { Send, CheckCircle2, Loader2 } from "lucide-react";
 
 export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError("");
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    const f = new FormData(e.currentTarget);
+    const get = (k: string) => String(f.get(k) ?? "");
+    try {
+      const res = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "contact",
+          firstName: get("firstName"),
+          lastName: get("lastName"),
+          phone: get("phone"),
+          email: get("email"),
+          city: get("city"),
+          service: get("service") || "General question",
+          description: get("message"),
+          company: get("company"),
+          adSource: getAdSource(),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) throw new Error(data.error || "Failed to send");
       setSubmitted(true);
-    }, 1500);
+      trackConversion("lead");
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message !== "Failed to send"
+          ? err.message
+          : "Sorry, your message didn't go through. Please call or text us at (405) 615-8414."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (submitted) {
@@ -34,6 +66,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label className="block text-sm font-medium text-slate-400 mb-2">First Name *</label>
@@ -41,6 +74,7 @@ export function ContactForm() {
             type="text"
             required
             className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+            name="firstName"
             placeholder="John"
           />
         </div>
@@ -50,6 +84,7 @@ export function ContactForm() {
             type="text"
             required
             className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+            name="lastName"
             placeholder="Smith"
           />
         </div>
@@ -60,7 +95,8 @@ export function ContactForm() {
           type="tel"
           required
           className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
-          placeholder="(405) 555-0000"
+          name="phone"
+            placeholder="(405) 555-0000"
         />
       </div>
       <div>
@@ -68,7 +104,8 @@ export function ContactForm() {
         <input
           type="email"
           className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
-          placeholder="john@example.com"
+          name="email"
+            placeholder="john@example.com"
         />
       </div>
       <div>
@@ -77,12 +114,13 @@ export function ContactForm() {
           type="text"
           required
           className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
-          placeholder="Oklahoma City"
+          name="city"
+            placeholder="Oklahoma City"
         />
       </div>
       <div>
         <label className="block text-sm font-medium text-slate-400 mb-2">Service Needed</label>
-        <select className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors">
+        <select name="service" className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors">
           <option value="">Select a service...</option>
           <option>Panel Upgrade</option>
           <option>Home Rewiring</option>
@@ -99,12 +137,18 @@ export function ContactForm() {
       <div>
         <label className="block text-sm font-medium text-slate-400 mb-2">Message *</label>
         <textarea
+          name="message"
           required
           rows={4}
           className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600 resize-none"
           placeholder="Describe your electrical issue or project..."
         />
       </div>
+      {error && (
+        <p className="text-red-400 text-sm font-medium" role="alert">
+          {error}
+        </p>
+      )}
       <button
         type="submit"
         disabled={loading}

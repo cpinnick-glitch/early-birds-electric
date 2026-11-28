@@ -42,14 +42,14 @@ export function ServiceAreaMap() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="bg-navy-800/60 border border-white/10 rounded-xl p-4 hover:border-electric-500/40 hover:bg-navy-800/80 transition-all group cursor-default"
+              className="bg-navy-800/60 border border-white/10 rounded-xl p-4 hover:border-electric-500/40 hover:bg-navy-800/80 transition-all group relative"
             >
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-electric-500 flex-shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-bold text-white text-sm group-hover:text-electric-400 transition-colors">
+                  <Link href={`/service-areas/${area.slug}`} className="font-bold text-white text-sm group-hover:text-electric-400 transition-colors after:absolute after:inset-0">
                     {area.name}
-                  </div>
+                  </Link>
                   <div className="text-slate-500 text-xs">{area.county}</div>
                 </div>
               </div>

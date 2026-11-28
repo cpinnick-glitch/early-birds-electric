@@ -78,4 +78,28 @@ export const SERVICE_AREAS: ServiceArea[] = [
     description: "Growing with Mustang — electrical for new construction & existing homes.",
     slug: "mustang",
   },
+  {
+    name: "Spencer",
+    county: "Oklahoma County",
+    description: "Repairs, panel upgrades and rewiring for Spencer homes.",
+    slug: "spencer",
+  },
+  {
+    name: "Nicoma Park",
+    county: "Oklahoma County",
+    description: "Right next door to Choctaw. Fast service for Nicoma Park.",
+    slug: "nicoma-park",
+  },
+  {
+    name: "Goldsby",
+    county: "McClain County",
+    description: "New construction and residential electrical work in Goldsby.",
+    slug: "goldsby",
+  },
+  {
+    name: "Kingfisher",
+    county: "Kingfisher County",
+    description: "Residential and new construction wiring in Kingfisher.",
+    slug: "kingfisher",
+  },
 ];

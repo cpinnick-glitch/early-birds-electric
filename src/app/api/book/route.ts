@@ -59,6 +59,7 @@ export async function POST(request: Request) {
   const access = clean(body.access, 200);
   const contactPref = clean(body.contactPref, 10);
   const heardFrom = clean(body.heardFrom, 40);
+  const adSource = clean(body.adSource, 30) === "Google Ads" ? "Google Ads" : "";
 
   if (!firstName || !lastName || phone.replace(/\D/g, "").length < 10 || !/^\S+@\S+\.\S+$/.test(email) || !street || !city || !/^\d{5}$/.test(zip) || !service) {
     return NextResponse.json({ ok: false, error: "Please fill in all required fields." }, { status: 400 });
@@ -79,10 +80,12 @@ export async function POST(request: Request) {
   } catch {
     console.error("[book] ST_HEARD_CAMPAIGN_MAP is not valid JSON");
   }
+  // Visitors who arrived from a Google Ads click go to the "Google Ads" campaign (ST_GOOGLE_ADS_CAMPAIGN_ID).
+  const adsCampaign = adSource ? (process.env.ST_GOOGLE_ADS_CAMPAIGN_ID ?? "").trim() || undefined : undefined;
   const campaignId = Number(
     requested && allowed.includes(requested)
       ? requested
-      : heardCampaign ?? process.env.ST_DEFAULT_CAMPAIGN_ID ?? "",
+      : adsCampaign ?? heardCampaign ?? process.env.ST_DEFAULT_CAMPAIGN_ID ?? "",
   ) || undefined;
 
   const line = (label: string, value: string) => (value ? `${label}: ${value}` : "");
@@ -98,6 +101,7 @@ export async function POST(request: Request) {
     line("Access notes", access),
     `Contact by: ${contactPref || "Call"} | OK to text: ${textOk ? "yes" : "no"} | Returning: ${returning ? "yes" : "no"}`,
     line("Heard about us", heardFrom),
+    line("Lead source", adSource),
     details ? `Details: ${details}` : "",
   ].filter(Boolean).join("\n");
 
@@ -107,7 +111,7 @@ export async function POST(request: Request) {
     preferredDate: date, timeWindow: win.label, powerOut, propertyType, ownRent, homeAge,
     panelSize, evCharger, evParking, generator, access, contactPref, heardFrom,
     returning: returning ? "yes" : "no", textOk: textOk ? "yes" : "no",
-    campaignId: campaignId ?? "", details,
+    campaignId: campaignId ?? "", adSource, details,
   };
 
   if (isServiceTitanConfigured()) {
@@ -126,6 +130,30 @@ export async function POST(request: Request) {
         priority: powerOut === "Whole home" ? "High" : "Normal",
       });
       await logLead({ ...lead, sentTo: "ServiceTitan", serviceTitanBookingId: booking.id });
+      // Also email the office (so a booking isn't missed after hours) and send the customer a confirmation.
+      // Never blocks the booking: failures are only logged.
+      try {
+        const res = await fetch(new URL("/api/quote", request.url), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            source: "booking",
+            firstName,
+            lastName,
+            phone,
+            email,
+            address: `${street}, ${zip}`,
+            city,
+            service,
+            description: `${summary}\nServiceTitan booking #${booking.id}`,
+            adSource,
+          }),
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!res.ok) console.error("[book] notification email failed:", res.status);
+      } catch (err) {
+        console.error("[book] notification email failed:", err);
+      }
       return NextResponse.json({ ok: true, via: "servicetitan", id: booking.id });
     } catch (err) {
       console.error("[book] ServiceTitan booking failed, falling back to email:", err);
@@ -147,6 +175,7 @@ export async function POST(request: Request) {
         service,
         urgency: "soon",
         description: summary,
+        adSource,
       }),
     });
     if (!res.ok) throw new Error(`quote email failed (${res.status})`);
