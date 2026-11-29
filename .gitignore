@@ -48,3 +48,4 @@ publish-website.cmd
 # local tools / scratch
 /.claude/settings.local.json
 /.logo-tmp/
+/push-log.txt
