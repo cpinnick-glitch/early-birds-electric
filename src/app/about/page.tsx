@@ -159,7 +159,7 @@ export default function AboutPage() {
                   in the OKC metro area.
                 </p>
                 <p>
-                  Over the past {COMPANY.yearsInBusiness} years, we&apos;ve completed hundreds of permitted projects
+                  Over the past {COMPANY.yearsInBusiness}{" "}years, we&apos;ve completed hundreds of permitted projects
                   ranging from simple outlet repairs to complete home rewires and commercial
                   buildouts. Our BuildZoom score of 99 puts us in the top 15% of all licensed
                   electrical contractors in Oklahoma — a ranking earned job by job.
