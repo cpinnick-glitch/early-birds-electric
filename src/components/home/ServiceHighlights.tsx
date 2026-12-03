@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Home, Building2, Cpu, Wrench, Zap, Car,
@@ -125,11 +126,23 @@ export function ServiceHighlights() {
                 >
                   {/* Photo */}
                   <div className={`relative overflow-hidden rounded-t-3xl ${service.fullWidth ? "h-72 lg:h-80 rounded-3xl" : "h-52"}`}>
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+                    {service.image.startsWith("/") ? (
+                      <Image
+                        src={service.image}
+                        alt={service.title}
+                        fill
+                        sizes={service.fullWidth ? "(max-width: 1280px) 100vw, 1216px" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"}
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                     <div className={`absolute top-4 left-4 w-12 h-12 rounded-xl flex items-center justify-center ${
                       service.accent ? "bg-electric-500" : "bg-black/60 backdrop-blur-sm border border-white/20"

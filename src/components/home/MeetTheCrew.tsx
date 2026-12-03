@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export function MeetTheCrew() {
   return (
     <section className="py-16 bg-navy-900">
@@ -12,9 +14,12 @@ export function MeetTheCrew() {
             Local Electricians. <span className="gradient-text">Real People.</span>
           </h2>
         </div>
-        <img
+        <Image
           src="/team/hero-crew.jpg"
           alt="The Early Birds Electric crew with one of our service trucks"
+          width={1920}
+          height={1440}
+          sizes="(max-width: 1152px) 100vw, 1104px"
           className="w-full h-auto rounded-3xl border border-white/10 shadow-2xl shadow-black/60"
         />
         <p className="text-center text-slate-400 text-lg mt-6">

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Phone, ArrowRight, Shield, Star, Clock } from "lucide-react";
 import { motion } from "framer-motion";
 import { COMPANY } from "@/lib/data/company";
@@ -124,9 +125,14 @@ export function Hero() {
       {/* Full-width crew photo. It starts behind the buttons (ladders/sky only),
           darkened at the top for the text; every face sits below the text. */}
       <div className="relative z-0 -mt-[19.75vw] sm:-mt-[21.75vw] lg:-mt-[25.75vw] pointer-events-none select-none">
-        <img
+        <Image
           src="/team/hero-crew-tall.jpg"
           alt="The Early Birds Electric crew with their work truck"
+          width={1920}
+          height={1418}
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
           className="block w-full max-w-[1920px] mx-auto h-auto"
           style={{
             maskImage:

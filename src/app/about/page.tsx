@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Phone, ArrowRight, Shield, Award, CheckCircle2, MapPin, Zap } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
 
@@ -64,9 +65,11 @@ export default function AboutPage() {
           <div className="grid sm:grid-cols-[auto,1fr] gap-10 lg:gap-16 items-center">
             <div className="flex flex-col items-center sm:items-start">
               <div className="relative">
-                <img
+                <Image
                   src="/owner-headshot.png"
                   alt="Chris Pinnick, Founder & Owner"
+                  width={208}
+                  height={208}
                   className="w-52 h-52 rounded-2xl object-cover border-4 border-electric-500/30 shadow-xl shadow-black/60"
                 />
                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-electric-500 text-black text-xs font-black px-4 py-1.5 rounded-full whitespace-nowrap">
@@ -118,16 +121,20 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
-            <img
+            <Image
               src="/team/hero-crew.jpg"
               alt="The Early Birds Electric crew with one of our service trucks"
-              loading="lazy"
+              width={1920}
+              height={1440}
+              sizes="(max-width: 768px) 100vw, 600px"
               className="w-full h-auto rounded-2xl border border-white/10"
             />
-            <img
+            <Image
               src="/team/truck-side.jpg"
               alt="Early Birds Electric service truck"
-              loading="lazy"
+              width={1200}
+              height={900}
+              sizes="(max-width: 768px) 100vw, 600px"
               className="w-full h-auto rounded-2xl border border-white/10"
             />
           </div>

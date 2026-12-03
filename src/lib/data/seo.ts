@@ -204,7 +204,81 @@ export const SERVICE_SEO: ServiceSEO[] = [
         a: "A transfer switch or interlock for a portable generator is usually done in a day. Standby generator installs depend on the unit and site prep.",
       },
     ],
-    related: ["panel-upgrades", "emergency-electrician", "residential-electrician"],
+    related: ["generator-maintenance", "surge-protection", "panel-upgrades"],
+  },
+  {
+    id: "generator-maintenance",
+    slug: "generator-maintenance",
+    keyword: "generator maintenance",
+    metaTitle: "Generator Tune-Ups & Maintenance in Oklahoma City",
+    metaDesc:
+      "Generator tune-ups, winter checkups and repairs in Oklahoma City. Make sure your standby generator starts when the power goes out. Call or text (405) 615-8414.",
+    h1: "Generator Tune-Ups & Maintenance in Oklahoma City",
+    intro: [
+      "A standby generator can sit for months without running a real load, and the first time anyone finds out it won't start is during an ice storm. A tune-up before winter is the easiest way to make sure your backup power actually works when the grid goes down.",
+      "Early Birds Electric services and repairs home generators and transfer switches across the Oklahoma City metro. We check it over, fix what we find, and tell you honestly if anything needs attention before the next outage.",
+    ],
+    signsTitle: "Signs your generator needs service",
+    signs: [
+      "It's been a year or more since its last tune-up",
+      "It didn't start, or struggled, during the last outage",
+      "A warning light or error code is showing on the unit",
+      "The weekly exercise cycle isn't running",
+      "The transfer switch didn't switch over on its own",
+      "You just bought a home that came with a generator",
+    ],
+    faqs: [
+      {
+        q: "How often should a generator get a tune-up?",
+        a: "Most standby generators should be serviced at least once a year, and fall is the best time, before winter storms. Generators that ran for a long outage may need service sooner.",
+      },
+      {
+        q: "Do you work on generators you didn't install?",
+        a: "Yes. Text or call us with the brand and model and we'll let you know how we can help.",
+      },
+      {
+        q: "My generator won't start. Can you fix it?",
+        a: "Yes. We troubleshoot generators and transfer switches that won't start or won't switch over, and give you an upfront price before we do the repair.",
+      },
+    ],
+    related: ["generator-installation", "surge-protection", "emergency-electrician"],
+  },
+  {
+    id: "surge-protection",
+    slug: "surge-protection",
+    keyword: "whole house surge protector",
+    metaTitle: "Whole-Home Surge Protector Installation in Oklahoma City",
+    metaDesc:
+      "Whole-home surge protector installation in Oklahoma City. Protect your HVAC, appliances and electronics from power surges. Call or text (405) 615-8414.",
+    h1: "Whole-Home Surge Protection in Oklahoma City",
+    intro: [
+      "Power surges don't only come from lightning. When the power comes back on after an Oklahoma storm or ice outage, the jump in voltage can damage TVs, computers, HVAC systems, refrigerators and anything else with a circuit board.",
+      "Early Birds Electric installs whole-home surge protectors right at your electrical panel, so the whole house is protected at once, not just what's plugged into a power strip. It's a quick install done by a licensed electrician.",
+    ],
+    signsTitle: "Why homeowners add surge protection",
+    signs: [
+      "Your area loses power often during storms or ice",
+      "You've had electronics or appliances fail after an outage",
+      "You have an expensive HVAC system, smart appliances or a home office",
+      "Lights flicker or dim when power is restored",
+      "You're adding a generator or replacing your panel",
+      "Power strips only protect what's plugged into them",
+    ],
+    faqs: [
+      {
+        q: "What does a whole-home surge protector do?",
+        a: "It's installed at your main electrical panel and limits voltage spikes coming into the house, which helps protect hardwired equipment like your HVAC and appliances as well as everything plugged into outlets.",
+      },
+      {
+        q: "Do I still need power strips?",
+        a: "A whole-home surge protector is the first line of defense. Plug-in surge strips are still a good second layer for sensitive electronics like computers and TVs.",
+      },
+      {
+        q: "How long does the install take?",
+        a: "Most whole-home surge protector installs are done in a single visit. Text or call us and we'll give you an upfront price.",
+      },
+    ],
+    related: ["panel-upgrades", "generator-maintenance", "generator-installation"],
   },
   {
     id: "ev-charger",
