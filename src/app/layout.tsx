@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { StickyMobileCTA } from "@/components/layout/StickyMobileCTA";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { COMPANY } from "@/lib/data/company";
-import { Analytics } from "@vercel/analytics/next";
+import { PublicChrome, SiteAnalytics } from "@/components/layout/PublicChrome";
 import { GoogleAds } from "@/components/analytics/GoogleAds";
 import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
 
@@ -103,15 +103,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-full flex flex-col bg-navy-900 text-slate-50">
-        <Navbar />
+        <PublicChrome>
+          <Navbar />
+        </PublicChrome>
         {/* pt-20 clears the fixed navbar (h-20); footer carries pb-16 below lg to clear the sticky CTA */}
         <main className="flex-1 pt-20">
           <PageTransition>{children}</PageTransition>
         </main>
-        <Footer />
-        <StickyMobileCTA />
-        <Analytics />
-        <GoogleAds />
+        <PublicChrome>
+          <Footer />
+          <StickyMobileCTA />
+          <GoogleAds />
+        </PublicChrome>
+        <SiteAnalytics />
       </body>
     </html>
   );

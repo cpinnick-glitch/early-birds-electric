@@ -191,6 +191,7 @@ export function Footer() {
             <Link href="/contact" className="hover:text-electric-400 transition-colors whitespace-nowrap">Contact</Link>
             <Link href="/quote" className="hover:text-electric-400 transition-colors whitespace-nowrap">Virtual Estimate</Link>
             <span className="whitespace-nowrap">{COMPANY.license}</span>
+            <Link href="/owner" rel="nofollow" className="text-slate-600 hover:text-electric-400 transition-colors whitespace-nowrap">Owner Login</Link>
           </div>
         </div>
       </div>
