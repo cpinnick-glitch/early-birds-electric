@@ -52,7 +52,7 @@ export function ReviewsSection() {
                 ))}
               </div>
               <p className="text-slate-300 leading-relaxed mb-8 italic text-base">
-                "{review.text}"
+                &quot;{review.text}&quot;
               </p>
               <div className="flex items-center justify-between border-t border-white/5 pt-6">
                 <div>

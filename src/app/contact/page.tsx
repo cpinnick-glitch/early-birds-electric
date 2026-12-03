@@ -22,7 +22,7 @@ export default function ContactPage() {
             <div className="w-8 h-px bg-electric-500" />
           </div>
           <h1 className="text-5xl lg:text-6xl font-black text-white mb-6">
-            Let's Talk Electrical
+            Let&apos;s Talk Electrical
           </h1>
           <p className="text-slate-400 text-xl max-w-xl mx-auto">
             Call, email, or fill out the form below. We respond to all inquiries within
@@ -36,7 +36,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           <div className="flex items-center gap-2 text-electric-400 font-bold">
             <Zap className="w-5 h-5" />
-            Electrical Emergency? Don't email — call us now.
+            Electrical Emergency? Don&apos;t email — call us now.
           </div>
           <a
             href={`tel:${COMPANY.phone}`}

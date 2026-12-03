@@ -44,7 +44,7 @@ function todayChicago(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date());
 }
 
-export function Dashboard({ role }: { role: "owner" | "admin" }) {
+export function Dashboard({ name }: { name: string }) {
   const [range, setRange] = useState<RangeKey>("d30");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -140,7 +140,7 @@ export function Dashboard({ role }: { role: "owner" | "admin" }) {
                 <h1 className="truncate text-base sm:text-lg font-bold text-white">Early Birds Dashboard</h1>
                 <p className="truncate text-xs text-slate-400">
                   <ShieldCheck className="mr-1 inline w-3.5 h-3.5 text-electric-500" aria-hidden />
-                  Signed in as {role === "owner" ? "Owner" : "Office / Admin"}
+                  Signed in as {name}
                   {loadedAt && <> · Updated {ago(new Date(loadedAt).toISOString())}</>}
                 </p>
               </div>
@@ -342,7 +342,7 @@ export function Dashboard({ role }: { role: "owner" | "admin" }) {
                   count={snap?.ads?.periods?.d30 ? snap.ads.periods.d30.conv : null}
                   note={
                     snap?.ads?.periods?.d30 && snap.ads.periods.d30.conv === 0 && snap.ads.periods.d30.clicks > 0
-                      ? "Ads got clicks in the last 30 days but Google recorded 0 conversions. Calls/bookings from ads may not be reaching Google — worth checking."
+                      ? "Ads got clicks in the last 30 days but Google recorded 0 calls or form leads from them. The website tracking is installed and working, so ad visitors are leaving without calling, texting or booking."
                       : "Conversions Google recorded in the last 30 days."
                   }
                   zeroIsGood={false}

@@ -8,7 +8,8 @@ export function GoogleAds() {
   useEffect(() => {
     rememberAdClick();
     const onClick = (e: MouseEvent) => {
-      const link = (e.target as HTMLElement | null)?.closest?.('a[href^="tel:"]');
+      // Taps on "Call" and "Text" links both count as a Website Call Click (we advertise "text or call us").
+      const link = (e.target as HTMLElement | null)?.closest?.('a[href^="tel:"], a[href^="sms:"]');
       if (link) trackConversion("call");
     };
     document.addEventListener("click", onClick);

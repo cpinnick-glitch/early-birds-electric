@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getSessionRole } from "@/lib/owner/auth";
+import { getSession } from "@/lib/owner/auth";
 import { resolveRange, type RangeKey } from "@/lib/owner/dates";
 import { buildReport, type Report } from "@/lib/owner/reports";
 import { readSnapshot, type Snapshot } from "@/lib/owner/snapshot";
@@ -12,7 +12,7 @@ const CACHE_MS = 60_000;
 const cache = new Map<string, { at: number; report: Report }>();
 
 export type DashboardPayload = {
-  role: "owner" | "admin";
+  user: string;
   report: Report;
   snapshot: Snapshot | null;
   snapshotError?: string;
@@ -20,8 +20,8 @@ export type DashboardPayload = {
 };
 
 export async function GET(req: NextRequest) {
-  const role = await getSessionRole();
-  if (!role) return NextResponse.json({ error: "signed-out" }, { status: 401, headers: { "Cache-Control": "no-store" } });
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "signed-out" }, { status: 401, headers: { "Cache-Control": "no-store" } });
 
   const sp = req.nextUrl.searchParams;
   const rawKey = sp.get("range") as RangeKey | null;
@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
   const snap = await readSnapshot();
 
   const payload: DashboardPayload = {
-    role,
+    user: session.name,
     report: entry.report,
     snapshot: snap.snapshot,
     snapshotError: snap.error,

@@ -135,6 +135,8 @@ export function ServiceHighlights() {
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
+                      // Remote stock photos aren't on the image optimizer's allow-list, so a plain img is intended here.
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={service.image}
                         alt={service.title}

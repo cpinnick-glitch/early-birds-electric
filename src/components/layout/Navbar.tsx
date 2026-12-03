@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -41,9 +42,12 @@ export function Navbar() {
           {/* Logo — real bird photo + name */}
           <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
             <div className="w-12 h-12 rounded-xl bg-white p-1 flex-shrink-0 shadow-md group-hover:shadow-electric-500/30 transition-shadow">
-              <img
+              <Image
                 src="/eb-logo-sm.png"
                 alt="Early Birds Electric"
+                width={200}
+                height={217}
+                priority
                 className="w-full h-full object-contain"
               />
             </div>

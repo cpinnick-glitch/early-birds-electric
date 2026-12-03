@@ -54,7 +54,7 @@ export function ContactForm() {
         <CheckCircle2 className="w-16 h-16 text-electric-500 mx-auto mb-6" />
         <h3 className="text-2xl font-black text-white mb-3">Message Sent!</h3>
         <p className="text-slate-400">
-          We'll get back to you within one business hour. For urgent issues, call{" "}
+          We&apos;ll get back to you within one business hour. For urgent issues, call{" "}
           <a href="tel:(405) 615-8414" className="text-electric-400 font-semibold">
             (405) 615-8414
           </a>

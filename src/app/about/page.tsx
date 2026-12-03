@@ -96,7 +96,7 @@ export default function AboutPage() {
                   Chris Pinnick founded Early Birds Electric in 2013 with one simple goal: deliver honest, reliable electrical work that Oklahoma families and businesses can truly count on. A licensed electrical contractor with over a decade of hands-on experience, Chris personally ensures every job is done to code — and done right the first time.
                 </p>
                 <p>
-                  From Choctaw to all across the OKC metro, Chris and his team have built a reputation for showing up on time, being straight with customers, and standing behind their work. When you call Early Birds, you're talking to your neighbor — not a call center.
+                  From Choctaw to all across the OKC metro, Chris and his team have built a reputation for showing up on time, being straight with customers, and standing behind their work. When you call Early Birds, you&apos;re talking to your neighbor — not a call center.
                 </p>
               </div>
             </div>
@@ -153,21 +153,21 @@ export default function AboutPage() {
               <div className="space-y-5 text-slate-300 leading-relaxed">
                 <p>
                   Early Birds Electric was founded in 2013 by Chris Pinnick with one simple
-                  idea: do the job right and treat every customer the way you'd want to be
+                  idea: do the job right and treat every customer the way you&apos;d want to be
                   treated. Starting as a small residential electrical company in Choctaw,
-                  Oklahoma, we've grown into one of the most trusted electrical contractors
+                  Oklahoma, we&apos;ve grown into one of the most trusted electrical contractors
                   in the OKC metro area.
                 </p>
                 <p>
-                  Over the past {COMPANY.yearsInBusiness} years, we've completed hundreds of permitted projects
+                  Over the past {COMPANY.yearsInBusiness} years, we&apos;ve completed hundreds of permitted projects
                   ranging from simple outlet repairs to complete home rewires and commercial
                   buildouts. Our BuildZoom score of 99 puts us in the top 15% of all licensed
                   electrical contractors in Oklahoma — a ranking earned job by job.
                 </p>
                 <p>
-                  We're not a franchise. We're not a call center. When you call Early Birds,
+                  We&apos;re not a franchise. We&apos;re not a call center. When you call Early Birds,
                   you talk to a local Oklahoma electrician who knows your neighborhood, knows
-                  the code, and will give you a straight answer. That's the Early Birds way —
+                  the code, and will give you a straight answer. That&apos;s the Early Birds way —
                   and it always will be.
                 </p>
               </div>
@@ -223,7 +223,7 @@ export default function AboutPage() {
           <div className="text-center mb-14">
             <h2 className="text-3xl lg:text-4xl font-black text-white mb-4">How We Work</h2>
             <p className="text-slate-400 max-w-xl mx-auto">
-              These aren't just values on a wall. They're the way every Early Birds electrician
+              These aren&apos;t just values on a wall. They&apos;re the way every Early Birds electrician
               shows up to every single job.
             </p>
           </div>
@@ -255,7 +255,7 @@ export default function AboutPage() {
             <p className="text-slate-300 leading-relaxed mb-6">
               Every Early Birds electrician is a licensed professional who has passed the
               Oklahoma Construction Industries Board exam and carries all required certifications.
-              We maintain full general liability insurance so you're protected on every job.
+              We maintain full general liability insurance so you&apos;re protected on every job.
             </p>
             <div className="flex flex-wrap justify-center gap-4 mb-8">
               {[

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Eye, EyeOff, Loader2, Lock } from "lucide-react";
+import { Eye, EyeOff, Loader2, Lock, User } from "lucide-react";
 
 export function LoginForm() {
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [remember, setRemember] = useState(true);
@@ -12,8 +13,8 @@ export function LoginForm() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!password.trim()) {
-      setError("Type your password first.");
+    if (!username.trim() || !password) {
+      setError("Enter your username and password.");
       return;
     }
     setLoading(true);
@@ -22,7 +23,7 @@ export function LoginForm() {
       const res = await fetch("/api/owner/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password, remember }),
+        body: JSON.stringify({ username, password, remember }),
       });
       const json = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
@@ -40,6 +41,28 @@ export function LoginForm() {
   return (
     <form onSubmit={submit} className="space-y-5" noValidate>
       <div>
+        <label htmlFor="owner-username" className="block text-sm font-semibold text-slate-200 mb-2">
+          Username
+        </label>
+        <div className="relative">
+          <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" aria-hidden />
+          <input
+            id="owner-username"
+            type="text"
+            autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            autoFocus
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="w-full rounded-xl border border-grey-500 bg-navy-900 pl-10 pr-4 py-3.5 text-base text-white placeholder-slate-500 focus:border-electric-500 focus:outline-none focus:ring-2 focus:ring-electric-500/30"
+            placeholder="Enter username"
+          />
+        </div>
+      </div>
+
+      <div>
         <label htmlFor="owner-password" className="block text-sm font-semibold text-slate-200 mb-2">
           Password
         </label>
@@ -49,7 +72,6 @@ export function LoginForm() {
             id="owner-password"
             type={show ? "text" : "password"}
             autoComplete="current-password"
-            autoFocus
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="w-full rounded-xl border border-grey-500 bg-navy-900 pl-10 pr-12 py-3.5 text-base text-white placeholder-slate-500 focus:border-electric-500 focus:outline-none focus:ring-2 focus:ring-electric-500/30"

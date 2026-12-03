@@ -57,7 +57,7 @@ export function WhyChooseUs() {
             <div className="w-8 h-px bg-electric-500" />
           </div>
           <h2 className="text-5xl lg:text-6xl font-black text-white mb-6 leading-tight">
-            We're the Electricians
+            We&apos;re the Electricians
             <br />
             <span className="gradient-text">Oklahoma Calls Back</span>
           </h2>

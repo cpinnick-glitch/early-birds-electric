@@ -19,16 +19,20 @@ export function HolidayDecor() {
     }
     if (reduce) return;
     const count = window.innerWidth < 768 ? 18 : 36;
-    setFlakes(
-      Array.from({ length: count }, () => ({
-        left: Math.random() * 100,
-        size: 3 + Math.random() * 5,
-        duration: 9 + Math.random() * 10,
-        delay: -Math.random() * 18,
-        drift: -30 + Math.random() * 60,
-        opacity: 0.35 + Math.random() * 0.5,
-      }))
+    // Next frame, so the snow is added after the page has painted (no extra render during hydration).
+    const frame = window.requestAnimationFrame(() =>
+      setFlakes(
+        Array.from({ length: count }, () => ({
+          left: Math.random() * 100,
+          size: 3 + Math.random() * 5,
+          duration: 9 + Math.random() * 10,
+          delay: -Math.random() * 18,
+          drift: -30 + Math.random() * 60,
+          opacity: 0.35 + Math.random() * 0.5,
+        }))
+      )
     );
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   return (

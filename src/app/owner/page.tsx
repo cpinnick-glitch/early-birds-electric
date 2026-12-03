@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getSessionRole } from "@/lib/owner/auth";
+import { getSession } from "@/lib/owner/auth";
 import { LoginForm } from "@/components/owner/LoginForm";
 
 export const dynamic = "force-dynamic";
 
 export default async function OwnerLoginPage() {
-  if (await getSessionRole()) redirect("/owner/dashboard");
+  if (await getSession()) redirect("/owner/dashboard");
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 electric-grid">

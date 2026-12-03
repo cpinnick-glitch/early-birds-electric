@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Phone, Mail, MapPin, Clock, Zap, Star, Shield, Award, ExternalLink, Users } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
 
@@ -66,7 +67,7 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 bg-white rounded-xl p-1 flex-shrink-0">
-                <img src="/eb-logo-sm.png" alt="Early Birds Electric" className="w-full h-full object-contain" />
+                <Image src="/eb-logo-sm.png" alt="Early Birds Electric" width={200} height={217} className="w-full h-full object-contain" />
               </div>
               <div className="leading-none">
                 <div className="font-black text-lg text-white">EARLY BIRDS</div>

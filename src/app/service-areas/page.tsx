@@ -28,7 +28,7 @@ export default function ServiceAreasPage() {
           </h1>
           <p className="text-slate-400 text-xl max-w-2xl mx-auto mb-10">
             Based in Choctaw, we dispatch licensed electricians across central Oklahoma.
-            From Edmond to Norman, Moore to Yukon — we've got you covered.
+            From Edmond to Norman, Moore to Yukon — we&apos;ve got you covered.
           </p>
           <a
             href={`tel:${COMPANY.phone}`}
@@ -103,10 +103,10 @@ export default function ServiceAreasPage() {
       <section className="py-20 bg-navy-900 text-center">
         <div className="max-w-2xl mx-auto px-4">
           <h2 className="text-3xl font-black text-white mb-4">
-            Don't See Your City Listed?
+            Don&apos;t See Your City Listed?
           </h2>
           <p className="text-slate-400 mb-8">
-            We may still serve your area. Give us a call — we'll let you know immediately
+            We may still serve your area. Give us a call — we&apos;ll let you know immediately
             if we can get to you and give you an ETA.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
