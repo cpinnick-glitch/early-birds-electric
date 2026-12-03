@@ -1,4 +1,4 @@
-# Owner dashboard sync: Google Ads + website traffic -> Edge Config "owner-dashboard" (key: owner_snapshot).
+# Owner dashboard sync: builds the Google Ads + website traffic snapshot for Edge Config "owner-dashboard" (key: owner_snapshot).
 #
 # Runs inside the Composio remote workbench (it uses the preloaded helpers run_composio_tool and
 # proxy_execute, with the user's Google Ads and Vercel connections).
@@ -6,7 +6,10 @@
 # Usage in the workbench:
 #   exec(urllib.request.urlopen(RAW_URL_OF_THIS_FILE).read().decode())
 #   print(periods())                     # Chicago-time period boundaries to use for the traffic calls
-#   print(sync(traffic))                 # traffic = dict built from the Vercel analytics calls (see below)
+#   snap = build_snapshot(traffic)       # traffic = dict built from the Vercel analytics calls (see below)
+#   print(json.dumps(snap, separators=(",", ":")))
+# Then write `snap` with the Vercel connector: patch_edge_config_items(edgeConfigId=EDGE_CONFIG_ID,
+#   items=[{"operation": "upsert", "key": "owner_snapshot", "value": snap}]).
 #
 # traffic dict shape (all numbers are ints):
 #   {"periods": {"today": {"views": n, "visitors": n}, "d7": {...}, "d30": {...}, "mtd": {...}, "lastMonth": {...}},
@@ -171,7 +174,7 @@ def _clean_traffic(traffic):
     return t
 
 
-def sync(traffic):
+def build_snapshot(traffic):
     snap = {"v": 1, "syncedAt": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")}
     try:
         snap["ads"] = ads_snapshot()
@@ -193,16 +196,6 @@ def sync(traffic):
             break
         trim()
 
-    body = {"items": [{"operation": "upsert", "key": "owner_snapshot", "value": snap}]}
-    res, err = proxy_execute("PATCH", f"/v1/edge-config/{EDGE_CONFIG_ID}/items", "vercel", query_params={"teamId": TEAM_ID}, body=body)  # noqa: F821
-    if err:
-        raise RuntimeError(f"Edge Config write failed: {err}")
-    status = res.get("status") if isinstance(res, dict) else None
-    return {
-        "bytes": size(),
-        "write_response": str(res)[:200],
-        "status": status,
-        "ads_30d": (snap.get("ads") or {}).get("periods", {}).get("d30"),
-        "ads_error": (snap.get("ads") or {}).get("error"),
-        "traffic_error": snap["traffic"].get("error"),
-    }
+    # The Composio Vercel connection can't write Edge Config, so the caller writes this value with the
+    # Vercel connector's patch_edge_config_items (operation "upsert", key "owner_snapshot").
+    return snap
