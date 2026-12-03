@@ -856,7 +856,7 @@ function WebsiteSection({
       {/* Online bookings (ServiceTitan) */}
       <div className="mt-8">
         <h3 className="mb-1 font-semibold text-white">Online bookings ({rangeLabel})</h3>
-        <p className="mb-3 text-xs text-slate-400">From the Book Online form, straight into ServiceTitan.</p>
+        <p className="mb-3 text-xs text-slate-400">Book Online and Get a Quote requests from the website go straight into ServiceTitan Bookings and show up here.</p>
         {r?.bookings.ok ? (
           r.bookings.data.rows.length ? (
             <Table head={["When", "Name", "City", "What they need", "Source", "Status"]} minWidth={760}>
@@ -890,8 +890,14 @@ function WebsiteSection({
 
       {/* Form leads (quote / contact / coupon) from the Google Sheet */}
       <div className="mt-8">
-        <h3 className="mb-1 font-semibold text-white">Quote, contact &amp; coupon form leads</h3>
-        <p className="mb-3 text-xs text-slate-400">Newest leads from the website leads sheet (synced with the ads data). Open the sheet for the full list.</p>
+        <h3 className="mb-1 font-semibold text-white">Every website form lead (incl. contact &amp; coupon forms)</h3>
+        <p className="mb-3 text-xs text-slate-400">
+          Every form on the website also writes a row to the{" "}
+          <a href={SHEET_URL} target="_blank" rel="noreferrer" className="text-electric-400 hover:underline">
+            Early Birds Website Leads sheet
+          </a>
+          , including contact-form messages and coupon sign-ups that don&apos;t go to ServiceTitan.
+        </p>
         {leads?.error && <SectionError message={`Last lead sync had a problem: ${leads.error}`} />}
         {leads?.rows && leads.rows.length ? (
           <Table head={["When", "Name", "Phone", "City", "Service / form", "Message"]} minWidth={760}>
@@ -921,7 +927,16 @@ function WebsiteSection({
             ))}
           </Table>
         ) : (
-          !leads?.error && <Empty>No form leads synced yet.</Empty>
+          !leads?.error && (
+            <a
+              href={SHEET_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-grey-500 px-4 py-2 text-sm font-semibold text-white hover:border-electric-500"
+            >
+              Open the website leads sheet <ExternalLink className="w-4 h-4" />
+            </a>
+          )
         )}
       </div>
     </Card>
