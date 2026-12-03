@@ -27,7 +27,7 @@ export default function QuotePage() {
                 <span className="gradient-text">Electrical Estimate</span>
               </h1>
               <p className="text-slate-400 text-lg leading-relaxed mb-10">
-                Fill out the quick form and we'll get back to you within one business hour
+                Fill out the quick form and we&apos;ll get back to you within one business hour
                 with a fair, transparent quote. No pressure, no upsells.
               </p>
               <div className="space-y-4">

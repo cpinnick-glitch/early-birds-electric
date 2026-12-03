@@ -12,6 +12,14 @@ const EXPIRES_AT = Date.parse("2027-03-01T06:00:00Z");
 
 type Status = "idle" | "sending" | "done" | "error";
 
+function markSeen() {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, "1");
+  } catch {
+    /* storage unavailable — popup may show again next visit */
+  }
+}
+
 export function CouponPopup() {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
@@ -35,19 +43,14 @@ export function CouponPopup() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") {
+        markSeen();
+        setOpen(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
-
-  function markSeen() {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      /* storage unavailable — popup may show again next visit */
-    }
-  }
 
   function close() {
     markSeen();

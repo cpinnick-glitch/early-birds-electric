@@ -29,7 +29,7 @@ export function ServiceAreaMap() {
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
             Based in Choctaw, we serve the entire OKC metro area and surrounding communities.
-            If you're in central Oklahoma, we've got you covered.
+            If you&apos;re in central Oklahoma, we&apos;ve got you covered.
           </p>
         </motion.div>
 
@@ -65,7 +65,7 @@ export function ServiceAreaMap() {
           className="text-center"
         >
           <p className="text-slate-400 mb-6">
-            Don't see your city?{" "}
+            Don&apos;t see your city?{" "}
             <a href={`tel:${COMPANY.phone}`} className="text-electric-400 font-semibold hover:underline">
               Call us
             </a>{" "}

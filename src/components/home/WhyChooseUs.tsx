@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Shield, Clock, Star, Award, Wrench, ThumbsUp } from "lucide-react";
 
@@ -56,7 +57,7 @@ export function WhyChooseUs() {
             <div className="w-8 h-px bg-electric-500" />
           </div>
           <h2 className="text-5xl lg:text-6xl font-black text-white mb-6 leading-tight">
-            We're the Electricians
+            We&apos;re the Electricians
             <br />
             <span className="gradient-text">Oklahoma Calls Back</span>
           </h2>
@@ -76,18 +77,22 @@ export function WhyChooseUs() {
             className="relative"
           >
             <div className="relative aspect-[4/3] rounded-3xl overflow-hidden">
-              <img
+              <Image
                 src="/team/truck-front.jpg"
                 alt="An Early Birds Electric service truck"
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
               />
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/80 to-transparent" />
               {/* Owner badge */}
               <div className="absolute bottom-6 left-6 right-6 bg-black/85 backdrop-blur-md border border-electric-500/30 rounded-2xl p-5">
                 <div className="flex items-center gap-4">
-                  <img
+                  <Image
                     src="/owner-headshot.png"
                     alt="Chris Pinnick, Owner"
+                    width={64}
+                    height={64}
                     className="w-16 h-16 rounded-xl object-cover flex-shrink-0 border-2 border-electric-500/40"
                   />
                   <div className="min-w-0">

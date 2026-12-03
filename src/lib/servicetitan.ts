@@ -47,7 +47,7 @@ async function getToken(): Promise<string> {
   return json.access_token;
 }
 
-async function stFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function stFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = await getToken();
   const url = `${API_BASE}${path.replace("{tenant}", env("ST_TENANT_ID"))}`;
   const res = await fetch(url, {

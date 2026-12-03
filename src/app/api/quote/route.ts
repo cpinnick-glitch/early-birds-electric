@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { logLead } from "@/lib/leads";
+import { createBooking, isServiceTitanConfigured } from "@/lib/servicetitan";
 
 const URGENCY_LABELS: Record<string, string> = {
   emergency: "Emergency - ASAP",
@@ -83,10 +84,43 @@ export async function POST(request: Request) {
   const locationLine = [address, city].filter(Boolean).join(", ");
   const apiKey = (process.env.RESEND_API_KEY ?? "").trim();
 
+  // Estimate requests also go into ServiceTitan as a booking, so they show up on the
+  // Bookings board (tagged "Google Ads" when the visitor came from an ad, otherwise "Website").
+  // Best effort: if ServiceTitan fails, the email below still goes out.
+  let stBookingId: number | undefined;
+  if (!isBooking && !isContact && isServiceTitanConfigured()) {
+    try {
+      const adsCampaign = adSource ? (process.env.ST_GOOGLE_ADS_CAMPAIGN_ID ?? "").trim() : "";
+      const campaignId = Number(adsCampaign || process.env.ST_DEFAULT_CAMPAIGN_ID || "") || undefined;
+      const zip = raw.address.match(/\b\d{5}\b/)?.[0] ?? "00000";
+      const booking = await createBooking({
+        name: `${raw.firstName} ${raw.lastName}`,
+        phone: raw.phone,
+        email: raw.email || undefined,
+        street: raw.address || "Not given - confirm on call",
+        city: raw.city || "Not given",
+        zip,
+        summary: [
+          `WEBSITE ESTIMATE REQUEST: ${raw.service}`,
+          raw.urgency ? `Urgency: ${URGENCY_LABELS[raw.urgency] ?? raw.urgency}` : "",
+          adSource ? "Lead source: Google Ads" : "",
+          raw.address ? "" : "Address not given - confirm on call",
+          `Details: ${raw.description}`,
+        ].filter(Boolean).join("\n"),
+        isFirstTimeClient: true,
+        campaignId,
+        priority: raw.urgency === "emergency" ? "High" : "Normal",
+      });
+      stBookingId = booking.id;
+    } catch (err) {
+      console.error("[quote] ServiceTitan booking failed (email still sent):", err);
+    }
+  }
+
   const notifyHtml = `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
       <div style="background:#78C829;padding:24px 32px;">
-        <h1 style="color:#000;margin:0;font-size:22px;font-weight:900;">${isBooking ? "New Online Booking (already in ServiceTitan)" : isContact ? "New Contact Form Message" : "New Virtual Estimate Request"}</h1>
+        <h1 style="color:#000;margin:0;font-size:22px;font-weight:900;">${isBooking ? "New Online Booking (already in ServiceTitan)" : isContact ? "New Contact Form Message" : stBookingId ? `New Estimate Request (in ServiceTitan Bookings #${stBookingId})` : "New Virtual Estimate Request"}</h1>
         <p style="color:#000;margin:4px 0 0;font-size:14px;">Early Birds Electric - earlybirdselectric.com</p>
       </div>
       <div style="padding:32px;background:#ffffff;">
@@ -189,7 +223,8 @@ export async function POST(request: Request) {
     if (!isBooking) {
       await logLead({
         source: isContact ? "Contact form" : "Virtual estimate",
-        sentTo: "Email",
+        sentTo: stBookingId ? "ServiceTitan" : "Email",
+        ...(stBookingId ? { serviceTitanBookingId: stBookingId } : {}),
         firstName: raw.firstName,
         lastName: raw.lastName,
         phone: raw.phone,

@@ -88,7 +88,7 @@ export function QuoteForm() {
         <CheckCircle2 className="w-20 h-20 text-electric-500 mx-auto mb-6" />
         <h2 className="text-3xl font-black text-white mb-3">Request Received!</h2>
         <p className="text-slate-400 mb-6">
-          Thanks, {form.firstName}! We'll reach out to{" "}
+          Thanks, {form.firstName}! We&apos;ll reach out to{" "}
           <span className="text-white">{form.phone}</span> as soon as we can.
         </p>
         <p className="text-slate-500 text-sm mb-8">For urgent issues, call us directly:</p>
@@ -253,7 +253,7 @@ export function QuoteForm() {
       {error && (
         <div className="mt-6 px-4 py-3 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-sm">
           Something went wrong. Call us directly at{" "}
-          <a href="tel:(405) 615-8414" className="font-bold underline">(405) 615-8414</a> and we'll take care of you.
+          <a href="tel:(405) 615-8414" className="font-bold underline">(405) 615-8414</a> and we&apos;ll take care of you.
         </div>
       )}
 

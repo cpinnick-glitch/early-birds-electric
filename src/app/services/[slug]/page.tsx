@@ -6,6 +6,7 @@ import { SERVICES } from "@/lib/data/services";
 import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
 import { SERVICE_SEO, serviceBySlug } from "@/lib/data/seo";
 import { COMPANY } from "@/lib/data/company";
+import { QuickQuoteForm } from "@/components/ui/QuickQuoteForm";
 import { JsonLd, breadcrumbLd, faqLd, BUSINESS_REF, SITE_URL } from "@/components/seo/JsonLd";
 
 export const dynamicParams = false;
@@ -86,15 +87,26 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               <Phone className="w-5 h-5" />
               {COMPANY.phone}
             </a>
-            <Link href="/quote" className="inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold text-lg h-14 px-8 rounded-2xl transition-all">
-              Get Virtual Estimate
+            <a href="#quote" className="inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold text-lg h-14 px-8 rounded-2xl transition-all">
+              Get a Quote
               <ArrowRight className="w-5 h-5" />
-            </Link>
+            </a>
           </div>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-slate-400">
             <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-electric-500" />Licensed & Insured</span>
             <span className="flex items-center gap-2"><Star className="w-4 h-4 text-electric-500" />5-Star Rated</span>
             <span className="flex items-center gap-2"><MessageSquare className="w-4 h-4 text-electric-500" />Text or Call Us</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick quote form */}
+      <section id="quote" className="scroll-mt-24 py-16 bg-navy-950">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-navy-800/60 border border-electric-500/30 rounded-3xl p-6 sm:p-8">
+            <h2 className="text-2xl sm:text-3xl font-black text-white mb-2 text-center">Get a Quote for {service.title}</h2>
+            <p className="text-slate-400 text-center mb-6">Tell us what you need and we&apos;ll text or call you back with next steps.</p>
+            <QuickQuoteForm service={service.title} />
           </div>
         </div>
       </section>

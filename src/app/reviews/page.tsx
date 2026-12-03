@@ -22,7 +22,7 @@ export default function ReviewsPage() {
             <div className="w-8 h-px bg-electric-500" />
           </div>
           <h1 className="text-5xl lg:text-6xl font-black text-white mb-6">
-            Don't Take Our Word For It
+            Don&apos;t Take Our Word For It
           </h1>
           {/* Stars */}
           <div className="flex items-center justify-center gap-2 mb-3">
@@ -83,7 +83,7 @@ export default function ReviewsPage() {
                   ))}
                 </div>
                 <p className="text-slate-300 text-sm leading-relaxed mb-6 italic">
-                  "{review.text}"
+                  &quot;{review.text}&quot;
                 </p>
                 <div className="flex items-end justify-between border-t border-white/5 pt-4">
                   <div>
@@ -108,7 +108,7 @@ export default function ReviewsPage() {
             Had a Great Experience?
           </h2>
           <p className="text-slate-400 mb-8">
-            We'd love to hear from you. Reviews help other Oklahoma homeowners find a
+            We&apos;d love to hear from you. Reviews help other Oklahoma homeowners find a
             trustworthy electrician — and they mean the world to our team.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

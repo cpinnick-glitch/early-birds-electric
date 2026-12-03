@@ -138,7 +138,7 @@ export default function ServicesPage() {
         <div className="max-w-2xl mx-auto px-4">
           <h2 className="text-3xl font-black text-white mb-4">Not Sure What You Need?</h2>
           <p className="text-slate-400 mb-8">
-            Give us a call and describe what's going on. We'll give you an honest assessment
+            Give us a call and describe what&apos;s going on. We&apos;ll give you an honest assessment
             and a fair quote — no pressure, no upselling.
           </p>
           <a

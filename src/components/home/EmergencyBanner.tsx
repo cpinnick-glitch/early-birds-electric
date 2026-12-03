@@ -11,7 +11,7 @@ export function EmergencyBanner() {
       <div
         className="absolute inset-0 bg-center bg-cover"
         style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1567446537708-ac4aa75c9c28?w=1920&q=80&auto=format&fit=crop')`,
+          backgroundImage: `url('https://images.unsplash.com/photo-1567446537708-ac4aa75c9c28?w=1280&q=70&auto=format&fit=crop')`,
         }}
       />
       <div className="absolute inset-0 bg-black/75" />

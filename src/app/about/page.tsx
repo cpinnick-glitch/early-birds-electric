@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Phone, ArrowRight, Shield, Award, CheckCircle2, MapPin, Zap } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
 
@@ -64,9 +65,11 @@ export default function AboutPage() {
           <div className="grid sm:grid-cols-[auto,1fr] gap-10 lg:gap-16 items-center">
             <div className="flex flex-col items-center sm:items-start">
               <div className="relative">
-                <img
+                <Image
                   src="/owner-headshot.png"
                   alt="Chris Pinnick, Founder & Owner"
+                  width={208}
+                  height={208}
                   className="w-52 h-52 rounded-2xl object-cover border-4 border-electric-500/30 shadow-xl shadow-black/60"
                 />
                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-electric-500 text-black text-xs font-black px-4 py-1.5 rounded-full whitespace-nowrap">
@@ -93,7 +96,7 @@ export default function AboutPage() {
                   Chris Pinnick founded Early Birds Electric in 2013 with one simple goal: deliver honest, reliable electrical work that Oklahoma families and businesses can truly count on. A licensed electrical contractor with over a decade of hands-on experience, Chris personally ensures every job is done to code — and done right the first time.
                 </p>
                 <p>
-                  From Choctaw to all across the OKC metro, Chris and his team have built a reputation for showing up on time, being straight with customers, and standing behind their work. When you call Early Birds, you're talking to your neighbor — not a call center.
+                  From Choctaw to all across the OKC metro, Chris and his team have built a reputation for showing up on time, being straight with customers, and standing behind their work. When you call Early Birds, you&apos;re talking to your neighbor — not a call center.
                 </p>
               </div>
             </div>
@@ -118,16 +121,20 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
-            <img
+            <Image
               src="/team/hero-crew.jpg"
               alt="The Early Birds Electric crew with one of our service trucks"
-              loading="lazy"
+              width={1920}
+              height={1440}
+              sizes="(max-width: 768px) 100vw, 600px"
               className="w-full h-auto rounded-2xl border border-white/10"
             />
-            <img
+            <Image
               src="/team/truck-side.jpg"
               alt="Early Birds Electric service truck"
-              loading="lazy"
+              width={1200}
+              height={900}
+              sizes="(max-width: 768px) 100vw, 600px"
               className="w-full h-auto rounded-2xl border border-white/10"
             />
           </div>
@@ -146,21 +153,21 @@ export default function AboutPage() {
               <div className="space-y-5 text-slate-300 leading-relaxed">
                 <p>
                   Early Birds Electric was founded in 2013 by Chris Pinnick with one simple
-                  idea: do the job right and treat every customer the way you'd want to be
+                  idea: do the job right and treat every customer the way you&apos;d want to be
                   treated. Starting as a small residential electrical company in Choctaw,
-                  Oklahoma, we've grown into one of the most trusted electrical contractors
+                  Oklahoma, we&apos;ve grown into one of the most trusted electrical contractors
                   in the OKC metro area.
                 </p>
                 <p>
-                  Over the past {COMPANY.yearsInBusiness} years, we've completed hundreds of permitted projects
+                  Over the past {COMPANY.yearsInBusiness} years, we&apos;ve completed hundreds of permitted projects
                   ranging from simple outlet repairs to complete home rewires and commercial
                   buildouts. Our BuildZoom score of 99 puts us in the top 15% of all licensed
                   electrical contractors in Oklahoma — a ranking earned job by job.
                 </p>
                 <p>
-                  We're not a franchise. We're not a call center. When you call Early Birds,
+                  We&apos;re not a franchise. We&apos;re not a call center. When you call Early Birds,
                   you talk to a local Oklahoma electrician who knows your neighborhood, knows
-                  the code, and will give you a straight answer. That's the Early Birds way —
+                  the code, and will give you a straight answer. That&apos;s the Early Birds way —
                   and it always will be.
                 </p>
               </div>
@@ -216,7 +223,7 @@ export default function AboutPage() {
           <div className="text-center mb-14">
             <h2 className="text-3xl lg:text-4xl font-black text-white mb-4">How We Work</h2>
             <p className="text-slate-400 max-w-xl mx-auto">
-              These aren't just values on a wall. They're the way every Early Birds electrician
+              These aren&apos;t just values on a wall. They&apos;re the way every Early Birds electrician
               shows up to every single job.
             </p>
           </div>
@@ -248,7 +255,7 @@ export default function AboutPage() {
             <p className="text-slate-300 leading-relaxed mb-6">
               Every Early Birds electrician is a licensed professional who has passed the
               Oklahoma Construction Industries Board exam and carries all required certifications.
-              We maintain full general liability insurance so you're protected on every job.
+              We maintain full general liability insurance so you&apos;re protected on every job.
             </p>
             <div className="flex flex-wrap justify-center gap-4 mb-8">
               {[
