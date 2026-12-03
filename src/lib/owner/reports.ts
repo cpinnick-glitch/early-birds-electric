@@ -754,3 +754,39 @@ export async function buildReport(range: ResolvedRange): Promise<Report> {
 
   return { generatedAt, configured: true, range, kpis, chart, calls, sources, jobTypes, businessUnits, recentJobs, bookings, estimates, receivables, schedule };
 }
+
+// ---------------- connection check ----------------
+
+export type AccessCheck = { area: string; permission: string; ok: boolean; status: number | null; usedFor: string };
+
+/** Tries one tiny read per ServiceTitan area the dashboard uses and reports which ones are allowed. No customer data is returned. */
+export async function checkServiceTitanAccess(): Promise<{ configured: boolean; checks: AccessCheck[] }> {
+  if (!isServiceTitanConfigured()) return { configured: false, checks: [] };
+  const since = new Date(Date.now() - 2 * 86400_000).toISOString();
+  const probes: [string, string, string, string][] = [
+    ["Jobs", "Job Planning & Management → Jobs (read)", `/jpm/v2/tenant/{tenant}/jobs?pageSize=1&createdOnOrAfter=${since}`, "revenue, jobs booked/completed, services"],
+    ["Job types", "Job Planning & Management → Job Types (read)", `/jpm/v2/tenant/{tenant}/job-types?pageSize=1`, "service names"],
+    ["Appointments", "Job Planning & Management → Appointments (read)", `/jpm/v2/tenant/{tenant}/appointments?pageSize=1&startsOnOrAfter=${since}`, "schedule"],
+    ["Technician assignments", "Dispatch → Appointment Assignments (read)", `/dispatch/v2/tenant/{tenant}/appointment-assignments?pageSize=1`, "which tech is on each visit"],
+    ["Calls", "Telecom → Calls (read)", `/telecom/v2/tenant/{tenant}/calls?pageSize=1&createdOnOrAfter=${since}`, "phone calls, call-back list"],
+    ["Bookings", "CRM → Bookings (read)", `/crm/v2/tenant/{tenant}/bookings?pageSize=1`, "online bookings"],
+    ["Customers", "CRM → Customers (read)", `/crm/v2/tenant/{tenant}/customers?pageSize=1`, "customer names"],
+    ["Locations", "CRM → Locations (read)", `/crm/v2/tenant/{tenant}/locations?pageSize=1`, "customer cities"],
+    ["Campaigns", "Marketing → Campaigns (read)", `/marketing/v2/tenant/{tenant}/campaigns?pageSize=1`, "lead source names"],
+    ["Estimates", "Sales & Estimates → Estimates (read)", `/sales/v2/tenant/{tenant}/estimates?pageSize=1`, "open/sold estimates"],
+    ["Invoices", "Accounting → Invoices (read)", `/accounting/v2/tenant/{tenant}/invoices?pageSize=1`, "unpaid invoices"],
+    ["Business units", "Settings → Business Units (read)", `/settings/v2/tenant/{tenant}/business-units?pageSize=1`, "revenue by business unit"],
+  ];
+  const checks = await Promise.all(
+    probes.map(async ([area, permission, path, usedFor]) => {
+      try {
+        await stFetch(path);
+        return { area, permission, ok: true, status: 200, usedFor };
+      } catch (err) {
+        const m = /\((\d{3})\)/.exec(err instanceof Error ? err.message : "");
+        return { area, permission, ok: false, status: m ? Number(m[1]) : null, usedFor };
+      }
+    }),
+  );
+  return { configured: true, checks };
+}

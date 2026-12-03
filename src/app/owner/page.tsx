@@ -13,7 +13,7 @@ export default async function OwnerLoginPage() {
     <div className="min-h-screen flex items-center justify-center px-4 py-12 electric-grid">
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-8">
-          <Image src="/eb-logo.png" alt="Early Birds Electric" width={120} height={120} className="h-24 w-auto" priority />
+          <Image src="/eb-logo-white.png" alt="Early Birds Electric" width={340} height={369} className="h-32 w-auto" priority />
           <h1 className="mt-5 text-2xl font-bold text-white">Owner &amp; Office Login</h1>
           <p className="mt-1 text-sm text-slate-400">Live reports: jobs, money, calls, ads and website leads</p>
         </div>

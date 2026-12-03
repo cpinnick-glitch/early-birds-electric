@@ -55,6 +55,20 @@ export function Dashboard({ name }: { name: string }) {
   const [, setTick] = useState(0);
   const [chartMetric, setChartMetric] = useState<"revenue" | "jobsBooked" | "jobsCompleted" | "calls">("revenue");
   const reqId = useRef(0);
+  const [access, setAccess] = useState<{ configured: boolean; checks: { area: string; permission: string; ok: boolean; status: number | null; usedFor: string }[] } | null>(null);
+
+  // Which ServiceTitan areas the website is allowed to read (checked once per visit).
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/owner/st-check", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => alive && j && setAccess(j))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const missing = access?.checks.filter((c) => !c.ok) ?? [];
 
   const load = useCallback(
     async (opts: { refresh?: boolean } = {}) => {
@@ -135,7 +149,7 @@ export function Dashboard({ name }: { name: string }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex items-center justify-between gap-3 py-3">
             <div className="flex items-center gap-3 min-w-0">
-              <Image src="/eb-logo.png" alt="" width={40} height={40} className="h-10 w-auto" />
+              <Image src="/eb-logo-white.png" alt="" width={340} height={369} className="h-11 w-auto" />
               <div className="min-w-0">
                 <h1 className="truncate text-base sm:text-lg font-bold text-white">Early Birds Dashboard</h1>
                 <p className="truncate text-xs text-slate-400">
@@ -207,6 +221,34 @@ export function Dashboard({ name }: { name: string }) {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 pt-6 sm:px-6">
         {error && <SectionError message={error} />}
+        {access && (!access.configured || missing.length > 0) && (
+          <Card
+            id="servicetitan"
+            title="Finish connecting ServiceTitan"
+            subtitle={
+              access.configured
+                ? `The website can read ${access.checks.length - missing.length} of ${access.checks.length} ServiceTitan areas. Turn on the ones marked below and they fill in automatically.`
+                : "The website isn't connected to ServiceTitan."
+            }
+          >
+            <ol className="mb-4 list-decimal space-y-1 pl-5 text-sm text-slate-300">
+              <li>In ServiceTitan, open <span className="font-semibold text-white">Settings → Integrations → API Application Access</span>.</li>
+              <li>Find the website&apos;s app (the one used for online booking on earlybirdselectric.com) and click <span className="font-semibold text-white">Edit</span>.</li>
+              <li>Under scopes/permissions, check <span className="font-semibold text-white">Read</span> for each area marked &quot;Turn on&quot; below, then <span className="font-semibold text-white">Save</span>.</li>
+              <li>Come back here and hit <span className="font-semibold text-white">Refresh</span>.</li>
+            </ol>
+            <Table head={["Area", "ServiceTitan permission", "Used for", "Status"]} minWidth={620}>
+              {access.checks.map((c) => (
+                <tr key={c.area}>
+                  <Td first className="font-semibold text-white">{c.area}</Td>
+                  <Td>{c.permission}</Td>
+                  <Td className="text-slate-400">{c.usedFor}</Td>
+                  <Td>{c.ok ? <Badge tone="green">Connected</Badge> : <Badge tone="red">{c.status === 403 ? "Turn on" : c.status === 409 ? "Not enabled in ServiceTitan" : "Not working"}</Badge>}</Td>
+                </tr>
+              ))}
+            </Table>
+          </Card>
+        )}
         {!data && loading && <LoadingSkeleton />}
 
         {r && (
