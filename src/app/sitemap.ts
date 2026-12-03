@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SERVICE_SEO } from "@/lib/data/seo";
 import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
+import { GUIDES } from "@/lib/data/guides";
 
 const BASE = "https://earlybirdselectric.com";
 
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },
     { url: `${BASE}/quote`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
     { url: `${BASE}/book`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
+    { url: `${BASE}/guides`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
   ];
   const services = SERVICE_SEO.map((s) => ({
     url: `${BASE}/services/${s.slug}`,
@@ -28,5 +30,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
-  return [...main, ...services, ...areas];
+  const guides = GUIDES.map((g) => ({
+    url: `${BASE}/guides/${g.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+  return [...main, ...services, ...areas, ...guides];
 }

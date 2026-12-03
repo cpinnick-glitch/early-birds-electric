@@ -6,6 +6,14 @@ import { COMPANY } from "@/lib/data/company";
 const APPLY_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSd3Uu5nVYmqx9lcQKTGAj8Uw5DcB0jvHZJBr9EqEhUC0G6auA/viewform?usp=header";
 
+const GUIDE_LINKS = [
+  { href: "/guides/breaker-keeps-tripping", label: "Breaker Keeps Tripping" },
+  { href: "/guides/outlet-not-working", label: "Outlet Not Working" },
+  { href: "/guides/what-size-generator-do-i-need", label: "What Size Generator?" },
+  { href: "/guides/do-whole-house-surge-protectors-work", label: "Do Surge Protectors Work?" },
+  { href: "/guides", label: "All Help & Guides" },
+];
+
 const SERVICES_LINKS = [
   { href: "/services/residential-electrician", label: "Residential Electrical" },
   { href: "/services/commercial-electrician", label: "Commercial Electrical" },
@@ -108,6 +116,20 @@ export function Footer() {
             <h3 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Services</h3>
             <ul className="space-y-2">
               {SERVICES_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-slate-400 hover:text-electric-400 text-sm transition-colors flex items-center gap-1.5"
+                  >
+                    <span className="text-electric-500">›</span>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h3 className="font-bold text-white mt-8 mb-4 text-sm uppercase tracking-wider">Help &amp; Guides</h3>
+            <ul className="space-y-2">
+              {GUIDE_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

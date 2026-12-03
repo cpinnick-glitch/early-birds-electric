@@ -5,6 +5,7 @@ import { Phone, ArrowRight, CheckCircle2, MapPin, ChevronRight, ShieldCheck, Sta
 import { SERVICES } from "@/lib/data/services";
 import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
 import { SERVICE_SEO, serviceBySlug } from "@/lib/data/seo";
+import { guidesForService } from "@/lib/data/guides";
 import { COMPANY } from "@/lib/data/company";
 import { QuickQuoteForm } from "@/components/ui/QuickQuoteForm";
 import { JsonLd, breadcrumbLd, faqLd, BUSINESS_REF, SITE_URL } from "@/components/seo/JsonLd";
@@ -45,6 +46,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const service = SERVICES.find((s) => s.id === seo.id)!;
   const related = seo.related.map((r) => SERVICE_SEO.find((s) => s.slug === r)).filter(Boolean) as typeof SERVICE_SEO;
   const relatedTitle = (id: string) => SERVICES.find((s) => s.id === id)?.title ?? "";
+  const guides = guidesForService(seo.slug);
 
   const serviceLd = {
     "@context": "https://schema.org",
@@ -198,6 +200,19 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 </Link>
               ))}
             </div>
+            {guides.length > 0 && (
+              <>
+                <h2 className="text-2xl font-black text-white mt-10 mb-6">Helpful Guides</h2>
+                <div className="space-y-3">
+                  {guides.map((g) => (
+                    <Link key={g.slug} href={`/guides/${g.slug}`} className="flex items-center justify-between gap-3 bg-navy-800/60 border border-white/10 hover:border-electric-500/40 rounded-xl px-5 py-4 text-slate-200 font-semibold transition-colors">
+                      {g.title}
+                      <ArrowRight className="w-4 h-4 text-electric-500 flex-shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
       </section>

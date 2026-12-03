@@ -8,6 +8,7 @@ import {
 import { SERVICES } from "@/lib/data/services";
 import { COMPANY } from "@/lib/data/company";
 import { serviceById } from "@/lib/data/seo";
+import { GUIDES } from "@/lib/data/guides";
 
 export const metadata: Metadata = {
   title: "Electrical Services in Oklahoma City",
@@ -129,6 +130,26 @@ export default function ServicesPage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Guides */}
+      <section className="py-16 bg-navy-900">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <h2 className="text-3xl font-black text-white">Common Questions, Answered</h2>
+            <Link href="/guides" className="inline-flex items-center gap-1.5 font-bold text-electric-400 hover:underline">
+              All help &amp; guides <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {GUIDES.slice(0, 9).map((g) => (
+              <Link key={g.slug} href={`/guides/${g.slug}`} className="flex items-center justify-between gap-3 bg-navy-800/60 border border-white/10 hover:border-electric-500/40 rounded-xl px-5 py-4 text-slate-200 font-semibold transition-colors">
+                {g.title}
+                <ArrowRight className="w-4 h-4 text-electric-500 flex-shrink-0" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>
