@@ -61,7 +61,7 @@ export async function POST(request: Request) {
   const heardFrom = clean(body.heardFrom, 40);
   const adSource = clean(body.adSource, 30) === "Google Ads" ? "Google Ads" : "";
 
-  if (!firstName || !lastName || phone.replace(/\D/g, "").length < 10 || !/^\S+@\S+\.\S+$/.test(email) || !street || !city || !/^\d{5}$/.test(zip) || !service) {
+  if (!firstName || !lastName || phone.replace(/\D/g, "").length < 10 || (email !== "" && !/^\S+@\S+\.\S+$/.test(email)) || !street || !city || !/^\d{5}$/.test(zip) || !service) {
     return NextResponse.json({ ok: false, error: "Please fill in all required fields." }, { status: 400 });
   }
 

@@ -31,7 +31,7 @@ export default function ReviewsPage() {
             ))}
           </div>
           <p className="text-slate-400 text-xl mb-4">
-            <span className="text-white font-bold">5.0 stars</span>{" "}on Google ({COMPANY.googleReviewCount} reviews)
+            <span className="text-white font-bold">5-star</span>{" "}rated on Google
           </p>
           <p className="text-slate-500 text-sm">
             100% recommend on Facebook

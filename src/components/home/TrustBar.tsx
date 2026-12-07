@@ -6,7 +6,7 @@ import { COMPANY } from "@/lib/data/company";
 const BADGES = [
   { icon: Shield,       label: "Licensed & Insured",  sub: "Oklahoma State License"   },
   { icon: Award,        label: "BBB Rating: A+",       sub: "Better Business Bureau"   },
-  { icon: Star,         label: `${COMPANY.rating} Stars on Google`, sub: `${COMPANY.googleReviewCount} reviews`     },
+  { icon: Star,         label: "5-Star Rated",       sub: "On Google"     },
   { icon: Zap,          label: "Since 2013",           sub: `${COMPANY.yearsInBusiness} Years Experience` },
   { icon: CheckCircle2, label: "Virtual Estimates",    sub: "No Obligation Quote"      },
 ];

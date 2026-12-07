@@ -194,7 +194,7 @@ export default function AboutPage() {
                 { label: "Founded", value: "2013", desc: `${COMPANY.yearsInBusiness} years serving Oklahoma` },
                 { label: "License", value: "Active", desc: "OK License CON-008428 / #092897" },
                 { label: "BBB Rating", value: "A+", desc: "Better Business Bureau" },
-                { label: "Reviews", value: "5.0★", desc: `${COMPANY.googleReviewCount} Google reviews · 100% recommend on Facebook` },
+                { label: "Reviews", value: "5.0★", desc: "5-star on Google · 100% recommend on Facebook" },
                 { label: "Projects", value: "500+", desc: "Permitted electrical projects" },
               ].map((item) => (
                 <div

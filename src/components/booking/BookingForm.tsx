@@ -87,13 +87,13 @@ function Choice({
   );
 }
 
-// Next 14 days, skipping Sundays, starting tomorrow (Chicago time).
+// Next weekdays starting tomorrow (Chicago time). Weekends are emergency-only (text or call).
 function upcomingDays() {
   const days: { value: string; label: string }[] = [];
   const now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }));
-  for (let i = 1; days.length < 12 && i < 21; i++) {
+  for (let i = 1; days.length < 10 && i < 21; i++) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-    if (d.getDay() === 0) continue;
+    if (d.getDay() === 0 || d.getDay() === 6) continue;
     const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const label = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
     days.push({ value, label });
@@ -114,12 +114,27 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
   const set = <K extends keyof Form>(key: K, value: Form[K]) => setForm((f) => ({ ...f, [key]: value }));
 
   const ready =
-    form.firstName && form.lastName && form.phone.replace(/\D/g, "").length >= 10 && /^\S+@\S+\.\S+$/.test(form.email) &&
+    form.firstName && form.lastName && form.phone.replace(/\D/g, "").length >= 10 && (!form.email || /^\S+@\S+\.\S+$/.test(form.email)) &&
     form.street && form.city && /^\d{5}$/.test(form.zip) && form.service;
+
+  const missing = [
+    !form.service && "a service",
+    !form.firstName && "first name",
+    !form.lastName && "last name",
+    form.phone.replace(/\D/g, "").length < 10 && "a 10-digit phone number",
+    form.email && !/^\S+@\S+\.\S+$/.test(form.email) && "a valid email (or leave it blank)",
+    !form.street && "street address",
+    !form.city && "city",
+    !/^\d{5}$/.test(form.zip) && "5-digit ZIP",
+  ].filter(Boolean) as string[];
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!ready) return;
+    if (!ready) {
+      setError(`Almost there! Please add ${missing.join(", ")}.`);
+      setStatus("error");
+      return;
+    }
     setStatus("sending");
     setError("");
     try {
@@ -161,8 +176,13 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
         value={form.company} onChange={(e) => set("company", e.target.value)}
       />
 
+      <p className="text-sm text-slate-400">
+        Takes about a minute. Rather talk to someone?{" "}
+        <a href="tel:4056158414" className="text-electric-500 font-bold">Call or text (405) 615-8414</a>.
+      </p>
+
       <fieldset className="space-y-4">
-        <legend className="text-white font-black text-xl mb-2">1. What do you need?</legend>
+        <legend className="text-white font-black text-xl mb-2">1. What do you need? *</legend>
         <select className={input} value={form.service} onChange={(e) => set("service", e.target.value)} required>
           <option value="" className="bg-navy-950">Choose a service...</option>
           {SERVICES.map((s) => (
@@ -291,8 +311,8 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
             <input className={input} type="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)} autoComplete="tel" placeholder="(405) 555-1234" required />
           </div>
           <div>
-            <label className={labelCls}>Email *</label>
-            <input className={input} type="email" value={form.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" required />
+            <label className={labelCls}>Email <span className="font-normal text-slate-500">(optional, for your confirmation)</span></label>
+            <input className={input} type="email" value={form.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" />
           </div>
           <div className="sm:col-span-2">
             <label className={labelCls}>Street address *</label>
@@ -338,7 +358,7 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
       {status === "error" && <p className="text-red-400 text-sm">{error}</p>}
 
       <button
-        type="submit" disabled={!ready || status === "sending"}
+        type="submit" disabled={status === "sending"}
         className="w-full rounded-xl bg-electric-500 py-4 text-lg font-black text-black transition hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
       >
         {status === "sending" ? (<><Loader2 className="w-5 h-5 animate-spin" /> Sending...</>) : "Request Appointment"}

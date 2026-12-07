@@ -8,7 +8,7 @@ import { COMPANY } from "@/lib/data/company";
 const STATS = [
   { value: `${COMPANY.yearsInBusiness}+`, label: "Years in Business", description: `Serving Oklahoma since ${COMPANY.founded}` },
   { value: `${COMPANY.projectsCompleted}+`, label: "Projects Completed", description: "Homes & businesses across the OKC metro" },
-  { value: `${COMPANY.rating}★`, label: "Google Rating", description: `From ${COMPANY.googleReviewCount} Google reviews` },
+  { value: `${COMPANY.rating}★`, label: "Google Rating", description: "5-star rated by our customers" },
   { value: "A+", label: "BBB Rating", description: "Better Business Bureau" },
 ];
 

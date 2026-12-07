@@ -9,6 +9,7 @@ import { COMPANY } from "@/lib/data/company";
 import { PublicChrome, SiteAnalytics } from "@/components/layout/PublicChrome";
 import { GoogleAds } from "@/components/analytics/GoogleAds";
 import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
+import { SERVICE_SEO } from "@/lib/data/seo";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -98,6 +99,35 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               priceRange: "$$",
               areaServed: SERVICE_AREAS.map((a) => ({ "@type": "City", name: `${a.name}, OK` })),
               hasCredential: COMPANY.license,
+              description:
+                "Licensed, locally owned electrical contractor in Choctaw, Oklahoma, serving homes and businesses across the Oklahoma City metro since 2013. Panel upgrades, whole-home surge protection, generator installs and tune-ups, EV chargers, rewiring, repairs and new construction.",
+              slogan: COMPANY.tagline,
+              founder: { "@type": "Person", name: "Chris Pinnick", jobTitle: "Founder & Owner" },
+              knowsAbout: SERVICE_SEO.map((s) => s.keyword),
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: COMPANY.phone,
+                contactType: "customer service",
+                areaServed: "US-OK",
+                availableLanguage: "English",
+              },
+              potentialAction: {
+                "@type": "ReserveAction",
+                target: "https://earlybirdselectric.com/book",
+                name: "Book an electrician online",
+              },
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Electrical services",
+                itemListElement: SERVICE_SEO.map((s) => ({
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: s.h1,
+                    url: `https://earlybirdselectric.com/services/${s.slug}`,
+                  },
+                })),
+              },
             }),
           }}
         />
