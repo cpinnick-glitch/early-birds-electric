@@ -104,7 +104,7 @@ export function QuickQuoteForm({ service }: { service: string }) {
         </p>
       )}
       <button type="submit" disabled={loading}
-        className="w-full inline-flex items-center justify-center gap-2 bg-electric-500 hover:bg-electric-400 disabled:opacity-60 text-black font-black text-lg h-14 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/30">
+        className="w-full inline-flex items-center justify-center gap-2 bg-electric-500 hover:bg-electric-400 disabled:opacity-60 text-black font-black text-lg h-14 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/15">
         {loading ? <><Loader2 className="w-5 h-5 animate-spin" /> Sending...</> : <><Send className="w-5 h-5" /> Get My Quote</>}
       </button>
       <p className="text-slate-500 text-xs text-center flex items-center justify-center gap-1.5">

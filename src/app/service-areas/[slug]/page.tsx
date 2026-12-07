@@ -103,7 +103,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           <p className="text-slate-300 text-lg lg:text-xl max-w-3xl mx-auto mb-4 leading-relaxed">{city.intro}</p>
           <p className="text-slate-400 max-w-3xl mx-auto leading-relaxed">{area.description}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8 mb-8">
-            <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-lg h-14 px-8 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/30">
+            <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-lg h-14 px-8 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/15">
               <Phone className="w-5 h-5" />
               {COMPANY.phone}
             </a>
@@ -114,7 +114,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           </div>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-slate-400">
             <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-electric-500" />Licensed & Insured</span>
-            <span className="flex items-center gap-2"><Star className="w-4 h-4 text-electric-500" />5-Star Rated</span>
+            <span className="flex items-center gap-2"><Star className="w-4 h-4 text-electric-500" />5-Star Rated on Google</span>
             <span className="flex items-center gap-2"><MessageSquare className="w-4 h-4 text-electric-500" />Text or Call Us</span>
           </div>
         </div>
@@ -197,7 +197,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
               All service areas <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-xl px-10 py-5 rounded-2xl transition-all hover:shadow-xl hover:shadow-electric-500/30">
+          <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-xl px-10 py-5 rounded-2xl transition-all hover:shadow-xl hover:shadow-electric-500/15">
             <Phone className="w-6 h-6" />
             {COMPANY.phone}
           </a>

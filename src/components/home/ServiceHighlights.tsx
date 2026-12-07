@@ -16,7 +16,7 @@ const FEATURED_SERVICES = [
   {
     icon: "Cpu",
     title: "Panel Upgrades",
-    desc: "200-amp service upgrades done right. Protect your home with a modern electrical panel.",
+    desc: "200-amp service upgrades and replacements for outdated panels.",
     href: "/services/panel-upgrades",
     image: "/jobs/panel-upgrade-labeled.jpg",
     accent: false,
@@ -25,7 +25,7 @@ const FEATURED_SERVICES = [
   {
     icon: "AlertTriangle",
     title: "Emergency Service",
-    desc: "Electrical emergency? Text or call us and we respond fast, weekends included.",
+    desc: "Lost power, a sparking outlet, or a breaker that won't reset? Text or call us, weekends included.",
     href: "/services/emergency-electrician",
     image: "https://images.unsplash.com/photo-1607631697491-61972eecf928?w=600&q=80&auto=format&fit=crop",
     accent: true,
@@ -52,7 +52,7 @@ const FEATURED_SERVICES = [
   {
     icon: "Zap",
     title: "Generator Hookup",
-    desc: "Oklahoma weather demands backup power. We install and wire standby generators.",
+    desc: "We install and wire standby generators for the outages Oklahoma storms bring.",
     href: "/services/generator-installation",
     image: "/jobs/generator-install.jpg",
     accent: false,
@@ -70,7 +70,7 @@ const FEATURED_SERVICES = [
   {
     icon: "Building2",
     title: "Commercial Electrical",
-    desc: "Office buildouts, retail spaces, warehouses, and restaurants — our licensed electricians handle commercial jobs of any size across the OKC metro.",
+    desc: "Office buildouts, retail spaces, warehouses, and restaurants across the OKC metro.",
     href: "/services/commercial-electrician",
     image: "/jobs/commercial-panels.jpg",
     accent: false,
@@ -95,11 +95,10 @@ export function ServiceHighlights() {
             <div className="w-8 h-px bg-electric-500" />
           </div>
           <h2 className="text-5xl lg:text-6xl font-black text-white mb-6">
-            Electrical Services Done Right
+            Electrical Services
           </h2>
           <p className="text-slate-400 text-xl max-w-2xl leading-relaxed mx-auto">
-            From simple repairs to complete rewires — we handle every electrical job with
-            care, precision, and a professional guarantee.
+            Residential and commercial electrical work, from one outlet to a full rewire.
           </p>
         </motion.div>
 

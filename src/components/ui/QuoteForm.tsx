@@ -46,7 +46,7 @@ const EMPTY: FormData = {
 const STEPS = ["Contact Info", "Service Details", "Project Description", "Review"];
 
 function canAdvance(step: number, form: FormData): boolean {
-  if (step === 0) return !!(form.firstName && form.lastName && form.phone.replace(/\D/g, "").length >= 10 && /^\S+@\S+\.\S+$/.test(form.email) && form.address && form.city);
+  if (step === 0) return !!(form.firstName && form.lastName && form.phone.replace(/\D/g, "").length >= 10 && /^\S+@\S+\.\S+$/.test(form.email));
   if (step === 1) return !!form.service;
   if (step === 2) return !!(form.urgency && form.description);
   return true;
@@ -125,7 +125,7 @@ export function QuoteForm() {
         {step === 0 && (
           <motion.div key="step0" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
             <h2 className="text-2xl font-black text-white mb-2">Your Contact Info</h2>
-            <p className="text-slate-500 text-xs mb-6">All fields required</p>
+            <p className="text-slate-500 text-xs mb-6">Address is optional; everything else is required</p>
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
@@ -151,18 +151,18 @@ export function QuoteForm() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-400 mb-2">Address</label>
+                  <label className="block text-sm font-medium text-slate-400 mb-2">Address <span className="text-slate-600">(optional)</span></label>
                   <input type="text" value={form.address} onChange={(e) => update("address", e.target.value)}
-                    className={fieldClass(form.address)} placeholder="123 Main St" />
+                    className={fieldClass("optional")} placeholder="123 Main St" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-400 mb-2">City</label>
+                  <label className="block text-sm font-medium text-slate-400 mb-2">City <span className="text-slate-600">(optional)</span></label>
                   <input type="text" value={form.city} onChange={(e) => update("city", e.target.value)}
-                    className={fieldClass(form.city)} placeholder="Oklahoma City" />
+                    className={fieldClass("optional")} placeholder="Oklahoma City" />
                 </div>
               </div>
               {showErrors && !canAdvance(0, form) && (
-                <p className="text-red-400 text-xs">Please fill in all fields before continuing.</p>
+                <p className="text-red-400 text-xs">Please add your name, a 10-digit phone number and a valid email to continue.</p>
               )}
             </div>
           </motion.div>
@@ -269,13 +269,13 @@ export function QuoteForm() {
 
         {step < 3 ? (
           <button type="button" onClick={handleNext}
-            className="flex items-center gap-2 px-8 py-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black rounded-xl transition-all text-sm hover:shadow-lg hover:shadow-electric-500/30">
+            className="flex items-center gap-2 px-8 py-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black rounded-xl transition-all text-sm hover:shadow-lg hover:shadow-electric-500/15">
             Continue
             <ArrowRight className="w-4 h-4" />
           </button>
         ) : (
           <button type="button" onClick={handleSubmit} disabled={loading}
-            className="flex items-center gap-2 px-8 py-3 bg-electric-500 hover:bg-electric-400 disabled:opacity-60 text-navy-900 font-black rounded-xl transition-all text-sm hover:shadow-lg hover:shadow-electric-500/30">
+            className="flex items-center gap-2 px-8 py-3 bg-electric-500 hover:bg-electric-400 disabled:opacity-60 text-navy-900 font-black rounded-xl transition-all text-sm hover:shadow-lg hover:shadow-electric-500/15">
             {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Submitting...</> : <>Submit Request <CheckCircle2 className="w-4 h-4" /></>}
           </button>
         )}

@@ -69,8 +69,8 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-xl lg:text-2xl text-slate-300 max-w-4xl mx-auto mb-10 leading-relaxed"
           >
-            Licensed, insured, and local since 2013. From panel upgrades to full rewires,
-            we get it done right the first time.
+            Licensed, insured, and working in the OKC metro since 2013. Panel upgrades,
+            rewires, EV chargers, generators, and new construction.
           </motion.p>
 
           {/* CTAs */}
@@ -82,7 +82,7 @@ export function Hero() {
           >
             <a
               href={`tel:${COMPANY.phone}`}
-              className="group inline-flex items-center justify-center gap-3 font-black text-lg h-16 px-8 sm:w-80 rounded-2xl transition-all duration-200 active:scale-95 whitespace-nowrap bg-electric-500 hover:bg-electric-400 text-black hover:shadow-2xl hover:shadow-electric-500/40"
+              className="group inline-flex items-center justify-center gap-3 font-black text-lg h-16 px-8 sm:w-80 rounded-2xl transition-all duration-200 active:scale-95 whitespace-nowrap bg-electric-500 hover:bg-electric-400 text-black hover:shadow-2xl hover:shadow-electric-500/20"
             >
               <Phone className="w-5 h-5 flex-shrink-0" />
               {COMPANY.phone}
@@ -105,7 +105,7 @@ export function Hero() {
           >
             {[
               { icon: Shield, text: "Licensed & Insured" },
-              { icon: Star, text: "5-Star Rated" },
+              { icon: Star, text: "5-Star Rated on Google" },
               { icon: Clock, text: "Text or Call Us" },
             ].map(({ icon: Icon, text }) => (
               <div

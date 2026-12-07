@@ -92,7 +92,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400 mt-6">
             <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-electric-500" />Licensed &amp; Insured</span>
-            <span className="flex items-center gap-2"><Star className="w-4 h-4 text-electric-500" />5-Star Rated</span>
+            <span className="flex items-center gap-2"><Star className="w-4 h-4 text-electric-500" />5-Star Rated on Google</span>
             <span className="flex items-center gap-2"><MessageSquare className="w-4 h-4 text-electric-500" />Text or Call Us</span>
           </div>
         </div>

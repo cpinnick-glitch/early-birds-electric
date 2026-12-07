@@ -42,8 +42,7 @@ export function EmergencyBanner() {
               <span className="gradient-text glow-text">We Answer the Phone.</span>
             </h2>
             <p className="text-slate-300 text-xl max-w-xl leading-relaxed">
-              Blown fuse, sparking outlets, no power — call us now. We respond fast,
-              work safe, and restore your power. No job too small, no hour too late.
+              Blown fuse, sparking outlet, or no power? Call or text us now, weekends included.
             </p>
           </motion.div>
 
@@ -55,7 +54,7 @@ export function EmergencyBanner() {
           >
             <a
               href={`tel:${COMPANY.phone}`}
-              className="group flex items-center gap-4 bg-electric-500 hover:bg-electric-400 text-black font-black text-2xl lg:text-3xl px-12 py-7 rounded-2xl transition-all hover:shadow-2xl hover:shadow-electric-500/40 active:scale-95 whitespace-nowrap"
+              className="group flex items-center gap-4 bg-electric-500 hover:bg-electric-400 text-black font-black text-2xl lg:text-3xl px-12 py-7 rounded-2xl transition-all hover:shadow-2xl hover:shadow-electric-500/20 active:scale-95 whitespace-nowrap"
             >
               <Phone className="w-8 h-8 group-hover:animate-pulse" />
               {COMPANY.phone}

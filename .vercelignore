@@ -1,0 +1,5 @@
+Claude outputs
+*.tgz
+deploy-log.txt
+preview-log.txt
+push-log.txt

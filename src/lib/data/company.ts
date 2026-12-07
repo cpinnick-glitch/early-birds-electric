@@ -24,7 +24,9 @@ export const COMPANY = {
   founded: "2013",
   yearsInBusiness: new Date().getFullYear() - 2013,
   bbbRating: "A+",
-  buildZoomScore: 99,
+  // Verified 2026-12-05. Update these when the numbers change.
   rating: "5.0",
+  googleReviewCount: 17,
+  facebookRecommend: "100%",
   projectsCompleted: 500,
 };

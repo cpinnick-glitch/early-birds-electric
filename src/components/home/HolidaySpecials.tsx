@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Plug, Zap, Check, Phone, Snowflake } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
+import { isHolidaySeason } from "@/lib/holidaySeason";
 
 const SPECIALS = [
   {
@@ -33,6 +34,7 @@ const SPECIALS = [
 ];
 
 export function HolidaySpecials() {
+  if (!isHolidaySeason()) return null;
   const tel = `tel:${COMPANY.phone.replace(/[^\d+]/g, "")}`;
   return (
     <section id="holiday-services" className="relative overflow-hidden py-24 bg-[#0a0a0a]">

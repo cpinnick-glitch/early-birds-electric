@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Loader2, MessageCircle, Send, X } from "lucide-react";
 
 type Msg = { role: "user" | "assistant"; content: string };
@@ -36,6 +37,17 @@ function RichText({ text }: { text: string }) {
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  // Keep the chat button off form pages on phones so it never covers a field.
+  const [isPhone, setIsPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const sync = () => setIsPhone(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  const onFormPage = isPhone && ["/quote", "/book", "/contact"].includes(pathname ?? "");
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
@@ -69,14 +81,14 @@ export function ChatWidget() {
 
   return (
     <>
-      {!open && (
+      {!open && !(onFormPage) && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-20 left-4 lg:bottom-6 lg:left-6 z-[60] flex items-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-bold text-navy-900 shadow-2xl hover:scale-105 transition"
+          className="fixed bottom-20 left-3 lg:bottom-6 lg:left-6 z-[60] flex items-center gap-2 rounded-full bg-white p-3 lg:px-4 lg:py-3 text-sm font-bold text-navy-900 shadow-2xl hover:scale-105 transition"
           aria-label="Open chat"
         >
           <MessageCircle className="w-5 h-5 text-electric-600" />
-          Questions? Chat
+          <span className="hidden lg:inline">Questions? Chat</span>
         </button>
       )}
 

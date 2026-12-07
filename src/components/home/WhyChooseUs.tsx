@@ -9,32 +9,32 @@ const REASONS = [
   {
     icon: Shield,
     title: "Licensed & Fully Insured",
-    desc: "Every technician is a licensed Oklahoma electrician. We carry full liability insurance so you're always protected.",
+    desc: "Every job is run by a licensed Oklahoma electrician, and we carry full liability insurance.",
   },
   {
     icon: Clock,
     title: "On Time, Every Time",
-    desc: "We respect your time. When we say 8 AM, we mean 8 AM — not a 4-hour window.",
+    desc: "When we say 8 AM, we mean 8 AM, not a 4-hour window.",
   },
   {
     icon: Star,
     title: "5-Star Reputation",
-    desc: "Every one of our Google and Facebook reviews is 5 stars, from real Oklahoma homeowners and builders.",
+    desc: "Rated 5.0 stars on Google and 100% recommended on Facebook by Oklahoma homeowners and builders.",
   },
   {
     icon: Award,
-    title: "BBB A+ Rated",
-    desc: "Rated A+ by the Better Business Bureau, earned honestly.",
+    title: "BBB Rating: A+",
+    desc: "We have an A+ rating with the Better Business Bureau.",
   },
   {
     icon: Wrench,
-    title: "Done Right the First Time",
-    desc: "We don't cut corners or upsell unnecessary work. Honest diagnosis, clean fix.",
+    title: "Honest Diagnosis",
+    desc: "We tell you what's wrong and fix that. We don't upsell work you don't need.",
   },
   {
     icon: ThumbsUp,
     title: "Local Oklahoma Company",
-    desc: "When you call Early Birds, you're talking to your neighbors — not a call center.",
+    desc: "When you call Early Birds, you're talking to your neighbors in Choctaw.",
   },
 ];
 
@@ -63,7 +63,6 @@ export function WhyChooseUs() {
           </h2>
           <p className="text-slate-400 text-xl max-w-2xl leading-relaxed mx-auto">
             Chris Pinnick has been doing electrical work since 2002 and founded Early Birds Electric in 2013.
-            Local, honest, and built to last.
           </p>
         </motion.div>
 
@@ -137,7 +136,7 @@ export function WhyChooseUs() {
             >
               <Link
                 href="/about"
-                className="inline-flex items-center justify-center gap-2 bg-electric-500 hover:bg-electric-400 text-black font-bold px-6 py-3 rounded-xl transition-all hover:shadow-lg hover:shadow-electric-500/30"
+                className="inline-flex items-center justify-center gap-2 bg-electric-500 hover:bg-electric-400 text-black font-bold px-6 py-3 rounded-xl transition-all hover:shadow-lg hover:shadow-electric-500/15"
               >
                 Our Story
               </Link>

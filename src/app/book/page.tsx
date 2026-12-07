@@ -33,7 +33,7 @@ export default async function BookPage({
             </h1>
             <p className="text-slate-400 text-lg leading-relaxed mb-8">
               Pick the day and time window that works for you. We&apos;ll call or text to confirm your
-              appointment, usually within one business hour.
+              appointment as soon as we can.
             </p>
             <ul className="space-y-4 text-slate-300">
               <li className="flex items-start gap-3">

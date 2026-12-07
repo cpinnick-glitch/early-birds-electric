@@ -41,7 +41,7 @@ export function Navbar() {
 
           {/* Logo — real bird photo + name */}
           <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
-            <div className="w-12 h-12 rounded-xl bg-white p-1 flex-shrink-0 shadow-md group-hover:shadow-electric-500/30 transition-shadow">
+            <div className="w-12 h-12 rounded-xl bg-white p-1 flex-shrink-0 shadow-md group-hover:shadow-electric-500/15 transition-shadow">
               <Image
                 src="/eb-logo-sm.png"
                 alt="Early Birds Electric"
@@ -81,7 +81,7 @@ export function Navbar() {
             </a>
             <Link
               href="/quote"
-              className="bg-electric-500 hover:bg-electric-400 text-black font-bold px-5 py-2.5 rounded-full text-sm transition-all hover:shadow-lg hover:shadow-electric-500/30 active:scale-95 whitespace-nowrap"
+              className="bg-electric-500 hover:bg-electric-400 text-black font-bold px-5 py-2.5 rounded-full text-sm transition-all hover:shadow-lg hover:shadow-electric-500/15 active:scale-95 whitespace-nowrap"
             >
               Virtual Estimate
             </Link>

@@ -85,7 +85,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             <p key={p.slice(0, 20)} className="text-slate-300 text-lg lg:text-xl max-w-3xl mx-auto mb-4 leading-relaxed">{p}</p>
           ))}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8 mb-8">
-            <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-lg h-14 px-8 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/30">
+            <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-lg h-14 px-8 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/15">
               <Phone className="w-5 h-5" />
               {COMPANY.phone}
             </a>
@@ -96,7 +96,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           </div>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-slate-400">
             <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-electric-500" />Licensed & Insured</span>
-            <span className="flex items-center gap-2"><Star className="w-4 h-4 text-electric-500" />5-Star Rated</span>
+            <span className="flex items-center gap-2"><Star className="w-4 h-4 text-electric-500" />5-Star Rated on Google</span>
             <span className="flex items-center gap-2"><MessageSquare className="w-4 h-4 text-electric-500" />Text or Call Us</span>
           </div>
         </div>
@@ -222,7 +222,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <div className="max-w-2xl mx-auto px-4">
           <h2 className="text-3xl font-black text-white mb-4">Ready to Get Started?</h2>
           <p className="text-slate-400 mb-8">Text or call Early Birds Electric anywhere in the Oklahoma City metro for an honest answer and an upfront price.</p>
-          <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-xl px-10 py-5 rounded-2xl transition-all hover:shadow-xl hover:shadow-electric-500/30">
+          <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-xl px-10 py-5 rounded-2xl transition-all hover:shadow-xl hover:shadow-electric-500/15">
             <Phone className="w-6 h-6" />
             {COMPANY.phone}
           </a>

@@ -45,7 +45,7 @@ export default function ServicesPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href={`tel:${COMPANY.phone}`}
-              className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black text-lg px-8 py-4 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/30"
+              className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black text-lg px-8 py-4 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/15"
             >
               <Phone className="w-5 h-5" />
               {COMPANY.phone}
@@ -111,7 +111,7 @@ export default function ServicesPage() {
                         href={`tel:${COMPANY.phone}`}
                         className={`w-full flex items-center justify-center gap-2 font-bold py-3 px-6 rounded-xl transition-all ${
                           isEmergency
-                            ? "bg-electric-500 hover:bg-electric-400 text-black text-lg hover:shadow-lg hover:shadow-electric-500/30"
+                            ? "bg-electric-500 hover:bg-electric-400 text-black text-lg hover:shadow-lg hover:shadow-electric-500/15"
                             : "bg-electric-500 hover:bg-electric-400 text-black text-sm"
                         }`}
                       >
@@ -164,7 +164,7 @@ export default function ServicesPage() {
           </p>
           <a
             href={`tel:${COMPANY.phone}`}
-            className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black text-xl px-10 py-5 rounded-2xl transition-all hover:shadow-xl hover:shadow-electric-500/30"
+            className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black text-xl px-10 py-5 rounded-2xl transition-all hover:shadow-xl hover:shadow-electric-500/15"
           >
             <Phone className="w-6 h-6" />
             {COMPANY.phone}

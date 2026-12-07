@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { isHolidaySeason } from "@/lib/holidaySeason";
 
 const BULB_COLORS = ["#e53935", "#78C829", "#fbc02d", "#1e88e5", "#ffffff"];
 
 type Flake = { left: number; size: number; duration: number; delay: number; drift: number; opacity: number };
 
-/** Site-wide festive touches: a string of lights under the navbar and gentle snowfall. */
+/** Festive touches (lights under the navbar + gentle snowfall), homepage only and only during the season. */
 export function HolidayDecor() {
+  const pathname = usePathname();
+  const show = pathname === "/" && isHolidaySeason();
   const [flakes, setFlakes] = useState<Flake[]>([]);
 
   useEffect(() => {
@@ -17,7 +21,7 @@ export function HolidayDecor() {
     } catch {
       reduce = false;
     }
-    if (reduce) return;
+    if (reduce || !show) return;
     const count = window.innerWidth < 768 ? 18 : 36;
     // Next frame, so the snow is added after the page has painted (no extra render during hydration).
     const frame = window.requestAnimationFrame(() =>
@@ -33,7 +37,9 @@ export function HolidayDecor() {
       )
     );
     return () => window.cancelAnimationFrame(frame);
-  }, []);
+  }, [show]);
+
+  if (!show) return null;
 
   return (
     <>

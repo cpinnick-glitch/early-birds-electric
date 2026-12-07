@@ -93,11 +93,11 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-400">
                 <Award className="w-4 h-4 text-electric-500 flex-shrink-0" />
-                <span>BBB Rating: A+ · BuildZoom Score: 99</span>
+                <span>BBB Rating: A+</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-400">
                 <Star className="w-4 h-4 text-electric-500 flex-shrink-0 fill-electric-500" />
-                <span>5-Star Rated on Google &amp; Facebook</span>
+                <span>5.0 Stars on Google · 100% Recommend on Facebook</span>
               </div>
             </div>
             <a
@@ -214,7 +214,6 @@ export function Footer() {
             <Link href="/contact" className="hover:text-electric-400 transition-colors whitespace-nowrap">Contact</Link>
             <Link href="/quote" className="hover:text-electric-400 transition-colors whitespace-nowrap">Virtual Estimate</Link>
             <span className="whitespace-nowrap">{COMPANY.license}</span>
-            <Link href="/owner" rel="nofollow" className="text-slate-600 hover:text-electric-400 transition-colors whitespace-nowrap">Owner Login</Link>
           </div>
         </div>
       </div>

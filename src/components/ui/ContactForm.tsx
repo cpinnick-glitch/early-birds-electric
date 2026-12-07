@@ -54,7 +54,7 @@ export function ContactForm() {
         <CheckCircle2 className="w-16 h-16 text-electric-500 mx-auto mb-6" />
         <h3 className="text-2xl font-black text-white mb-3">Message Sent!</h3>
         <p className="text-slate-400">
-          We&apos;ll get back to you within one business hour. For urgent issues, call{" "}
+          We&apos;ll get back to you as soon as we can. For urgent issues, call{" "}
           <a href="tel:(405) 615-8414" className="text-electric-400 font-semibold">
             (405) 615-8414
           </a>
@@ -152,7 +152,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 disabled:opacity-60 text-navy-900 font-black text-lg py-4 rounded-xl transition-all hover:shadow-lg hover:shadow-electric-500/30 active:scale-[0.99]"
+        className="w-full flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 disabled:opacity-60 text-navy-900 font-black text-lg py-4 rounded-xl transition-all hover:shadow-lg hover:shadow-electric-500/15 active:scale-[0.99]"
       >
         {loading ? (
           <><Loader2 className="w-5 h-5 animate-spin" /> Sending...</>

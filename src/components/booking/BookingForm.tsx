@@ -144,8 +144,7 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
         <CheckCircle2 className="w-16 h-16 text-electric-500 mx-auto mb-6" />
         <h2 className="text-3xl font-black text-white mb-3">Request received!</h2>
         <p className="text-slate-400 text-lg mb-6">
-          Thanks, {form.firstName}. We&apos;ll call or text {form.phone} to confirm your appointment, usually within one
-          business hour.
+          Thanks, {form.firstName}. We&apos;ll call or text {form.phone} to confirm your appointment as soon as we can.
         </p>
         <a href="tel:4056158414" className="inline-flex items-center gap-2 text-electric-500 font-bold">
           <Phone className="w-4 h-4" /> Need us sooner? (405) 615-8414

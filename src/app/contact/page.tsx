@@ -25,8 +25,7 @@ export default function ContactPage() {
             Let&apos;s Talk Electrical
           </h1>
           <p className="text-slate-400 text-xl max-w-xl mx-auto">
-            Call, email, or fill out the form below. We respond to all inquiries within
-            one business hour.
+            Call, email, or fill out the form below. We respond to every inquiry as soon as we can. For anything urgent, call or text.
           </p>
         </div>
       </section>
@@ -76,7 +75,7 @@ export default function ContactPage() {
                     <div className="font-bold text-white group-hover:text-electric-400 transition-colors break-all">
                       {COMPANY.email}
                     </div>
-                    <div className="text-slate-500 text-sm">Response within 1 business hour</div>
+                    <div className="text-slate-500 text-sm">We reply as soon as we can</div>
                   </div>
                 </a>
                 <div className="flex items-start gap-4">

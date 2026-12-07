@@ -32,7 +32,7 @@ export default function ServiceAreasPage() {
           </p>
           <a
             href={`tel:${COMPANY.phone}`}
-            className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black text-lg px-8 py-4 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/30"
+            className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black text-lg px-8 py-4 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/15"
           >
             <Phone className="w-5 h-5" />
             {COMPANY.phone}

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { Stats } from "@/components/home/Stats";
-import { TrustBar } from "@/components/home/TrustBar";
 import { ServiceHighlights } from "@/components/home/ServiceHighlights";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { ReviewsSection } from "@/components/home/ReviewsSection";
@@ -12,6 +11,9 @@ import { BigPhoneBanner } from "@/components/home/BigPhoneBanner";
 import { HolidaySpecials } from "@/components/home/HolidaySpecials";
 import { JsonLd, faqLd } from "@/components/seo/JsonLd";
 import { FAQS } from "@/lib/data/faqs";
+
+// Re-render at most every 6 hours so the holiday section drops off on its own after Jan 2.
+export const revalidate = 21600;
 
 export const metadata: Metadata = {
   title: { absolute: "Electrician in Oklahoma City, OK | Early Birds Electric" },
@@ -28,7 +30,6 @@ export default function HomePage() {
       <HolidaySpecials />
       <BigPhoneBanner />
       <Stats />
-      <TrustBar />
       <ServiceHighlights />
       <WhyChooseUs />
       <ReviewsSection />

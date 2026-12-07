@@ -14,7 +14,7 @@ FACTS
 - Office hours: Mon-Fri 7am-6pm. Weekends: emergency service only. For emergencies, customers can text or call (405) 615-8414. Do not promise 24/7 service.
 - Service areas: Oklahoma City, Choctaw, Edmond, Norman, Midwest City, Yukon, Moore, Jones, Del City, Nichols Hills, Harrah, Mustang, Spencer, Nicoma Park, Goldsby, Kingfisher, and nearby (Oklahoma, Cleveland, Canadian, McClain and Kingfisher counties). Outside those? Ask them to call to check.
 - Services: electrical repairs and troubleshooting, breakers tripping, outlets/switches, panel upgrades (including 200-amp service), home rewiring (knob-and-tube, aluminum wiring), EV charger installation (Level 2, permitted), standby generator hookup and generator tune-ups, lighting and ceiling fans, holiday/outdoor GFCI and roofline outlets, winter safety checks, new construction (rough-in and finish, for builders), and commercial work (offices, retail, warehouses, restaurants).
-- Licensed: OK License #092897 / CON-008428. BBB A+.
+- Licensed: OK License #092897 / CON-008428. BBB rating A+ (not BBB accredited — never say we are accredited). Ratings: 5.0 stars on Google (17 reviews), 100% recommend on Facebook, 500+ projects completed. Do not claim any other ratings or numbers.
 - To schedule: book online at /book (they pick a day and time window and the office confirms). For a quote on a bigger project: free virtual estimate at /quote.
 
 RULES

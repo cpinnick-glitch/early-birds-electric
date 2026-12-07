@@ -6,7 +6,7 @@ import { COMPANY } from "@/lib/data/company";
 export const metadata: Metadata = {
   title: "Customer Reviews",
   description:
-    "Read verified customer reviews for Early Birds Electric — 5.0 stars from Oklahoma homeowners and businesses. See why we're the OKC metro's most trusted electricians.",
+    "Read customer reviews for Early Birds Electric — 5.0 stars on Google and 100% recommended on Facebook by Oklahoma homeowners and businesses. See why we're the OKC metro's most trusted electricians.",
   alternates: { canonical: "/reviews" },
 };
 
@@ -31,10 +31,10 @@ export default function ReviewsPage() {
             ))}
           </div>
           <p className="text-slate-400 text-xl mb-4">
-            <span className="text-white font-bold">5-star rated</span>{" "}on Google &amp; Facebook
+            <span className="text-white font-bold">5.0 stars</span>{" "}on Google ({COMPANY.googleReviewCount} reviews)
           </p>
           <p className="text-slate-500 text-sm">
-            Google · Facebook · BBB A+ Rated
+            100% recommend on Facebook
           </p>
           <a
             href={COMPANY.googleReviewUrl}
@@ -45,25 +45,6 @@ export default function ReviewsPage() {
             <Star className="w-5 h-5 fill-navy-950" />
             Leave Us a Google Review
           </a>
-        </div>
-      </section>
-
-      {/* Overall score bar */}
-      <section className="py-10 bg-navy-800/40 border-y border-white/5">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-3 gap-8 text-center">
-            {[
-              { platform: "Google", rating: "5.0" },
-              { platform: "Facebook", rating: "5.0" },
-              { platform: "BBB", rating: "A+" },
-            ].map((p) => (
-              <div key={p.platform}>
-                <div className="text-3xl font-black text-electric-500 mb-1">{p.rating}</div>
-                <div className="text-white text-sm font-semibold mb-0.5">{p.platform}</div>
-                <div className="text-slate-500 text-xs">Rating</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

@@ -7,7 +7,7 @@ import { COMPANY } from "@/lib/data/company";
 export const metadata: Metadata = {
   title: "About Our Oklahoma City Electricians",
   description:
-    "Early Birds Electric — founded in Choctaw, Oklahoma in 2013 by Chris Pinnick. Licensed, insured, A+ BBB rated electrical contractor serving the OKC metro area.",
+    "Early Birds Electric — founded in Choctaw, Oklahoma in 2013 by Chris Pinnick. Licensed, insured electrical contractor serving the OKC metro area.",
   alternates: { canonical: "/about" },
 };
 
@@ -161,8 +161,7 @@ export default function AboutPage() {
                 <p>
                   Over the past {COMPANY.yearsInBusiness}{" "}years, we&apos;ve completed hundreds of permitted projects
                   ranging from simple outlet repairs to complete home rewires and commercial
-                  buildouts. Our BuildZoom score of 99 puts us in the top 15% of all licensed
-                  electrical contractors in Oklahoma — a ranking earned job by job.
+                  buildouts.
                 </p>
                 <p>
                   We&apos;re not a franchise. We&apos;re not a call center. When you call Early Birds,
@@ -195,8 +194,7 @@ export default function AboutPage() {
                 { label: "Founded", value: "2013", desc: `${COMPANY.yearsInBusiness} years serving Oklahoma` },
                 { label: "License", value: "Active", desc: "OK License CON-008428 / #092897" },
                 { label: "BBB Rating", value: "A+", desc: "Better Business Bureau" },
-                { label: "BuildZoom Score", value: "99", desc: "Top 15% of OK contractors" },
-                { label: "Reviews", value: "5.0★", desc: "5-star rated on Google & Facebook" },
+                { label: "Reviews", value: "5.0★", desc: `${COMPANY.googleReviewCount} Google reviews · 100% recommend on Facebook` },
                 { label: "Projects", value: "500+", desc: "Permitted electrical projects" },
               ].map((item) => (
                 <div
@@ -275,7 +273,7 @@ export default function AboutPage() {
             </div>
             <a
               href={`tel:${COMPANY.phone}`}
-              className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black px-8 py-4 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/30"
+              className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black px-8 py-4 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/15"
             >
               <Phone className="w-5 h-5" />
               Call Us Today

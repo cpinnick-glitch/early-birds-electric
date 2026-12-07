@@ -91,7 +91,7 @@
 
 /* Neon glow text */
 .glow-text {
-  text-shadow: 0 0 30px rgba(120,200,41,0.7), 0 0 60px rgba(120,200,41,0.4);
+  text-shadow: 0 0 18px rgba(120,200,41,0.25);
 }
 
 /* Gradient text — lime green */

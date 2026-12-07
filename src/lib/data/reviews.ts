@@ -9,8 +9,10 @@ export interface Review {
   source: string;
 }
 
-// Real Google reviews, copied word-for-word from the Early Birds Electric Google Business Profile (Nov 2026).
-// Location shows the review source because Google does not show where reviewers live.
+// Real Google reviews, copied word-for-word from the Early Birds Electric Google Business Profile
+// (updated Dec 6, 2026: 17 reviews, 5.0 stars). Where Google cut a long review short, only full
+// sentences are used and the cut is marked with "…". Location shows the review source because
+// Google does not show where reviewers live. Dates are approximate for reviews Google lists as "x days ago".
 export const REVIEWS: Review[] = [
   {
     id: "1",
@@ -30,6 +32,66 @@ export const REVIEWS: Review[] = [
     date: "2024-10-13",
     text: "Early Bird did all the electrical for our new house build! Hands down the most professional, honest and quality subcontractor we had for our project! Chris and his team were attentive, prompt and ethical! The owner Chris was always directly involved and Henry was very diligent! Definitely can trust them! Honest people",
     service: "New Construction",
+    source: "Google",
+  },
+  {
+    id: "6",
+    author: "Sal B.",
+    location: "Google review",
+    rating: 5,
+    date: "2026-12-01",
+    text: "The guys at Early Birds Electric are very professional, reliable, and do a great job. They reply promptly, show up when they say they will, and you can't beat their prices. I have used them many times and highly recommend them. Thanks!",
+    service: "Electrical Service",
+    source: "Google",
+  },
+  {
+    id: "7",
+    author: "Jennifer M.",
+    location: "Google review",
+    rating: 5,
+    date: "2026-12-05",
+    text: "I wanted to add cameras inside and outside of my office. None of my wiring was what it needed to be. Early Birds Electric came out and hooked us up! They did quick, great work, with exceptional customer service.…",
+    service: "Commercial Wiring",
+    source: "Google",
+  },
+  {
+    id: "8",
+    author: "K.",
+    location: "Google review",
+    rating: 5,
+    date: "2026-12-01",
+    text: "These guys have done several jobs for me from a simple ceiling fan swap to completely updating an entire home with new wiring, fixtures and outlets. They are very punctual, organized, polite and clean.",
+    service: "Home Rewiring",
+    source: "Google",
+  },
+  {
+    id: "9",
+    author: "Dale R.",
+    location: "Google review",
+    rating: 5,
+    date: "2026-11-30",
+    text: "I hired Early Birds Electric to wire my new house that we built. They did a fantastic job and made some useful suggestions. Great job.",
+    service: "New Construction",
+    source: "Google",
+  },
+  {
+    id: "10",
+    author: "Adam B.",
+    location: "Google review",
+    rating: 5,
+    date: "2026-11-29",
+    text: "Chris and his entire crew are incredible. Reliable, well priced and do quality work.…",
+    service: "Whole-House Renovation",
+    source: "Google",
+  },
+  {
+    id: "11",
+    author: "Tina M.",
+    location: "Google review",
+    rating: 5,
+    date: "2026-11-29",
+    text: "Always gets me on the schedule within a day or two reliable. I have used them many times.",
+    service: "Electrical Service",
     source: "Google",
   },
   {
@@ -53,12 +115,22 @@ export const REVIEWS: Review[] = [
     source: "Google",
   },
   {
-    id: "5",
-    author: "Jeff C.",
+    id: "12",
+    author: "Don P.",
     location: "Google review",
     rating: 5,
-    date: "2020-08-03",
-    text: "Good knowledge guy. Give him money",
+    date: "2026-12-01",
+    text: "Always on time very professional",
+    service: "Electrical Service",
+    source: "Google",
+  },
+  {
+    id: "13",
+    author: "David B.",
+    location: "Google review",
+    rating: 5,
+    date: "2026-11-29",
+    text: "Great personalized service.",
     service: "Electrical Service",
     source: "Google",
   },
