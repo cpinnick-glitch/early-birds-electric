@@ -67,7 +67,7 @@ export default function AboutPage() {
               <div className="relative">
                 <Image
                   src="/owner-headshot.png"
-                  alt="Chris Pinnick, Founder & Owner"
+                  alt="Chris Pinnick, licensed electrician and founder of Early Birds Electric"
                   width={208}
                   height={208}
                   className="w-52 h-52 rounded-2xl object-cover border-4 border-electric-500/30 shadow-xl shadow-black/60"

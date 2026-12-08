@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { FAQS } from "@/lib/data/faqs";
 
@@ -39,6 +39,9 @@ export function FAQSection() {
               className="bg-navy-800/60 border border-white/8 rounded-2xl overflow-hidden"
             >
               <button
+                id={`faq-q-${i}`}
+                aria-expanded={open === i}
+                aria-controls={`faq-a-${i}`}
                 onClick={() => setOpen(open === i ? null : i)}
                 className="w-full flex items-center justify-between gap-4 p-8 text-left hover:bg-white/3 transition-colors"
               >
@@ -47,21 +50,19 @@ export function FAQSection() {
                   className={`w-5 h-5 text-electric-500 flex-shrink-0 transition-transform duration-200 ${open === i ? "rotate-180" : ""}`}
                 />
               </button>
-              <AnimatePresence initial={false}>
-                {open === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-8 pb-8 text-slate-400 leading-relaxed border-t border-white/5 pt-5">
-                      {faq.a}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Answers stay in the page (just collapsed) so Google and screen readers can read them. */}
+              <div
+                id={`faq-a-${i}`}
+                role="region"
+                aria-labelledby={`faq-q-${i}`}
+                className={`grid transition-all duration-200 ${open === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+              >
+                <div className="overflow-hidden" inert={open !== i}>
+                  <div className="px-8 pb-8 text-slate-400 leading-relaxed border-t border-white/5 pt-5">
+                    {faq.a}
+                  </div>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>

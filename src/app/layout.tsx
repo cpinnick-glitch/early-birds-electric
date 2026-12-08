@@ -25,18 +25,6 @@ export const metadata: Metadata = {
   },
   description:
     "Oklahoma's trusted electricians since 2013. Early Birds Electric provides residential & commercial electrical services in OKC, Choctaw, Edmond, Norman & surrounding areas. Call (405) 615-8414.",
-  keywords: [
-    "electrician Oklahoma City",
-    "electrician Choctaw OK",
-    "electrical contractor OKC",
-    "panel upgrade Oklahoma",
-    "EV charger installation Oklahoma",
-    "emergency electrician OKC",
-    "licensed electrician Oklahoma",
-    "residential electrical OKC",
-    "commercial electrician Oklahoma City",
-    "rewiring Oklahoma City",
-  ],
   authors: [{ name: COMPANY.legalName }],
   creator: COMPANY.legalName,
   openGraph: {

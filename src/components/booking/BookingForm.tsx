@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { trackConversion, getAdSource } from "@/lib/ads";
 import { CheckCircle2, Loader2, Phone } from "lucide-react";
 
@@ -109,7 +109,10 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
   const [form, setForm] = useState<Form>(EMPTY);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
-  const days = useMemo(() => upcomingDays(), []);
+  // Built after mount so the dates come from the visitor's clock, not the build date.
+  const [days, setDays] = useState<{ value: string; label: string }[]>([]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setDays(upcomingDays()), []);
 
   const set = <K extends keyof Form>(key: K, value: Form[K]) => setForm((f) => ({ ...f, [key]: value }));
 

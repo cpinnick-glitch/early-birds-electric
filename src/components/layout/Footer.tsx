@@ -25,8 +25,15 @@ const SERVICES_LINKS = [
 ];
 
 const AREA_LINKS = [
-  "Oklahoma City", "Choctaw", "Edmond", "Norman",
-  "Midwest City", "Yukon", "Moore", "Jones", "Harrah",
+  { name: "Oklahoma City", slug: "oklahoma-city" },
+  { name: "Choctaw", slug: "choctaw" },
+  { name: "Edmond", slug: "edmond" },
+  { name: "Norman", slug: "norman" },
+  { name: "Midwest City", slug: "midwest-city" },
+  { name: "Yukon", slug: "yukon" },
+  { name: "Moore", slug: "moore" },
+  { name: "Jones", slug: "jones" },
+  { name: "Harrah", slug: "harrah" },
 ];
 
 export function Footer() {
@@ -78,7 +85,7 @@ export function Footer() {
                 <Image src="/eb-logo-sm.png" alt="Early Birds Electric" width={200} height={217} className="w-full h-full object-contain" />
               </div>
               <div className="leading-none">
-                <div className="font-black text-lg text-white">EARLY BIRDS</div>
+                <div className="font-black text-lg text-white">EARLY BIRDS</div>{" "}
                 <div className="font-black text-lg text-electric-500 -mt-0.5">ELECTRIC</div>
               </div>
             </Link>
@@ -148,13 +155,13 @@ export function Footer() {
             <h3 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Service Areas</h3>
             <ul className="space-y-2">
               {AREA_LINKS.map((area) => (
-                <li key={area}>
+                <li key={area.slug}>
                   <Link
-                    href="/service-areas"
+                    href={`/service-areas/${area.slug}`}
                     className="text-slate-400 hover:text-electric-400 text-sm transition-colors flex items-center gap-1.5"
                   >
                     <span className="text-electric-500">›</span>
-                    {area}, OK
+                    {area.name}, OK
                   </Link>
                 </li>
               ))}
@@ -199,6 +206,7 @@ export function Footer() {
                 <div>
                   <div className="text-sm text-slate-400 mb-0.5">Hours</div>
                   <div className="text-white text-sm">{COMPANY.hours.weekdays}</div>
+                  <div className="text-white text-sm">{COMPANY.hours.weekends}</div>
                   <div className="text-electric-400 text-sm font-medium">{COMPANY.hours.emergency}</div>
                 </div>
               </li>

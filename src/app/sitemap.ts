@@ -7,7 +7,7 @@ const BASE = "https://earlybirdselectric.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Bump this date only when page content actually changes, so Google trusts the dates.
-  const now = new Date("2026-12-07");
+  const now = new Date("2026-12-08");
   const main: MetadataRoute.Sitemap = [
     { url: `${BASE}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },

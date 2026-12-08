@@ -158,7 +158,7 @@ export function ServiceHighlights() {
                     ) : service.image.startsWith("/") ? (
                       <Image
                         src={service.image}
-                        alt={service.title}
+                        alt=""
                         fill
                         sizes={service.fullWidth ? "(max-width: 1280px) 100vw, 1216px" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"}
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -168,7 +168,7 @@ export function ServiceHighlights() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={service.image}
-                        alt={service.title}
+                        alt=""
                         loading="lazy"
                         decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

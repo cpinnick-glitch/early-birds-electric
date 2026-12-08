@@ -89,7 +89,7 @@ export function WhyChooseUs() {
                 <div className="flex items-center gap-4">
                   <Image
                     src="/owner-headshot.png"
-                    alt="Chris Pinnick, Owner"
+                    alt="Chris Pinnick, licensed electrician and owner of Early Birds Electric"
                     width={64}
                     height={64}
                     className="w-16 h-16 rounded-xl object-cover flex-shrink-0 border-2 border-electric-500/40"

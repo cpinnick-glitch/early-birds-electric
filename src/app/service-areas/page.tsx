@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, MapPin, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Phone, MapPin, ArrowRight } from "lucide-react";
 import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
 import { COMPANY } from "@/lib/data/company";
 
@@ -64,25 +64,13 @@ export default function ServiceAreasPage() {
                 <Link href={`/service-areas/${area.slug}`} className="inline-flex items-center gap-1.5 text-electric-500 hover:text-electric-400 text-sm font-bold mb-5">
                   Electricians in {area.name} <ArrowRight className="w-4 h-4" />
                 </Link>
-                <div className="space-y-1.5">
-                  {[
-                    "Panel Upgrades & Rewiring",
-                    "Emergency Electrical",
-                    "Residential & Commercial",
-                  ].map((s) => (
-                    <div key={s} className="flex items-center gap-2 text-xs text-slate-400">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-electric-500 flex-shrink-0" />
-                      {s}
-                    </div>
-                  ))}
-                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Map embed placeholder */}
+      {/* Service area map */}
       <section className="py-10 bg-navy-800/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl overflow-hidden border border-white/10 h-96 relative">

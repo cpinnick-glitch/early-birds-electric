@@ -68,7 +68,7 @@ export function ServiceAreaMap() {
             <a href={`tel:${COMPANY.phone}`} className="text-electric-400 font-semibold hover:underline">
               Call us
             </a>
-            . We probably cover it.
+            {" "}and we&apos;ll tell you right away if we can get to you, and when.
           </p>
           <Link
             href="/service-areas"

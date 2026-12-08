@@ -52,7 +52,7 @@ export function Navbar() {
               />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="font-black text-lg text-white tracking-tight whitespace-nowrap">EARLY BIRDS</span>
+              <span className="font-black text-lg text-white tracking-tight whitespace-nowrap">EARLY BIRDS</span>{" "}
               <span className="font-black text-lg text-electric-500 tracking-tight whitespace-nowrap">ELECTRIC</span>
             </div>
           </Link>
