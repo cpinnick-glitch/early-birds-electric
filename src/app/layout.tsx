@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -11,9 +11,17 @@ import { GoogleAds } from "@/components/analytics/GoogleAds";
 import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
 import { SERVICE_SEO } from "@/lib/data/seo";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+// Self-hosted variable fonts (see DESIGN.md): no third-party font request on page load.
+const archivo = localFont({
+  src: "./fonts/Archivo.woff2",
+  weight: "100 900",
+  variable: "--font-archivo",
+  display: "swap",
+});
+const shoulders = localFont({
+  src: "./fonts/BigShouldersDisplay.woff2",
+  weight: "100 900",
+  variable: "--font-shoulders",
   display: "swap",
 });
 
@@ -45,7 +53,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} h-full`}>
+    <html lang="en" className={`${archivo.variable} ${shoulders.variable} h-full`}>
       <head>
         <script
           type="application/ld+json"
@@ -120,7 +128,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-navy-900 text-slate-50">
+      <body className="min-h-full flex flex-col bg-paper text-ink">
         <PublicChrome>
           <Navbar />
         </PublicChrome>

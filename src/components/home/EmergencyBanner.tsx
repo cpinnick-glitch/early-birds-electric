@@ -1,66 +1,47 @@
 "use client";
 
-import { Phone, Zap } from "lucide-react";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import Link from "next/link";
+import { MessageSquare, CalendarCheck } from "lucide-react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { COMPANY } from "@/lib/data/company";
 
+/** The one big call-us moment on the page. The number grows as it scrolls into view. */
 export function EmergencyBanner() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.78, 1]);
+  const digits = COMPANY.phone.replace(/[^\d+]/g, "");
+
   return (
-    <section className="relative overflow-hidden py-32">
-      {/* Background photo */}
-      <div
-        className="absolute inset-0 bg-center bg-cover"
-        style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1567446537708-ac4aa75c9c28?w=1280&q=70&auto=format&fit=crop')`,
-        }}
-      />
-      <div className="absolute inset-0 bg-black/75" />
-      <div className="absolute inset-0 electric-grid opacity-40" />
+    <section ref={ref} className="bg-ink text-paper border-b-[3px] border-ink py-16 sm:py-24 overflow-hidden" aria-labelledby="call-heading">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <h2 id="call-heading" className="text-5xl sm:text-6xl lg:text-7xl max-w-4xl">
+          Lights out? Breaker won&apos;t reset? Outlet sparking?
+        </h2>
+        <p className="mt-5 text-lg sm:text-xl max-w-2xl text-paper/85">
+          Call or text and a real person on the crew answers, weekends included.
+        </p>
 
-      {/* Neon glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-electric-500/10 rounded-full blur-[80px]" />
+        <motion.a
+          href={`tel:${digits}`}
+          style={reduce ? undefined : { scale }}
+          className="mt-10 sm:mt-12 block origin-left font-display font-extrabold leading-[0.85] text-lime hover:text-paper transition-colors whitespace-nowrap text-[clamp(3.6rem,15.5vw,13rem)]"
+          aria-label={`Call Early Birds Electric at ${COMPANY.phone}`}
+        >
+          {COMPANY.phone}
+        </motion.a>
 
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-16">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="text-center lg:text-left"
-          >
-            <div className="flex items-center gap-3 justify-center lg:justify-start mb-5">
-              <div className="w-10 h-10 bg-electric-500/20 border border-electric-500/40 rounded-xl flex items-center justify-center">
-                <Zap className="w-5 h-5 text-electric-500" />
-              </div>
-              <span className="text-electric-500 font-bold text-sm uppercase tracking-widest">
-                Emergency Electrical Service · Text or Call Us
-              </span>
-            </div>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-5">
-              Electrical Emergency?
-              <br />
-              <span className="gradient-text glow-text">We Answer the Phone.</span>
-            </h2>
-            <p className="text-slate-300 text-xl max-w-xl leading-relaxed">
-              Blown fuse, sparking outlet, or no power? Call or text us now, weekends included.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-col items-center gap-5 flex-shrink-0"
-          >
-            <a
-              href={`tel:${COMPANY.phone}`}
-              className="group flex items-center gap-4 bg-electric-500 hover:bg-electric-400 text-black font-black text-2xl lg:text-3xl px-12 py-7 rounded-2xl transition-all hover:shadow-2xl hover:shadow-electric-500/20 active:scale-95 whitespace-nowrap"
-            >
-              <Phone className="w-8 h-8 group-hover:animate-pulse" />
-              {COMPANY.phone}
-            </a>
-            <span className="text-slate-400 text-sm">Text or call (405) 615-8414</span>
-          </motion.div>
+        <div className="mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <a href={`sms:${digits}`} className="btn btn-lime btn-lg">
+            <MessageSquare className="w-5 h-5" aria-hidden="true" />
+            Text us
+          </a>
+          <Link href="/book" className="btn btn-paper btn-lg">
+            <CalendarCheck className="w-5 h-5" aria-hidden="true" />
+            Book online
+          </Link>
         </div>
       </div>
     </section>

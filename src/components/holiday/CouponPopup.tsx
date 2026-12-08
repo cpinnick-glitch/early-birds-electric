@@ -94,7 +94,7 @@ export function CouponPopup() {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -104,7 +104,7 @@ export function CouponPopup() {
           aria-labelledby="coupon-title"
         >
           <motion.div
-            className="relative w-full max-w-md overflow-hidden rounded-3xl border-2 border-red-500/70 bg-[#0b0b0b] shadow-2xl shadow-red-900/40"
+            className="relative w-full max-w-md overflow-hidden rounded-[14px] border-2 border-red-500/70 bg-[#0b0b0b] shadow-2xl shadow-red-900/40"
             initial={{ scale: 0.9, y: 20, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
@@ -117,26 +117,26 @@ export function CouponPopup() {
             <button
               onClick={close}
               aria-label="Close"
-              className="absolute top-5 right-4 rounded-full p-1.5 text-slate-400 hover:text-white hover:bg-white/10 transition"
+              className="absolute top-5 right-4 rounded-full p-1.5 text-ink/75 hover:text-ink hover:bg-ink/10 transition"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="px-7 pt-7 pb-6 text-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-600/20 border border-red-500/50">
-                <Gift className="w-8 h-8 text-red-400" />
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-xl bg-red-600/20 border border-red-500/50">
+                <Gift className="w-8 h-8 text-red-700" />
               </div>
 
               {status === "done" ? (
                 <>
-                  <h2 id="coupon-title" className="text-2xl font-black text-white mb-2">
+                  <h2 id="coupon-title" className="text-2xl font-black text-ink mb-2">
                     You&apos;re on the list! 🎄
                   </h2>
-                  <p className="text-slate-300 mb-6">
+                  <p className="text-ink/85 mb-6">
                     {autoSent ? "Check your inbox! Your " : "We’ll email your "}
-                    <span className="text-electric-400 font-bold">15% off coupon</span>
+                    <span className="text-lime-deep font-bold">15% off coupon</span>
                     {autoSent ? " is on its way to " : " to "}
-                    <span className="font-semibold text-white">{email}</span>
+                    <span className="font-semibold text-ink">{email}</span>
                     {autoSent ? "." : " shortly."}
                   </p>
                   <button
@@ -148,15 +148,15 @@ export function CouponPopup() {
                 </>
               ) : (
                 <>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-red-400 mb-2">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-red-700 mb-2">
                     Holiday Special
                   </p>
-                  <h2 id="coupon-title" className="text-3xl sm:text-4xl font-black text-white leading-tight mb-2">
-                    Get <span className="text-electric-400">15% OFF</span>
+                  <h2 id="coupon-title" className="text-3xl sm:text-4xl font-black text-ink leading-tight mb-2">
+                    Get <span className="text-lime-deep">15% OFF</span>
                     <br />
                     your next job
                   </h2>
-                  <p className="text-slate-300 mb-6">
+                  <p className="text-ink/85 mb-6">
                     Enter your email and we&apos;ll send you a coupon.
                   </p>
 
@@ -167,7 +167,7 @@ export function CouponPopup() {
                       placeholder="First name (optional)"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-white placeholder:text-slate-500 focus:border-electric-500 focus:outline-none"
+                      className="w-full rounded-xl border border-ink/40 bg-ink/5 px-4 py-3.5 text-ink placeholder:text-ink/65 focus:border-ink focus:outline-none"
                     />
                     <input
                       type="email"
@@ -176,7 +176,7 @@ export function CouponPopup() {
                       placeholder="Your email address"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-white placeholder:text-slate-500 focus:border-electric-500 focus:outline-none"
+                      className="w-full rounded-xl border border-ink/40 bg-ink/5 px-4 py-3.5 text-ink placeholder:text-ink/65 focus:border-ink focus:outline-none"
                     />
                     <button
                       type="submit"
@@ -188,7 +188,7 @@ export function CouponPopup() {
                   </form>
 
                   {status === "error" && (
-                    <p className="mt-3 text-sm text-red-400">
+                    <p className="mt-3 text-sm text-red-700">
                       Something went wrong. Please try again or call us at{" "}
                       <a href={tel} className="underline font-semibold">{COMPANY.phone}</a>.
                     </p>
@@ -196,19 +196,19 @@ export function CouponPopup() {
 
                   <button
                     onClick={close}
-                    className="mt-4 text-sm text-slate-500 hover:text-slate-300 transition"
+                    className="mt-4 text-sm text-ink/65 hover:text-ink/85 transition"
                   >
                     No thanks
                   </button>
 
                   <a
                     href={tel}
-                    className="mt-4 flex items-center justify-center gap-2 text-electric-400 font-bold"
+                    className="mt-4 flex items-center justify-center gap-2 text-lime-deep font-bold"
                   >
                     <Phone className="w-4 h-4" /> {COMPANY.phone}
                   </a>
 
-                  <p className="mt-5 text-[11px] leading-snug text-slate-500">
+                  <p className="mt-5 text-[11px] leading-snug text-ink/65">
                     *15% discount applies to a maximum of $3,000 of work (up to $450 off).
                     Offer expires February 28, 2027. Coupon is sent by email.
                   </p>

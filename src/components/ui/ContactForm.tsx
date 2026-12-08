@@ -50,12 +50,12 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="bg-electric-500/10 border border-electric-500/30 rounded-2xl p-12 text-center">
-        <CheckCircle2 className="w-16 h-16 text-electric-500 mx-auto mb-6" />
-        <h3 className="text-2xl font-black text-white mb-3">Message Sent!</h3>
-        <p className="text-slate-400">
+      <div className="bg-electric-500/10 border border-ink rounded-xl p-12 text-center">
+        <CheckCircle2 className="w-16 h-16 text-lime-deep mx-auto mb-6" />
+        <h3 className="text-2xl font-black text-ink mb-3">Message Sent!</h3>
+        <p className="text-ink/75">
           We&apos;ll get back to you as soon as we can. For urgent issues, call{" "}
-          <a href="tel:(405) 615-8414" className="text-electric-400 font-semibold">
+          <a href="tel:(405) 615-8414" className="text-lime-deep font-semibold">
             (405) 615-8414
           </a>
           .
@@ -69,58 +69,58 @@ export function ContactForm() {
       <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label className="block text-sm font-medium text-slate-400 mb-2">First Name *</label>
+          <label className="block text-sm font-medium text-ink/75 mb-2">First Name *</label>
           <input
             type="text"
             required
-            className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+            className="w-full bg-paper border-2 border-ink text-ink rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors placeholder:text-ink/45"
             name="firstName"
             placeholder="John"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-400 mb-2">Last Name *</label>
+          <label className="block text-sm font-medium text-ink/75 mb-2">Last Name *</label>
           <input
             type="text"
             required
-            className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+            className="w-full bg-paper border-2 border-ink text-ink rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors placeholder:text-ink/45"
             name="lastName"
             placeholder="Smith"
           />
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-slate-400 mb-2">Phone Number *</label>
+        <label className="block text-sm font-medium text-ink/75 mb-2">Phone Number *</label>
         <input
           type="tel"
           required
-          className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+          className="w-full bg-paper border-2 border-ink text-ink rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors placeholder:text-ink/45"
           name="phone"
             placeholder="(405) 555-0000"
         />
       </div>
       <div>
-        <label className="block text-sm font-medium text-slate-400 mb-2">Email</label>
+        <label className="block text-sm font-medium text-ink/75 mb-2">Email</label>
         <input
           type="email"
-          className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+          className="w-full bg-paper border-2 border-ink text-ink rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors placeholder:text-ink/45"
           name="email"
             placeholder="john@example.com"
         />
       </div>
       <div>
-        <label className="block text-sm font-medium text-slate-400 mb-2">City *</label>
+        <label className="block text-sm font-medium text-ink/75 mb-2">City *</label>
         <input
           type="text"
           required
-          className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600"
+          className="w-full bg-paper border-2 border-ink text-ink rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors placeholder:text-ink/45"
           name="city"
             placeholder="Oklahoma City"
         />
       </div>
       <div>
-        <label className="block text-sm font-medium text-slate-400 mb-2">Service Needed</label>
-        <select name="service" className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors">
+        <label className="block text-sm font-medium text-ink/75 mb-2">Service Needed</label>
+        <select name="service" className="w-full bg-paper border-2 border-ink text-ink rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors">
           <option value="">Select a service...</option>
           <option>Panel Upgrade</option>
           <option>Home Rewiring</option>
@@ -135,24 +135,24 @@ export function ContactForm() {
         </select>
       </div>
       <div>
-        <label className="block text-sm font-medium text-slate-400 mb-2">Message *</label>
+        <label className="block text-sm font-medium text-ink/75 mb-2">Message *</label>
         <textarea
           name="message"
           required
           rows={4}
-          className="w-full bg-navy-800/60 border border-white/10 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600 resize-none"
+          className="w-full bg-paper border-2 border-ink text-ink rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors placeholder:text-ink/45 resize-none"
           placeholder="Describe your electrical issue or project..."
         />
       </div>
       {error && (
-        <p className="text-red-400 text-sm font-medium" role="alert">
+        <p className="text-red-700 text-sm font-medium" role="alert">
           {error}
         </p>
       )}
       <button
         type="submit"
         disabled={loading}
-        className="w-full flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 disabled:opacity-60 text-navy-900 font-black text-lg py-4 rounded-xl transition-all hover:shadow-lg hover:shadow-electric-500/15 active:scale-[0.99]"
+        className="w-full flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 disabled:opacity-60 text-ink font-black text-lg py-4 rounded-full transition-all active:scale-[0.99] border-[3px] border-ink shadow-[4px_4px_0_#000] active:translate-x-1 active:translate-y-1 active:shadow-none"
       >
         {loading ? (
           <><Loader2 className="w-5 h-5 animate-spin" /> Sending...</>

@@ -68,15 +68,15 @@ function Choice({
 }: { label: string; options: string[]; value: string; onChange: (v: string) => void }) {
   return (
     <div>
-      <div className="block text-sm font-semibold text-slate-300 mb-1.5">{label}</div>
+      <div className="block text-sm font-semibold text-ink/85 mb-1.5">{label}</div>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
           <button
             key={o} type="button" onClick={() => onChange(value === o ? "" : o)}
             className={`rounded-full border px-3.5 py-2 text-sm transition ${
               value === o
-                ? "border-electric-500 bg-electric-500/15 text-white font-semibold"
-                : "border-white/10 bg-white/5 text-slate-300 hover:border-electric-500/60"
+                ? "border-ink bg-electric-500/15 text-ink font-semibold"
+                : "border-ink/15 bg-ink/5 text-ink/85 hover:border-ink"
             }`}
           >
             {o}
@@ -102,8 +102,8 @@ function upcomingDays() {
 }
 
 const input =
-  "w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:border-electric-500 focus:ring-1 focus:ring-electric-500";
-const labelCls = "block text-sm font-semibold text-slate-300 mb-1.5";
+  "w-full rounded-xl bg-paper border-2 border-ink px-4 py-3 text-ink placeholder:text-ink/65 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/30";
+const labelCls = "block text-sm font-semibold text-ink/85 mb-1.5";
 
 export function BookingForm({ campaign = "" }: { campaign?: string }) {
   const [form, setForm] = useState<Form>(EMPTY);
@@ -158,13 +158,13 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
 
   if (status === "done") {
     return (
-      <div className="rounded-3xl border border-white/10 bg-navy-900/80 p-10 text-center">
-        <CheckCircle2 className="w-16 h-16 text-electric-500 mx-auto mb-6" />
-        <h2 className="text-3xl font-black text-white mb-3">Request received!</h2>
-        <p className="text-slate-400 text-lg mb-6">
+      <div className="rounded-[14px] border border-ink/15 bg-paper p-10 text-center">
+        <CheckCircle2 className="w-16 h-16 text-lime-deep mx-auto mb-6" />
+        <h2 className="text-3xl font-black text-ink mb-3">Request received!</h2>
+        <p className="text-ink/75 text-lg mb-6">
           Thanks, {form.firstName}. We&apos;ll call or text {form.phone} to confirm your appointment as soon as we can.
         </p>
-        <a href="tel:4056158414" className="inline-flex items-center gap-2 text-electric-500 font-bold">
+        <a href="tel:4056158414" className="inline-flex items-center gap-2 text-lime-deep font-bold">
           <Phone className="w-4 h-4" /> Need us sooner? (405) 615-8414
         </a>
       </div>
@@ -172,24 +172,24 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-3xl border border-white/10 bg-navy-900/80 p-6 sm:p-8 space-y-8">
+    <form onSubmit={submit} className="rounded-[14px] border border-ink/15 bg-paper p-6 sm:p-8 space-y-8">
       {/* Spam trap, hidden from people */}
       <input
         type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden"
         value={form.company} onChange={(e) => set("company", e.target.value)}
       />
 
-      <p className="text-sm text-slate-400">
+      <p className="text-sm text-ink/75">
         Takes about a minute. Rather talk to someone?{" "}
-        <a href="tel:4056158414" className="text-electric-500 font-bold">Call or text (405) 615-8414</a>.
+        <a href="tel:4056158414" className="text-lime-deep font-bold">Call or text (405) 615-8414</a>.
       </p>
 
       <fieldset className="space-y-4">
-        <legend className="text-white font-black text-xl mb-2">1. What do you need? *</legend>
+        <legend className="text-ink font-black text-xl mb-2">1. What do you need? *</legend>
         <select className={input} value={form.service} onChange={(e) => set("service", e.target.value)} required>
-          <option value="" className="bg-navy-950">Choose a service...</option>
+          <option value="" className="bg-concrete">Choose a service...</option>
           {SERVICES.map((s) => (
-            <option key={s} value={s} className="bg-navy-950">{s}</option>
+            <option key={s} value={s} className="bg-concrete">{s}</option>
           ))}
         </select>
         <textarea
@@ -202,7 +202,7 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
           value={form.powerOut} onChange={(v) => set("powerOut", v)}
         />
         {form.powerOut === "Whole home" && (
-          <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-200">
+          <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-700">
             No power at all may need same-day help. Please call us now at{" "}
             <a href="tel:4056158414" className="font-bold underline">(405) 615-8414</a>. Also check with your utility
             (OG&amp;E or your co-op) for an outage in your area.
@@ -239,7 +239,7 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
       </fieldset>
 
       <fieldset className="space-y-4">
-        <legend className="text-white font-black text-xl mb-2">2. About the property</legend>
+        <legend className="text-ink font-black text-xl mb-2">2. About the property</legend>
         <Choice
           label="Property type"
           options={["House", "Mobile / manufactured home", "Apartment / condo", "Business"]}
@@ -251,7 +251,7 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
           value={form.ownRent} onChange={(v) => set("ownRent", v)}
         />
         {form.ownRent === "Rent" && (
-          <p className="text-xs text-slate-400 -mt-2">
+          <p className="text-xs text-ink/75 -mt-2">
             Some work needs the owner&apos;s or landlord&apos;s OK. We&apos;ll ask when we confirm.
           </p>
         )}
@@ -263,15 +263,15 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
       </fieldset>
 
       <fieldset className="space-y-4">
-        <legend className="text-white font-black text-xl mb-2">3. When works for you?</legend>
+        <legend className="text-ink font-black text-xl mb-2">3. When works for you?</legend>
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
           {days.map((d) => (
             <button
               key={d.value} type="button" onClick={() => set("date", form.date === d.value ? "" : d.value)}
               className={`rounded-xl border px-2 py-3 text-sm font-semibold transition ${
                 form.date === d.value
-                  ? "border-electric-500 bg-electric-500 text-black"
-                  : "border-white/10 bg-white/5 text-slate-300 hover:border-electric-500/60"
+                  ? "border-ink bg-electric-500 text-black"
+                  : "border-ink/15 bg-ink/5 text-ink/85 hover:border-ink"
               }`}
             >
               {d.label}
@@ -284,22 +284,22 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
               key={w.value} type="button" onClick={() => set("window", w.value)}
               className={`rounded-xl border px-2 py-3 text-left transition ${
                 form.window === w.value
-                  ? "border-electric-500 bg-electric-500/15 text-white"
-                  : "border-white/10 bg-white/5 text-slate-300 hover:border-electric-500/60"
+                  ? "border-ink bg-electric-500/15 text-ink"
+                  : "border-ink/15 bg-ink/5 text-ink/85 hover:border-ink"
               }`}
             >
               <div className="font-bold text-sm">{w.label}</div>
-              <div className="text-xs text-slate-400">{w.desc}</div>
+              <div className="text-xs text-ink/75">{w.desc}</div>
             </button>
           ))}
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-ink/65">
           This is a requested time. We&apos;ll confirm the exact arrival window with you.
         </p>
       </fieldset>
 
       <fieldset className="space-y-4">
-        <legend className="text-white font-black text-xl mb-2">4. Your info</legend>
+        <legend className="text-ink font-black text-xl mb-2">4. Your info</legend>
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label className={labelCls}>First name *</label>
@@ -314,7 +314,7 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
             <input className={input} type="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)} autoComplete="tel" placeholder="(405) 555-1234" required />
           </div>
           <div>
-            <label className={labelCls}>Email <span className="font-normal text-slate-500">(optional, for your confirmation)</span></label>
+            <label className={labelCls}>Email <span className="font-normal text-ink/65">(optional, for your confirmation)</span></label>
             <input className={input} type="email" value={form.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" />
           </div>
           <div className="sm:col-span-2">
@@ -342,23 +342,23 @@ export function BookingForm({ campaign = "" }: { campaign?: string }) {
         <div>
           <label className={labelCls}>How did you hear about us?</label>
           <select className={input} value={form.heardFrom} onChange={(e) => set("heardFrom", e.target.value)}>
-            <option value="" className="bg-navy-950">Choose one...</option>
+            <option value="" className="bg-concrete">Choose one...</option>
             {HEARD.map((h) => (
-              <option key={h} value={h} className="bg-navy-950">{h}</option>
+              <option key={h} value={h} className="bg-concrete">{h}</option>
             ))}
           </select>
         </div>
-        <label className="flex items-center gap-3 text-slate-300 text-sm">
+        <label className="flex items-center gap-3 text-ink/85 text-sm">
           <input type="checkbox" checked={form.returning} onChange={(e) => set("returning", e.target.checked)} className="w-4 h-4 accent-[#78C829]" />
           We&apos;ve used Early Birds Electric before
         </label>
-        <label className="flex items-start gap-3 text-slate-300 text-sm">
+        <label className="flex items-start gap-3 text-ink/85 text-sm">
           <input type="checkbox" checked={form.textOk} onChange={(e) => set("textOk", e.target.checked)} className="w-4 h-4 mt-0.5 accent-[#78C829]" />
           <span>OK to text me about this appointment. Message and data rates may apply. Reply STOP to opt out.</span>
         </label>
       </fieldset>
 
-      {status === "error" && <p className="text-red-400 text-sm">{error}</p>}
+      {status === "error" && <p className="text-red-700 text-sm">{error}</p>}
 
       <button
         type="submit" disabled={status === "sending"}

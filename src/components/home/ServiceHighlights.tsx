@@ -1,239 +1,159 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import {
-  Home, Building2, Cpu, Wrench, Zap, Car,
-  Lightbulb, Search, Cable, AlertTriangle, ArrowRight, HardHat, ShieldCheck, Fuel,
-} from "lucide-react";
+import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from "framer-motion";
+import { ArrowUpRight, Plug, Zap } from "lucide-react";
 
-const ICON_MAP: Record<string, React.ElementType> = {
-  Home, Building2, Cpu, Wrench, Zap, Car, Lightbulb, Search, Cable, AlertTriangle, HardHat, ShieldCheck, Fuel,
-};
-
-type FeaturedService = {
-  icon: string;
+type Card = {
   title: string;
-  desc: string;
+  body: string;
   href: string;
-  image?: string; // real job photo; cards without one show a branded icon panel instead
-  accent: boolean;
-  fullWidth: boolean;
+  linkLabel: string;
+  bg: string;
+  image?: { src: string; alt: string; w: number; h: number; position?: string };
+  graphic?: "bolt" | "plug";
 };
 
-const FEATURED_SERVICES: FeaturedService[] = [
+const CARDS: Card[] = [
   {
-    icon: "ShieldCheck",
-    title: "Whole-Home Surge Protection",
-    desc: "One surge protector at your panel guards your HVAC, appliances and electronics from storm and outage surges.",
-    href: "/services/surge-protection",
-    accent: false,
-    fullWidth: false,
-  },
-  {
-    icon: "Fuel",
-    title: "Generator Tune-Ups",
-    desc: "Make sure your standby generator actually starts this winter. Service and repairs for most brands.",
-    href: "/services/generator-maintenance",
-    accent: false,
-    fullWidth: false,
-  },
-  {
-    icon: "Cpu",
-    title: "Panel Upgrades",
-    desc: "200-amp service upgrades and replacements for outdated panels.",
+    title: "Panel upgrades",
+    body: "Old Federal Pacific panel, breakers that keep tripping, or no room left for new circuits? We put in a 200-amp panel, pull the permit and set up the inspection.",
     href: "/services/panel-upgrades",
-    image: "/jobs/panel-upgrade-labeled.jpg",
-    accent: false,
-    fullWidth: false,
+    linkLabel: "Panel upgrades",
+    bg: "bg-lime",
+    image: { src: "/jobs/panel-upgrade-labeled.jpg", alt: "A new breaker panel with every circuit labeled", w: 662, h: 888, position: "center 30%" },
   },
   {
-    icon: "AlertTriangle",
-    title: "Emergency Service",
-    desc: "Lost power, a sparking outlet, or a breaker that won't reset? Text or call us, weekends included.",
-    href: "/services/emergency-electrician",
-    image: "https://images.unsplash.com/photo-1607631697491-61972eecf928?w=600&q=80&auto=format&fit=crop",
-    accent: true,
-    fullWidth: false,
+    title: "Whole-home surge protection",
+    body: "One surge protector mounted at your panel covers the whole house: the AC, the fridge, the washer, the TVs. Cheap insurance in Oklahoma storm season.",
+    href: "/services/surge-protection",
+    linkLabel: "Surge protection",
+    bg: "bg-paper",
+    graphic: "bolt",
   },
   {
-    icon: "Cable",
-    title: "Home Rewiring",
-    desc: "Full rewires for older homes. Knob-and-tube, aluminum wiring replaced safely.",
-    href: "/services/home-rewiring",
-    image: "/jobs/home-rewiring-box.jpg",
-    accent: false,
-    fullWidth: false,
-  },
-  {
-    icon: "Car",
-    title: "EV Charger Install",
-    desc: "Level 2 EV charging stations wired and permitted. Charge your car overnight at home.",
-    href: "/services/ev-charger-installation",
-    image: "https://images.unsplash.com/photo-1672149165274-5991710f3881?w=600&q=80&auto=format&fit=crop",
-    accent: false,
-    fullWidth: false,
-  },
-  {
-    icon: "Zap",
-    title: "Generator Hookup",
-    desc: "We install and wire standby generators for the outages Oklahoma storms bring.",
+    title: "Generators",
+    body: "Standby generator installs and hookups, plus tune-ups so yours actually starts when an ice storm takes the power out.",
     href: "/services/generator-installation",
-    image: "/jobs/generator-install.jpg",
-    accent: false,
-    fullWidth: false,
+    linkLabel: "Generator installs",
+    bg: "bg-sky",
+    image: { src: "/jobs/generator-install.jpg", alt: "A standby generator and transfer switch installed beside a brick house", w: 800, h: 372 },
   },
   {
-    icon: "HardHat",
-    title: "New Construction",
-    desc: "Full electrical rough-in and finish work for new homes and additions. We coordinate with your builder start to finish.",
+    title: "Rewiring older homes",
+    body: "Knob-and-tube or aluminum wiring swapped out for modern copper. A full rewire usually takes 3 to 7 days, and we keep the mess down.",
+    href: "/services/home-rewiring",
+    linkLabel: "Home rewiring",
+    bg: "bg-paper",
+    image: { src: "/jobs/home-rewiring-box.jpg", alt: "New wiring run to an outlet box inside an open wall", w: 1200, h: 900 },
+  },
+  {
+    title: "EV chargers",
+    body: "A Level 2 charger wired to its own circuit and permitted, so your car is full every morning.",
+    href: "/services/ev-charger-installation",
+    linkLabel: "EV charger installs",
+    bg: "bg-lime",
+    graphic: "plug",
+  },
+  {
+    title: "New construction & commercial",
+    body: "Rough-in through finish on new homes and additions, plus office buildouts, shops and warehouses. We work with your builder from start to finish.",
     href: "/services/new-construction-wiring",
-    image: "/jobs/new-construction-rough-in.jpg",
-    accent: false,
-    fullWidth: false,
-  },
-  {
-    icon: "Building2",
-    title: "Commercial Electrical",
-    desc: "Office buildouts, retail spaces, warehouses, and restaurants across the OKC metro.",
-    href: "/services/commercial-electrician",
-    image: "/jobs/commercial-panels.jpg",
-    accent: false,
-    fullWidth: false,
+    linkLabel: "New construction",
+    bg: "bg-paper",
+    image: { src: "/jobs/new-construction-rough-in.jpg", alt: "Electrical rough-in on a framed new house", w: 1200, h: 900 },
   },
 ];
 
-export function ServiceHighlights() {
+function Graphic({ kind }: { kind: "bolt" | "plug" }) {
+  if (kind === "plug") {
+    return (
+      <div className="absolute inset-0 flex flex-col items-center justify-center bg-ink text-lime">
+        <Plug className="w-24 h-24 sm:w-32 sm:h-32" strokeWidth={1.75} aria-hidden="true" />
+        <span className="mt-4 font-display font-extrabold text-6xl sm:text-8xl leading-none">240V</span>
+      </div>
+    );
+  }
   return (
-    <section className="w-full py-40 bg-navy-900 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-          <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-5">
-            <div className="w-8 h-px bg-electric-500" />
-            What We Do
-            <div className="w-8 h-px bg-electric-500" />
-          </div>
-          <h2 className="text-5xl lg:text-6xl font-black text-white mb-6">
-            Electrical Services
-          </h2>
-          <p className="text-slate-400 text-xl max-w-2xl leading-relaxed mx-auto">
-            Residential and commercial electrical work, from one outlet to a full rewire.
+    <div className="absolute inset-0 flex items-center justify-center bg-sky">
+      <Zap className="w-40 h-40 sm:w-56 sm:h-56 fill-beak text-ink" strokeWidth={1.25} aria-hidden="true" />
+    </div>
+  );
+}
+
+function StackCard({ card, i, total, progress }: { card: Card; i: number; total: number; progress: MotionValue<number> }) {
+  const reduce = useReducedMotion();
+  // A card shrinks a little as the next ones pile on top of it.
+  const scale = useTransform(progress, [i / total, 1], [1, 1 - (total - i - 1) * 0.025]);
+
+  return (
+    <div
+      className="sticky"
+      style={{ top: `calc(6.5rem + ${i * 14}px)` }}
+    >
+      <motion.article
+        style={reduce ? undefined : { scale }}
+        className={`${card.bg} origin-top rounded-[14px] border-[3px] border-ink shadow-[6px_6px_0_#000] overflow-hidden grid md:grid-cols-2 md:min-h-[440px] lg:min-h-[500px]`}
+      >
+        <div className="relative h-48 sm:h-64 md:h-auto md:order-2 border-b-[3px] md:border-b-0 md:border-l-[3px] border-ink">
+          {card.image ? (
+            <Image
+              src={card.image.src}
+              alt={card.image.alt}
+              fill
+              sizes="(max-width: 768px) 92vw, 600px"
+              className="object-cover"
+              style={{ objectPosition: card.image.position ?? "center" }}
+            />
+          ) : (
+            <Graphic kind={card.graphic!} />
+          )}
+        </div>
+        <div className="flex flex-col p-6 sm:p-8 lg:p-12">
+          <h3 className="font-display uppercase font-extrabold text-[2.6rem] sm:text-6xl lg:text-7xl leading-[0.9]">{card.title}</h3>
+          <p className="mt-4 lg:mt-6 text-lg lg:text-xl leading-relaxed max-w-md">{card.body}</p>
+          <Link
+            href={card.href}
+            className="mt-6 md:mt-auto md:pt-8 inline-flex items-center gap-2 self-start font-bold text-lg underline decoration-2 underline-offset-4 hover:decoration-[3px]"
+          >
+            {card.linkLabel}
+            <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
+          </Link>
+        </div>
+      </motion.article>
+    </div>
+  );
+}
+
+export function ServiceHighlights() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+
+  return (
+    <section className="bg-concrete border-b-[3px] border-ink py-16 sm:py-24" aria-labelledby="services-heading">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+        <div className="max-w-3xl mb-10 sm:mb-14">
+          <h2 id="services-heading" className="text-6xl sm:text-7xl lg:text-8xl">What we do</h2>
+          <p className="mt-4 text-lg sm:text-xl leading-relaxed">
+            Homes, new builds and businesses, from a dead outlet to a whole-house rewire. These are the jobs we do most.
           </p>
-        </motion.div>
-
-        {/* Service grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {FEATURED_SERVICES.map((service, i) => {
-            const Icon = ICON_MAP[service.icon] || Zap;
-            return (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className={service.fullWidth ? "sm:col-span-2 lg:col-span-3" : ""}
-              >
-                <Link
-                  href={service.href}
-                  className={`group block rounded-3xl border transition-all duration-300 card-glow h-full ${
-                    service.accent
-                      ? "border-electric-500/40 hover:border-electric-500"
-                      : "border-white/8 hover:border-electric-500/30"
-                  }`}
-                >
-                  {/* Photo */}
-                  <div className={`relative overflow-hidden rounded-t-3xl ${service.fullWidth ? "h-72 lg:h-80 rounded-3xl" : "h-52"}`}>
-                    {!service.image ? (
-                      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-navy-800 via-navy-900 to-black electric-grid">
-                        <Icon className="w-24 h-24 text-electric-500/80" aria-hidden="true" />
-                      </div>
-                    ) : service.image.startsWith("/") ? (
-                      <Image
-                        src={service.image}
-                        alt=""
-                        fill
-                        sizes={service.fullWidth ? "(max-width: 1280px) 100vw, 1216px" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"}
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    ) : (
-                      // Remote stock photos aren't on the image optimizer's allow-list, so a plain img is intended here.
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={service.image}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                    <div className={`absolute top-4 left-4 w-12 h-12 rounded-xl flex items-center justify-center ${
-                      service.accent ? "bg-electric-500" : "bg-black/60 backdrop-blur-sm border border-white/20"
-                    }`}>
-                      <Icon className={`w-6 h-6 ${service.accent ? "text-black" : "text-electric-500"}`} />
-                    </div>
-                    {service.accent && (
-                      <div className="absolute top-4 right-4 bg-electric-500 text-black text-xs font-black px-3 py-1 rounded-full">
-                        Text or Call
-                      </div>
-                    )}
-                    {service.fullWidth && (
-                      <div className="absolute bottom-6 left-8 right-8 lg:right-auto lg:max-w-xl">
-                        <h3 className="text-3xl lg:text-4xl font-black text-white mb-2 group-hover:text-electric-400 transition-colors">
-                          {service.title}
-                        </h3>
-                        <p className="text-slate-300 text-base leading-relaxed mb-4">{service.desc}</p>
-                        <div className="flex items-center gap-1 text-electric-500 font-bold">
-                          See Commercial Services
-                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Content — hidden for full-width (text is overlaid on photo) */}
-                  {!service.fullWidth && (
-                    <div className={`pl-12 pr-10 py-8 rounded-b-3xl ${service.accent ? "bg-electric-500/8" : "bg-navy-800/80"}`}>
-                      <h3 className="text-xl font-black text-white mb-3 group-hover:text-electric-400 transition-colors">
-                        {service.title}
-                      </h3>
-                      <p className="text-slate-400 text-sm leading-relaxed mb-5">{service.desc}</p>
-                      <div className="flex items-center gap-1 text-electric-500 text-sm font-bold">
-                        Learn More
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </div>
-                  )}
-                </Link>
-              </motion.div>
-            );
-          })}
         </div>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="text-center mt-16"
-        >
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 hover:border-electric-500/50 text-white font-bold px-10 py-5 rounded-2xl transition-all duration-200 text-lg"
-          >
-            View All Services
-            <ArrowRight className="w-5 h-5" />
-          </Link>
-        </motion.div>
+        <div ref={ref} className="flex flex-col gap-8 sm:gap-12">
+          {CARDS.map((card, i) => (
+            <StackCard key={card.title} card={card} i={i} total={CARDS.length} progress={scrollYProgress} />
+          ))}
+        </div>
+
+        <div className="mt-14 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+          <Link href="/services" className="btn btn-ink btn-lg self-start">See all services</Link>
+          <p className="text-base">
+            Also: repairs, troubleshooting, lighting and{" "}
+            <Link href="/services/emergency-electrician" className="link-ink">emergency calls</Link>.
+          </p>
+        </div>
       </div>
     </section>
   );

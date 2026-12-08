@@ -1,27 +1,33 @@
 @import "tailwindcss";
 
+/* See DESIGN.md. Palette comes from the truck wrap and the bird logo. */
 @theme inline {
-  /* Lime green truck palette */
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-concrete: #ecefe7;
+  --color-lime: #8cd43b;
+  --color-lime-deep: #356e0c;
+  --color-sky: #47c2f2;
+  --color-beak: #f7a823;
+
+  /* Older names, kept so existing classes keep working. electric = truck lime. */
+  --color-electric-300: #b5e77a;
+  --color-electric-400: #a3e05a;
+  --color-electric-500: #8cd43b;
+  --color-electric-600: #356e0c;
+
+  /* Dark shades: only the private /owner dashboard still uses these. */
   --color-navy-950: #030303;
   --color-navy-900: #080808;
   --color-navy-800: #111111;
   --color-navy-700: #1a1a1a;
   --color-navy-600: #242424;
-
-  --color-electric-400: #95D44A;
-  --color-electric-500: #78C829;
-  --color-electric-600: #5E9E1E;
-
   --color-grey-800: #1e1e1e;
   --color-grey-700: #2a2a2a;
   --color-grey-600: #333333;
   --color-grey-500: #444444;
 
-  --color-amber-400: #95D44A;
-  --color-amber-500: #78C829;
-  --color-orange-500: #78C829;
-
-  --color-slate-50:  #f9fafb;
+  --color-slate-50: #f9fafb;
   --color-slate-100: #f3f4f6;
   --color-slate-200: #e5e7eb;
   --color-slate-300: #d1d5db;
@@ -32,102 +38,116 @@
   --color-slate-800: #1f2937;
   --color-slate-900: #111827;
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-}
-
-:root {
-  --background: #080808;
-  --foreground: #f9fafb;
-}
-
-@keyframes glow {
-  from { box-shadow: 0 0 20px rgba(120,200,41,0.3), 0 0 40px rgba(120,200,41,0.1); }
-  to   { box-shadow: 0 0 50px rgba(120,200,41,0.6), 0 0 100px rgba(120,200,41,0.2); }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-20px); }
-}
-@keyframes slideInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes flicker {
-  0%,94%,100% { opacity: 1; }
-  95%          { opacity: 0.7; }
-  97%          { opacity: 1; }
-  98%          { opacity: 0.5; }
-}
-@keyframes scanline {
-  from { transform: translateY(-100%); }
-  to   { transform: translateY(100vh); }
+  --font-sans: var(--font-archivo), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-shoulders), "Arial Narrow", sans-serif;
 }
 
 @layer base {
-  * { box-sizing: border-box; padding: 0; margin: 0; }
   html { scroll-behavior: smooth; }
   body {
-    background: var(--background);
-    color: var(--foreground);
+    background: #fff;
+    color: #000;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 850;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: 0.002em;
+    text-wrap: balance;
+  }
+  h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: #8cd43b; color: #000; }
 }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #080808; }
-::-webkit-scrollbar-thumb { background: #78C829; border-radius: 3px; }
-
-/* Subtle grid */
-.electric-grid {
-  background-image:
-    linear-gradient(rgba(120,200,41,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120,200,41,0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
-/* Neon glow text */
-.glow-text {
-  text-shadow: 0 0 18px rgba(120,200,41,0.25);
+/* ---------- Building blocks ---------- */
+
+.font-display { font-family: var(--font-display); }
+
+/* Outlined box with a hard shadow, like a sticker on the truck */
+.sticker {
+  border: 3px solid #000;
+  box-shadow: 6px 6px 0 #000;
 }
 
-/* Gradient text — lime green */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  border: 3px solid #000;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 150ms ease;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #000; }
+.btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #000; }
+.btn-ink { background: #000; color: #fff; }
+.btn-ink:hover { background: #1c1c1c; }
+.btn-lime { background: #8cd43b; color: #000; }
+.btn-lime:hover { background: #a3e05a; }
+.btn-paper { background: #fff; color: #000; }
+.btn-paper:hover { background: #f4f7ef; }
+.btn-lg { min-height: 4rem; padding: 0 2rem; font-size: 1.15rem; }
+
+/* Underlined text link */
+.link-ink {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.link-ink:hover { text-decoration-color: #8cd43b; }
+
+/* Service ticker (scroll moves it; this slow drift keeps it alive at rest) */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track { animation: ticker 60s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+
+/* ---------- Older class names used on inner pages, restyled ---------- */
+.electric-grid { background-image: none; }
+.glow-text { text-shadow: none; }
+/* Two-tone headlines read as a template, so the old accent span now matches the rest of the headline */
 .gradient-text {
-  background: linear-gradient(135deg, #78C829 0%, #95D44A 50%, #BDED72 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  background: none;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
 }
-
-/* Card hover glow */
-.card-glow:hover {
-  box-shadow: 0 0 30px rgba(120,200,41,0.12), 0 24px 60px rgba(0,0,0,0.7);
-}
-
-/* Divider */
-.electric-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #78C829, #95D44A, transparent);
-}
-
-/* Neon border */
-.neon-border {
-  border: 1px solid rgba(120,200,41,0.3);
-  box-shadow: 0 0 15px rgba(120,200,41,0.08), inset 0 0 15px rgba(120,200,41,0.02);
-}
-
-/* Image overlay */
+.card-glow { transition: transform 150ms ease, box-shadow 150ms ease; }
+.card-glow:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #000; }
+.electric-divider { height: 3px; background: #000; }
+.neon-border { border: 3px solid #000; box-shadow: none; }
 .img-overlay::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(8,8,8,0.2) 0%, rgba(8,8,8,0.8) 100%);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%);
 }
 
 *:focus-visible {
-  outline: 2px solid #78C829;
-  outline-offset: 2px;
+  outline: 3px solid #000;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #8cd43b;
 }

@@ -1,40 +1,33 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { COMPANY } from "@/lib/data/company";
 
-// Numbers are rendered directly (no count-up animation) so visitors, Google,
-// and ad reviewers always see the real values instead of "0".
+// Real values rendered straight into the HTML (no count-up), so Google and ad reviewers see them.
 const STATS = [
-  { value: `${COMPANY.yearsInBusiness}+`, label: "Years in Business", description: `Serving Oklahoma since ${COMPANY.founded}` },
-  { value: `${COMPANY.projectsCompleted}+`, label: "Projects Completed", description: "Homes & businesses across the OKC metro" },
-  { value: `${COMPANY.rating}★`, label: "Google Rating", description: "5-star rated by our customers" },
-  { value: "A+", label: "BBB Rating", description: "Better Business Bureau" },
+  { value: `${COMPANY.yearsInBusiness}`, label: `years in business, since ${COMPANY.founded}` },
+  { value: `${COMPANY.projectsCompleted}+`, label: "jobs finished across the OKC metro" },
+  { value: COMPANY.rating, label: "star rating on Google" },
+  { value: COMPANY.bbbRating, label: "rating with the Better Business Bureau" },
 ];
 
 export function Stats() {
   return (
-    <section className="bg-navy-800/60 border-y border-white/5 py-24">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
-          {STATS.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="text-center"
-            >
-              <div className="text-5xl lg:text-6xl font-black text-electric-500 mb-3 glow-text">
-                {stat.value}
-              </div>
-              <div className="font-bold text-white mb-2">{stat.label}</div>
-              <div className="text-slate-500 text-sm">{stat.description}</div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+    <section aria-label="Early Birds Electric by the numbers" className="bg-paper border-b-[3px] border-ink">
+      <dl className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4">
+        {STATS.map((s, i) => (
+          <div
+            key={s.label}
+            className={[
+              "flex flex-col-reverse justify-end px-5 sm:px-8 py-8 sm:py-10 border-ink",
+              i % 2 === 0 ? "border-r-[3px]" : "",
+              i < 2 ? "border-b-[3px] lg:border-b-0" : "",
+              i === 1 ? "lg:border-r-[3px]" : "",
+              i === 2 ? "lg:border-r-[3px]" : "",
+            ].join(" ")}
+          >
+            <dt className="mt-2 text-sm sm:text-base font-medium max-w-[14rem]">{s.label}</dt>
+            <dd className="font-display font-extrabold text-6xl sm:text-7xl lg:text-8xl leading-none">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

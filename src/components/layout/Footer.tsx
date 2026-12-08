@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, MapPin, Clock, Zap, Star, Shield, Award, ExternalLink, Users } from "lucide-react";
+import { Phone, MessageSquare } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
 
 const APPLY_FORM_URL =
@@ -37,192 +37,92 @@ const AREA_LINKS = [
 ];
 
 export function Footer() {
+  const digits = COMPANY.phone.replace(/[^\d+]/g, "");
+  const colHead = "font-display uppercase font-extrabold text-2xl text-lime mb-3";
+  const linkCls = "text-paper/80 hover:text-paper hover:underline underline-offset-4";
   return (
-    <footer className="bg-navy-950 border-t border-white/10 pb-16 lg:pb-0">
-      {/* Emergency bar */}
-      <div className="bg-electric-500 py-3">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-navy-900 font-bold">
-            <Zap className="w-5 h-5" />
-            <span>Electrical Emergency? Text or Call Us</span>
-          </div>
-          <a
-            href={`tel:${COMPANY.phone}`}
-            className="bg-navy-900 text-electric-500 font-bold px-6 py-1.5 rounded-full text-sm hover:bg-navy-800 transition-colors"
-          >
-            Call Now: {COMPANY.phone}
-          </a>
-        </div>
-      </div>
-
-      {/* Careers bar */}
-      <div className="bg-navy-900 border-b border-white/10 py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-3 text-center sm:text-left">
-            <Users className="w-5 h-5 text-electric-500 flex-shrink-0 hidden sm:block" />
+    // pb-24 below lg clears the sticky Call / Text / Book bar
+    <footer className="bg-ink text-paper pb-24 lg:pb-0">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20">
+        <div className="grid lg:grid-cols-12 gap-10 pb-12 border-b-2 border-paper/20">
+          <div className="lg:col-span-7 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">
+            <Image
+              src="/eb-logo-sticker.png"
+              alt="Early Birds Electric logo"
+              width={673}
+              height={728}
+              sizes="160px"
+              className="w-32 sm:w-40 h-auto -rotate-6 flex-shrink-0"
+            />
             <div>
-              <div className="text-white font-bold">Thinking about joining our team?</div>
-              <div className="text-slate-400 text-sm">We&apos;re always glad to hear from people who take pride in good work.</div>
+              <p className="font-display uppercase font-extrabold text-5xl sm:text-6xl leading-[0.9]">Need an electrician?</p>
+              <a href={`tel:${digits}`} className="mt-2 block font-display font-extrabold text-5xl sm:text-6xl text-lime hover:text-paper leading-none whitespace-nowrap">
+                {COMPANY.phone}
+              </a>
             </div>
           </div>
-          <a
-            href={APPLY_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center bg-electric-500/15 hover:bg-electric-500/25 border border-electric-500/50 hover:border-electric-500 text-electric-400 hover:text-electric-300 font-bold px-6 py-2 rounded-full text-sm transition-all whitespace-nowrap"
-          >
-            Apply Here
+          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end lg:items-center gap-3">
+            <a href={`tel:${digits}`} className="btn btn-lime"><Phone className="w-5 h-5" aria-hidden="true" /> Call</a>
+            <a href={`sms:${digits}`} className="btn btn-paper"><MessageSquare className="w-5 h-5" aria-hidden="true" /> Text</a>
+            <Link href="/book" className="btn btn-paper">Book online</Link>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 py-12">
+          <div>
+            <h2 className={colHead}>Services</h2>
+            <ul className="space-y-2">
+              {SERVICES_LINKS.map((l) => (
+                <li key={l.href}><Link href={l.href} className={linkCls}>{l.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className={colHead}>Help &amp; guides</h2>
+            <ul className="space-y-2">
+              {GUIDE_LINKS.map((l) => (
+                <li key={l.href}><Link href={l.href} className={linkCls}>{l.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className={colHead}>Service areas</h2>
+            <ul className="space-y-2">
+              {AREA_LINKS.map((a) => (
+                <li key={a.slug}><Link href={`/service-areas/${a.slug}`} className={linkCls}>{a.name}, OK</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className={colHead}>Contact</h2>
+            <ul className="space-y-3 text-paper/80">
+              <li><a href={`mailto:${COMPANY.email}`} className={`${linkCls} break-all`}>{COMPANY.email}</a></li>
+              <li>{COMPANY.address.full}</li>
+              <li>
+                {COMPANY.hours.weekdays}
+                <br />
+                {COMPANY.hours.weekends}
+              </li>
+              <li>
+                <a href={COMPANY.social.facebook} target="_blank" rel="noopener noreferrer" className={linkCls}>Facebook</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="rounded-[14px] border-2 border-paper/30 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p>
+            <span className="font-bold">Want to join the crew?</span>{" "}
+            <span className="text-paper/80">We&apos;re always glad to hear from people who take pride in good work.</span>
+          </p>
+          <a href={APPLY_FORM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-lime !min-h-11 self-start sm:self-auto">
+            Apply
           </a>
         </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-white rounded-xl p-1 flex-shrink-0">
-                <Image src="/eb-logo-sm.png" alt="Early Birds Electric" width={200} height={217} className="w-full h-full object-contain" />
-              </div>
-              <div className="leading-none">
-                <div className="font-black text-lg text-white">EARLY BIRDS</div>{" "}
-                <div className="font-black text-lg text-electric-500 -mt-0.5">ELECTRIC</div>
-              </div>
-            </Link>
-            <p className="text-slate-400 text-sm leading-relaxed mb-4">
-              Licensed Oklahoma electricians serving the OKC metro since 2013. We show up on time, do it right, and treat your home like our own.
-            </p>
-            {/* Trust badges */}
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2 text-xs text-slate-400">
-                <Shield className="w-4 h-4 text-electric-500 flex-shrink-0" />
-                <span>Licensed & Insured · {COMPANY.license}</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs text-slate-400">
-                <Award className="w-4 h-4 text-electric-500 flex-shrink-0" />
-                <span>BBB Rating: A+</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs text-slate-400">
-                <Star className="w-4 h-4 text-electric-500 flex-shrink-0 fill-electric-500" />
-                <span>5.0 Stars on Google · 100% Recommend on Facebook</span>
-              </div>
-            </div>
-            <a
-              href={COMPANY.social.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-sm"
-            >
-              <ExternalLink className="w-4 h-4" />
-              Follow on Facebook
-            </a>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h3 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Services</h3>
-            <ul className="space-y-2">
-              {SERVICES_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-slate-400 hover:text-electric-400 text-sm transition-colors flex items-center gap-1.5"
-                  >
-                    <span className="text-electric-500">›</span>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <h3 className="font-bold text-white mt-8 mb-4 text-sm uppercase tracking-wider">Help &amp; Guides</h3>
-            <ul className="space-y-2">
-              {GUIDE_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-slate-400 hover:text-electric-400 text-sm transition-colors flex items-center gap-1.5"
-                  >
-                    <span className="text-electric-500">›</span>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Service Areas */}
-          <div>
-            <h3 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Service Areas</h3>
-            <ul className="space-y-2">
-              {AREA_LINKS.map((area) => (
-                <li key={area.slug}>
-                  <Link
-                    href={`/service-areas/${area.slug}`}
-                    className="text-slate-400 hover:text-electric-400 text-sm transition-colors flex items-center gap-1.5"
-                  >
-                    <span className="text-electric-500">›</span>
-                    {area.name}, OK
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Contact Us</h3>
-            <ul className="space-y-4">
-              <li>
-                <a href={`tel:${COMPANY.phone}`} className="flex items-start gap-3 group">
-                  <Phone className="w-4 h-4 text-electric-500 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <div className="text-sm text-slate-400 mb-0.5">Phone</div>
-                    <div className="text-white font-semibold group-hover:text-electric-400 transition-colors">
-                      {COMPANY.phone}
-                    </div>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${COMPANY.email}`} className="flex items-start gap-3 group">
-                  <Mail className="w-4 h-4 text-electric-500 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <div className="text-sm text-slate-400 mb-0.5">Email</div>
-                    <div className="text-white text-sm group-hover:text-electric-400 transition-colors break-all">
-                      {COMPANY.email}
-                    </div>
-                  </div>
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-electric-500 mt-0.5 flex-shrink-0" />
-                <div>
-                  <div className="text-sm text-slate-400 mb-0.5">Location</div>
-                  <div className="text-white text-sm">{COMPANY.address.full}</div>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <Clock className="w-4 h-4 text-electric-500 mt-0.5 flex-shrink-0" />
-                <div>
-                  <div className="text-sm text-slate-400 mb-0.5">Hours</div>
-                  <div className="text-white text-sm">{COMPANY.hours.weekdays}</div>
-                  <div className="text-white text-sm">{COMPANY.hours.weekends}</div>
-                  <div className="text-electric-400 text-sm font-medium">{COMPANY.hours.emergency}</div>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="electric-divider my-10" />
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-          <p>© {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link href="/contact" className="hover:text-electric-400 transition-colors whitespace-nowrap">Contact</Link>
-            <Link href="/quote" className="hover:text-electric-400 transition-colors whitespace-nowrap">Virtual Estimate</Link>
-            <span className="whitespace-nowrap">{COMPANY.license}</span>
-          </div>
+        <div className="py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-paper/70">
+          <p>© {new Date().getFullYear()} {COMPANY.legalName}</p>
+          <p>Licensed &amp; insured. {COMPANY.license}. BBB A+.</p>
         </div>
       </div>
     </footer>

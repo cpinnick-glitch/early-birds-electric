@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 
 export default function OwnerLayout({ children }: { children: React.ReactNode }) {
   // The public navbar is hidden on /owner pages, so cancel the space the site layout leaves for it.
-  return <div className="-mt-20 min-h-screen bg-navy-950">{children}</div>;
+  return <div className="-mt-20 min-h-screen bg-navy-950 text-slate-50">{children}</div>;
 }

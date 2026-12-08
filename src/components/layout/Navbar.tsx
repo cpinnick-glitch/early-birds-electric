@@ -3,13 +3,13 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { COMPANY } from "@/lib/data/company";
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/service-areas", label: "Service Areas" },
@@ -20,148 +20,128 @@ const NAV_LINKS = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 40, restDelta: 0.001 });
+  const tel = `tel:${COMPANY.phone.replace(/[^\d+]/g, "")}`;
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled
-          ? "bg-black/95 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/60"
-          : "bg-black/40 backdrop-blur-sm"
-      )}
-    >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-
-          {/* Logo — real bird photo + name */}
-          <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
-            <div className="w-12 h-12 rounded-xl bg-white p-1 flex-shrink-0 shadow-md group-hover:shadow-electric-500/15 transition-shadow">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-paper border-b-[3px] border-ink">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main">
+        <div className="flex items-center justify-between h-20 gap-4">
+          <Link href="/" className="relative flex items-center gap-3 flex-shrink-0" aria-label="Early Birds Electric home">
+            {/* Logo sticker hangs below the bar at the top of the page, then tucks in once you scroll */}
+            <span
+              className={cn(
+                "relative block transition-all duration-300 ease-out",
+                scrolled ? "w-[52px] translate-y-0 -rotate-0" : "w-[52px] lg:w-[88px] translate-y-0 lg:translate-y-6 -rotate-3"
+              )}
+            >
               <Image
-                src="/eb-logo-sm.png"
-                alt="Early Birds Electric"
-                width={200}
-                height={217}
+                src="/eb-logo-sticker.png"
+                alt=""
+                width={673}
+                height={728}
                 priority
-                className="w-full h-full object-contain"
+                sizes="(max-width: 1024px) 52px, 88px"
+                className="w-full h-auto drop-shadow-[3px_3px_0_rgba(0,0,0,1)]"
               />
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="font-black text-lg text-white tracking-tight whitespace-nowrap">EARLY BIRDS</span>{" "}
-              <span className="font-black text-lg text-electric-500 tracking-tight whitespace-nowrap">ELECTRIC</span>
-            </div>
+            </span>
+            <span className="font-display font-extrabold uppercase leading-[0.85] text-[1.55rem] tracking-[0.01em]">
+              Early Birds
+              <span className="block text-[1rem] tracking-[0.08em] text-lime-deep">Electric</span>
+            </span>
           </Link>
 
-          {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-[6px]">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-200 whitespace-nowrap"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div className="hidden lg:flex items-center gap-1">
+            {NAV_LINKS.map((link) => {
+              const active = pathname === link.href || pathname?.startsWith(link.href + "/");
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "px-3 py-2 text-[0.95rem] font-semibold rounded-full transition-colors whitespace-nowrap",
+                    active ? "bg-ink text-paper" : "hover:bg-concrete"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
-            <a
-              href={`tel:${COMPANY.phone}`}
-              className="flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors whitespace-nowrap"
-            >
-              <Phone className="w-4 h-4 text-electric-500 flex-shrink-0" />
+            <a href={tel} className="font-display text-2xl font-extrabold tracking-wide whitespace-nowrap hover:text-lime-deep transition-colors">
               {COMPANY.phone}
             </a>
-            <Link
-              href="/quote"
-              className="bg-electric-500 hover:bg-electric-400 text-black font-bold px-5 py-2.5 rounded-full text-sm transition-all hover:shadow-lg hover:shadow-electric-500/15 active:scale-95 whitespace-nowrap"
-            >
-              Virtual Estimate
-            </Link>
-            <Link
-              href="/book"
-              className="inline-flex items-center justify-center bg-electric-500/15 hover:bg-electric-500/25 border border-electric-500/50 hover:border-electric-500 text-electric-400 hover:text-electric-300 font-bold px-5 py-2.5 rounded-full text-sm transition-all active:scale-95 whitespace-nowrap"
-            >
-              Book Online
+            <Link href="/book" className="btn btn-lime !min-h-11 !px-5 !text-[0.95rem]">
+              Book online
             </Link>
           </div>
 
-          {/* Mobile: phone + hamburger */}
           <div className="lg:hidden flex items-center gap-2">
             <a
-              href={`tel:${COMPANY.phone}`}
+              href={tel}
               aria-label={`Call Early Birds Electric at ${COMPANY.phone}`}
-              className="flex items-center gap-1.5 text-electric-400 text-sm font-bold"
+              className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-ink bg-lime"
             >
-              <Phone className="w-4 h-4" />
-              <span className="hidden sm:inline">{COMPANY.phone}</span>
+              <Phone className="w-5 h-5" />
             </a>
             <button
               onClick={() => setOpen(!open)}
-              className="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
-              aria-label="Toggle menu"
+              className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-ink bg-paper"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
             >
-              {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="lg:hidden overflow-hidden bg-black/98 backdrop-blur-md border-t border-white/10"
-          >
-            <div className="px-4 py-4 flex flex-col gap-1">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="px-4 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-all"
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
-                <a
-                  href={`tel:${COMPANY.phone}`}
-                  className="flex items-center gap-3 px-4 py-3 bg-electric-500/10 border border-electric-500/30 rounded-xl text-electric-400 font-semibold"
-                >
-                  <Phone className="w-5 h-5 flex-shrink-0" />
-                  <span>{COMPANY.phone}</span>
-                </a>
-                <Link
-                  href="/quote"
-                  onClick={() => setOpen(false)}
-                  className="text-center bg-electric-500 hover:bg-electric-400 text-black font-bold px-5 py-3 rounded-xl transition-all"
-                >
-                  Get Virtual Estimate
-                </Link>
-                <Link
-                  href="/book"
-                  onClick={() => setOpen(false)}
-                  className="text-center bg-electric-500/15 border border-electric-500/50 text-electric-400 font-bold px-5 py-3 rounded-xl transition-all whitespace-nowrap"
-                >
-                  Book Online
-                </Link>
-              </div>
+      {/* Scroll progress, drawn as a live wire along the bottom of the bar */}
+      {!reduce && (
+        <motion.div
+          aria-hidden="true"
+          className="absolute left-0 right-0 -bottom-[3px] h-[3px] bg-lime origin-left"
+          style={{ scaleX: progress }}
+        />
+      )}
+
+      {open && (
+        <div id="mobile-menu" className="lg:hidden border-t-[3px] border-ink bg-paper max-h-[calc(100svh-5rem)] overflow-y-auto">
+          <div className="px-4 py-4 flex flex-col">
+            {[{ href: "/", label: "Home" }, ...NAV_LINKS].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="font-display uppercase text-3xl font-extrabold py-2.5 border-b-2 border-ink/10"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <div className="pt-5 grid gap-3">
+              <a href={tel} className="btn btn-ink btn-lg w-full">
+                <Phone className="w-5 h-5" /> Call {COMPANY.phone}
+              </a>
+              <Link href="/book" onClick={() => setOpen(false)} className="btn btn-lime btn-lg w-full">Book online</Link>
+              <Link href="/quote" onClick={() => setOpen(false)} className="btn btn-paper btn-lg w-full">Get a virtual estimate</Link>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
