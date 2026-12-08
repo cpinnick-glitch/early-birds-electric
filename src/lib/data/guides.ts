@@ -514,6 +514,123 @@ export const GUIDES: Guide[] = [
     related: ["generator-wont-start", "portable-generator-hookup", "do-whole-house-surge-protectors-work"],
   },
   {
+    slug: "electrical-damage-after-storm",
+    title: "Electrical Damage After an Oklahoma Storm: What to Check",
+    metaTitle: "Electrical Damage After a Storm? What to Check | OKC",
+    metaDesc:
+      "Power back on but something's not right after a storm? Safe checks for homeowners, signs of storm damage to your meter, panel and outlets, and when to call an OKC electrician. Text or call (405) 615-8414.",
+    searches: ["storm damaged meter base", "power surge damage after storm", "lightning strike house electrical", "power came back on but outlets not working", "service mast damaged"],
+    intro: [
+      "Oklahoma storms bring lightning, high winds, hail and ice, and any of them can damage the electrical equipment on and inside your home. Some damage is obvious, like a pulled-down service line. Some isn't, like a surge that quietly took out your HVAC board or a few outlets.",
+      "Here's what you can safely check after a storm, what storm damage usually looks like, and when to stop and call a licensed electrician.",
+    ],
+    sections: [
+      {
+        h2: "Stay safe first",
+        bullets: [
+          "Stay far away from any downed power line, and assume it's live. Call the utility or 911.",
+          "Don't touch the panel, outlets or appliances if there's standing water near them.",
+          "If you smell burning or see smoke, get out and call 911.",
+        ],
+      },
+      {
+        h2: "Common storm damage we see",
+        bullets: [
+          "A service mast or meter base pulled loose or bent by wind or a falling limb.",
+          "Part of the house without power after the rest comes back on.",
+          "Outlets, GFCIs or breakers that stopped working after a lightning storm.",
+          "HVAC, garage door openers, TVs or appliances with fried circuit boards from a power surge.",
+          "Water in the panel, meter base or outdoor outlets.",
+        ],
+      },
+      {
+        h2: "What you can safely check",
+        bullets: [
+          "Look at your panel for tripped breakers and reset them once. If one trips again, leave it off.",
+          "Press the reset button on GFCI outlets in kitchens, bathrooms, garages and outside.",
+          "From the ground, look at the meter and the pipe where the power line enters the house. If it's leaning, bent or pulled away, don't touch it.",
+          "Write down what isn't working so the electrician can find it faster.",
+        ],
+      },
+      {
+        h2: "Who fixes what",
+        paras: [
+          "In most cases the utility owns the line from the pole to your house, and you own the meter base, service mast and everything inside. If the mast or meter base is damaged, a licensed electrician repairs it and the utility reconnects the power. We coordinate that for you.",
+          "After the repair, a whole-home surge protector at the panel is the best way to protect your HVAC and appliances from the next storm.",
+        ],
+      },
+    ],
+    callWhen: [
+      "The meter base or service mast is bent, loose or pulled from the house",
+      "A breaker trips again right after you reset it",
+      "Part of the house has no power but the neighbors do",
+      "You smell burning or see scorch marks on outlets or the panel",
+      "Water got into the panel or meter base",
+    ],
+    safety:
+      "Never touch a downed line or anything it's touching. Don't open the panel cover or try to repair the meter base yourself; the wires feeding it are always live.",
+    faqs: [
+      { q: "Will homeowners insurance cover storm damage to my electrical?", a: "Often, yes, but it depends on your policy. Take photos of the damage before repairs and ask us for a written description of what we fixed for your claim." },
+      { q: "Can you fix a storm-damaged meter base or service mast?", a: "Yes. We repair or replace it, pull the permit, and coordinate with the utility to get your power back on." },
+    ],
+    service: "emergency-electrician",
+    quoteService: "Storm Damage Repair",
+    related: ["do-whole-house-surge-protectors-work", "power-out-in-part-of-house", "winter-generator-checklist"],
+  },
+  {
+    slug: "panels-to-replace-federal-pacific-zinsco",
+    title: "Federal Pacific, Zinsco and Other Panels Worth Replacing",
+    metaTitle: "Federal Pacific & Zinsco Panels: Should You Replace? | OKC",
+    metaDesc:
+      "Does your home have a Federal Pacific Stab-Lok, Zinsco or other older electrical panel? How to tell, why these panels have a poor safety reputation, and what replacing one involves in Oklahoma City.",
+    searches: ["federal pacific panel", "stab-lok breaker", "zinsco panel", "are federal pacific panels dangerous", "old electrical panel replacement"],
+    intro: [
+      "Many Oklahoma City homes built from the 1950s through the 1980s still have their original electrical panel. Most older panels just need a check-up, but a few brands have a well-known reputation for breakers that may not trip when they should, which is the whole job of a breaker.",
+      "Here's how to tell what panel you have and when replacing it is worth it.",
+    ],
+    sections: [
+      {
+        h2: "Panels with a poor safety reputation",
+        bullets: [
+          "Federal Pacific Electric (FPE) panels with Stab-Lok breakers: widely reported to have breakers that can fail to trip under overload or short circuit.",
+          "Zinsco and Sylvania-Zinsco panels: known for breakers that can fail to trip and for connections that loosen and overheat at the bus bar.",
+          "Any panel that's rusty, scorched, buzzing or warm to the touch, whatever the brand.",
+          "Fuse boxes, and panels with double-tapped breakers or no open spaces left.",
+        ],
+      },
+      {
+        h2: "How to tell what you have",
+        bullets: [
+          "Look at the label inside the panel door or on the panel cover for the brand name.",
+          "FPE Stab-Lok breakers often have a red-orange stripe or label and the words \"Stab-Lok\" on the panel.",
+          "Zinsco breakers are often multi-colored and the panel may say Zinsco or Sylvania.",
+          "Not sure? Send us a photo of the panel with the door open and we'll tell you.",
+        ],
+      },
+      {
+        h2: "What replacement involves",
+        paras: [
+          "Replacing a panel is usually a one-day job. We pull the permit, coordinate the power shut-off with the utility, install a new panel with new breakers, label every circuit, and schedule the inspection. It's also the right time to move to 200-amp service if you're adding an EV charger, a shop or electric HVAC.",
+        ],
+      },
+    ],
+    callWhen: [
+      "Your panel is a Federal Pacific Stab-Lok or Zinsco",
+      "Your home inspector or insurance company flagged the panel",
+      "The panel is warm, buzzing, rusty or shows scorch marks",
+      "Breakers trip often or won't stay reset",
+    ],
+    safety:
+      "Don't remove the panel cover or test breakers yourself. The main lugs stay live even with the main breaker off.",
+    faqs: [
+      { q: "Do I have to replace a Federal Pacific or Zinsco panel?", a: "There's usually no law requiring it, but many electricians and some insurance companies recommend replacing them because of their safety reputation. We'll look at yours and give you an honest opinion." },
+      { q: "How long does a panel replacement take?", a: "Most are done in one day, with the power off for part of that day." },
+    ],
+    service: "panel-upgrades",
+    quoteService: "Panel Upgrade",
+    related: ["signs-you-need-a-new-electrical-panel", "breaker-keeps-tripping", "burning-smell-from-outlet"],
+  },
+  {
     slug: "do-whole-house-surge-protectors-work",
     title: "Do Whole-House Surge Protectors Work?",
     metaTitle: "Do Whole-House Surge Protectors Work? | Oklahoma City",

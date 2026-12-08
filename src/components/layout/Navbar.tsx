@@ -97,6 +97,7 @@ export function Navbar() {
           <div className="lg:hidden flex items-center gap-2">
             <a
               href={`tel:${COMPANY.phone}`}
+              aria-label={`Call Early Birds Electric at ${COMPANY.phone}`}
               className="flex items-center gap-1.5 text-electric-400 text-sm font-bold"
             >
               <Phone className="w-4 h-4" />

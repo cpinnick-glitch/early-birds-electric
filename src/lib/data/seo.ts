@@ -577,6 +577,23 @@ export const CITY_SEO: CitySEO[] = [
     intro:
       "Choctaw is our hometown and where Early Birds Electric got its start in 2013. We know the area's homes, from established neighborhoods to acreage properties and new builds, and we're usually just minutes away.",
     nearby: ["harrah", "midwest-city", "jones", "del-city"],
+    local: {
+      heading: "Electrical work in Choctaw homes",
+      paras: [
+        "Choctaw is our hometown. Early Birds Electric started here in 2013, and our crews live and work in eastern Oklahoma County every day, so we're usually minutes away.",
+        "A lot of Choctaw homes sit on larger lots and acreage with detached shops, barns and well pumps. That means long circuit runs, sub-panels and outdoor wiring, along with everyday repairs, panel upgrades and generator hookups for when storms knock the power out.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "Can you put a sub-panel in my shop or barn in Choctaw?",
+        a: "Yes. We size and install feeders and sub-panels for detached shops, barns and garages, and handle the permit and inspection.",
+      },
+      {
+        q: "Do you work on well pump circuits?",
+        a: "Yes. We troubleshoot and repair the electrical side of well pumps, including breakers, wiring and pressure switch power, and can put the well on generator backup.",
+      },
+    ],
   },
   {
     slug: "edmond",
@@ -698,54 +715,207 @@ export const CITY_SEO: CitySEO[] = [
     intro:
       "We serve Jones and the surrounding rural area, including acreage homes, shops and barns that need long circuit runs, sub-panels and outdoor lighting.",
     nearby: ["choctaw", "harrah", "edmond"],
+    local: {
+      heading: "Electrical work in Jones homes",
+      paras: [
+        "Jones sits in the northeast corner of Oklahoma County, with a mix of small-town homes and rural acreage. Many properties have shops, barns, outbuildings and well pumps that need power run a long way from the main panel.",
+        "When ice storms hit, rural lines can be some of the last restored, so generator hookups, transfer switches and yearly generator tune-ups are some of the most useful work we do here.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "Can you run power to an outbuilding far from the house?",
+        a: "Yes. We plan long feeder runs with the right wire size so voltage holds up at the far end, and install a sub-panel at the building.",
+      },
+      {
+        q: "Do you install generator hookups in Jones?",
+        a: "Yes. We install transfer switches and interlock kits for portable generators, plus standby generator hookups.",
+      },
+    ],
   },
   {
     slug: "del-city",
     intro:
       "Del City is just down the road from our base in Choctaw. We handle repairs, panel upgrades, rewiring and safety inspections for Del City homes and businesses.",
     nearby: ["midwest-city", "oklahoma-city", "choctaw"],
+    local: {
+      heading: "Electrical work in Del City homes",
+      paras: [
+        "Del City was built up in the late 1940s and 1950s next to Tinker Air Force Base, so many homes here are 60 to 75 years old. Original panels, ungrounded two-prong outlets and aging wiring are common.",
+        "Panel upgrades, partial and whole-home rewires, and grounded outlet and GFCI upgrades are some of the most common jobs here. Del City is a short drive from our Choctaw base.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "My Del City home has the original panel. Should I replace it?",
+        a: "If it's an older or full 100-amp panel, or a brand known for problems, it's worth having it checked. We'll look at it and tell you honestly whether it needs replacing.",
+      },
+      {
+        q: "Can you add grounded outlets without rewiring the whole house?",
+        a: "Often, yes. Depending on the wiring, we can add grounding to key circuits or use GFCI protection, and explain the options and prices upfront.",
+      },
+    ],
   },
   {
     slug: "nichols-hills",
     intro:
       "Many Nichols Hills homes are larger, established properties where careful work matters. We handle panel upgrades, rewiring, lighting design and remodel wiring with clean, respectful crews.",
     nearby: ["oklahoma-city", "edmond"],
+    local: {
+      heading: "Electrical work in Nichols Hills homes",
+      paras: [
+        "Nichols Hills is a small, established city surrounded by Oklahoma City, with many larger homes built from the 1930s through the 1960s. Older wiring, remodels and additions mean panels and circuits often need updating to handle today's kitchens, HVAC and lighting.",
+        "We take care inside finished homes: protecting floors, working cleanly and planning around plaster and finished walls. Lighting upgrades, panel replacements, rewiring and whole-home surge protection are common requests here.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "Can you update wiring in an older Nichols Hills home without tearing up the walls?",
+        a: "We plan routes through attics, crawl spaces and closets to keep wall openings to a minimum, and tell you before we start where any patching will be needed.",
+      },
+      {
+        q: "Do you pull permits in Nichols Hills?",
+        a: "Yes. When a job requires a permit, we pull it and schedule the inspection.",
+      },
+    ],
   },
   {
     slug: "harrah",
     intro:
       "Harrah is close to home for us. We serve homes, acreage properties and shops with repairs, sub-panels, generator hookups and new construction wiring.",
     nearby: ["choctaw", "jones", "midwest-city"],
+    local: {
+      heading: "Electrical work in Harrah homes",
+      paras: [
+        "Harrah is just up the road from our home base in Choctaw, in eastern Oklahoma County. Many Harrah homes sit on acreage with shops, barns and well pumps, so a lot of our work here is long circuit runs, sub-panels and outdoor lighting.",
+        "Rural power can stay out longer after storms and ice, which makes generator hookups, transfer switches and whole-home surge protection worth considering.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "Can you set up a generator for my house and well pump in Harrah?",
+        a: "Yes. We install transfer switches or interlock kits so you can safely run your essential circuits, including the well pump, from a generator.",
+      },
+      {
+        q: "Do you wire new shops and barns?",
+        a: "Yes. We run new feeders, install sub-panels, and wire lights and outlets in shops, barns and garages.",
+      },
+    ],
   },
   {
     slug: "mustang",
     intro:
       "Mustang keeps growing, and we're growing with it. We wire new construction and additions and handle repairs, EV chargers and panel upgrades for existing homes.",
     nearby: ["yukon", "oklahoma-city"],
+    local: {
+      heading: "Electrical work in Mustang homes",
+      paras: [
+        "Mustang, in Canadian County on the west side of the metro, has grown quickly, and many homes are newer subdivisions. Newer homes still need upgrades: EV chargers, added circuits for shops and garages, lighting and ceiling fans, and whole-home surge protection for expensive HVAC and appliances.",
+        "We also wire additions and new construction in Mustang, and handle everyday repairs with an upfront price before work starts.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "Can my newer Mustang home handle an EV charger?",
+        a: "Most can. We check your panel's capacity and run a dedicated 240-volt circuit, or explain options if the panel is full.",
+      },
+      {
+        q: "Do you work in Canadian County?",
+        a: "Yes. We serve Mustang, Yukon and the surrounding Canadian County area.",
+      },
+    ],
   },
   {
     slug: "spencer",
     intro:
       "Spencer is a short drive from our base in Choctaw. We handle outlet and wiring repairs, panel upgrades, rewiring of older homes and generator hookups across Spencer.",
     nearby: ["midwest-city", "oklahoma-city", "choctaw"],
+    local: {
+      heading: "Electrical work in Spencer homes",
+      paras: [
+        "Spencer is a small city on the northeast side of the Oklahoma City metro with many older homes. Original panels, two-prong outlets and wiring that has been added onto over the years are common.",
+        "Our work here is mostly repairs, safety inspections, panel upgrades and partial rewiring, plus generator hookups for storm season.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "Can you do an electrical safety inspection on an older Spencer home?",
+        a: "Yes. We check the panel, grounding, outlets and wiring, and give you a clear list of anything that needs attention with prices.",
+      },
+      {
+        q: "Do you repair dead outlets and tripping breakers?",
+        a: "Yes. We track down the cause and fix it, usually in one visit.",
+      },
+    ],
   },
   {
     slug: "nicoma-park",
     intro:
       "Nicoma Park sits right next to Choctaw, so our crews are close by. We handle everyday repairs, panel upgrades, rewiring and generator hookups for Nicoma Park homes.",
     nearby: ["choctaw", "midwest-city", "harrah"],
+    local: {
+      heading: "Electrical work in Nicoma Park homes",
+      paras: [
+        "Nicoma Park sits between Midwest City and Choctaw, right next to our home base. Many homes here are older and on larger lots, some with shops and outbuildings.",
+        "Common jobs include panel upgrades, outlet and wiring repairs, sub-panels for shops and garages, and generator hookups for storm season.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "How fast can you get to Nicoma Park?",
+        a: "We're based next door in Choctaw, so we're usually close by. Text or call and we'll give you a time.",
+      },
+      {
+        q: "Can you add a sub-panel to my garage or shop?",
+        a: "Yes. We install feeders and sub-panels sized for your tools and equipment.",
+      },
+    ],
   },
   {
     slug: "goldsby",
     intro:
       "Goldsby is growing fast, and new homes need wiring done right. We handle new construction rough-in and finish, plus panel upgrades, EV chargers and generator hookups for existing homes.",
     nearby: ["norman", "moore"],
+    local: {
+      heading: "Electrical work in Goldsby homes",
+      paras: [
+        "Goldsby, in McClain County south of Norman, has been growing quickly, with new homes going up alongside older rural properties and acreage.",
+        "We wire new construction from rough-in to final, and help existing homes with panel upgrades, EV chargers, shop and barn sub-panels, and generator hookups.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "Do you wire new homes in Goldsby?",
+        a: "Yes. We handle rough-in, the service and panel, trim-out and inspections, and work with builders and owner-builders.",
+      },
+      {
+        q: "Do you serve McClain County?",
+        a: "Yes. We serve Goldsby and nearby areas south of Norman.",
+      },
+    ],
   },
   {
     slug: "kingfisher",
     intro:
       "We serve Kingfisher homeowners and builders with new construction wiring, panel upgrades, generator hookups and repairs, including acreage homes and shops.",
     nearby: ["oklahoma-city", "edmond"],
+    local: {
+      heading: "Electrical work in Kingfisher homes",
+      paras: [
+        "Kingfisher is about 45 minutes northwest of Oklahoma City and is the county seat of Kingfisher County. Many properties are farms and acreage with shops, barns, well pumps and long runs from the main service.",
+        "We serve Kingfisher-area homeowners and builders with new construction wiring, panel upgrades, sub-panels for outbuildings and generator hookups. Text or call to schedule, since we plan trips out this way.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "Do you travel to Kingfisher?",
+        a: "Yes. We schedule work in the Kingfisher area. Text or call and we'll set a time and give you an upfront price.",
+      },
+      {
+        q: "Can you wire a new shop or barn on my property?",
+        a: "Yes. We run the feeder, install a sub-panel, and wire lights and outlets for the building.",
+      },
+    ],
   },
 ];
 
