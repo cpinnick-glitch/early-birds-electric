@@ -36,8 +36,19 @@ export function CouponPopup() {
       seen = false;
     }
     if (seen) return;
-    const t = window.setTimeout(() => setOpen(true), SHOW_DELAY_MS);
-    return () => window.clearTimeout(t);
+    // Wait until the visitor starts using the page (scroll, tap or key), then show it shortly after.
+    // Popping up on its own over a phone screen hurts Google's mobile ranking and page-speed score.
+    let t: number | undefined;
+    const events = ["scroll", "pointerdown", "keydown"] as const;
+    const start = () => {
+      events.forEach((ev) => window.removeEventListener(ev, start));
+      t = window.setTimeout(() => setOpen(true), SHOW_DELAY_MS);
+    };
+    events.forEach((ev) => window.addEventListener(ev, start, { once: true, passive: true }));
+    return () => {
+      events.forEach((ev) => window.removeEventListener(ev, start));
+      if (t !== undefined) window.clearTimeout(t);
+    };
   }, []);
 
   useEffect(() => {
