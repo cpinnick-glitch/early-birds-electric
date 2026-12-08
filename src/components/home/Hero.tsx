@@ -56,7 +56,7 @@ export function Hero() {
             className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black text-white leading-[0.92] tracking-tight mb-3"
           >
             Early Birds{" "}
-            <span className="block lg:inline gradient-text glow-text">Electric</span>
+            <span className="block lg:inline gradient-text glow-text">Electric</span>{" "}
             <span className="block text-2xl lg:text-3xl font-bold tracking-normal leading-snug text-white mt-6">
               Oklahoma City&apos;s Trusted Electricians
             </span>

@@ -64,6 +64,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       q: `How do I get a price for electrical work in ${area.name}?`,
       a: `Text or call us at ${COMPANY.phone}, or send photos through our virtual estimate form. For many jobs we can give you an upfront price before we ever come out.`,
     },
+    ...(city.localFaqs ?? []),
   ];
 
   const pageLd = {
@@ -119,6 +120,17 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           </div>
         </div>
       </section>
+
+      {city.local && (
+        <section className="py-16 bg-navy-950">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-black text-white mb-6">{city.local.heading}</h2>
+            {city.local.paras.map((p) => (
+              <p key={p.slice(0, 24)} className="text-slate-300 text-lg leading-relaxed mb-4">{p}</p>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Services in this city */}
       <section className="py-16 bg-navy-900">

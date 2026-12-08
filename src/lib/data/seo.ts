@@ -18,6 +18,7 @@ export interface ServiceSEO {
   signs: string[];
   faqs: FAQ[];
   related: string[]; // other service slugs
+  photo?: { src: string; alt: string; caption: string }; // real Early Birds job photo shown on the page
 }
 
 export const SERVICE_SEO: ServiceSEO[] = [
@@ -94,6 +95,11 @@ export const SERVICE_SEO: ServiceSEO[] = [
       },
     ],
     related: ["lighting-installation", "new-construction-wiring", "electrical-troubleshooting"],
+    photo: {
+      src: "/jobs/commercial-panels.jpg",
+      alt: "Commercial electrical panels in a business building serviced by Early Birds Electric",
+      caption: "Commercial distribution panels on a business job.",
+    },
   },
   {
     id: "panel-upgrades",
@@ -131,6 +137,11 @@ export const SERVICE_SEO: ServiceSEO[] = [
       },
     ],
     related: ["ev-charger-installation", "home-rewiring", "generator-installation"],
+    photo: {
+      src: "/jobs/panel-upgrade-labeled.jpg",
+      alt: "New residential electrical panel with every breaker labeled by Early Birds Electric",
+      caption: "A finished panel replacement with every circuit clearly labeled.",
+    },
   },
   {
     id: "electrical-repairs",
@@ -205,12 +216,17 @@ export const SERVICE_SEO: ServiceSEO[] = [
       },
     ],
     related: ["generator-maintenance", "surge-protection", "panel-upgrades"],
+    photo: {
+      src: "/jobs/generator-install.jpg",
+      alt: "Generac standby generator and transfer switch installed beside a brick home by Early Birds Electric",
+      caption: "A standby generator and transfer switch installed next to the meter.",
+    },
   },
   {
     id: "generator-maintenance",
     slug: "generator-maintenance",
     keyword: "generator maintenance",
-    metaTitle: "Generator Tune-Ups & Maintenance in Oklahoma City",
+    metaTitle: "Generator Tune-Ups & Repair in OKC",
     metaDesc:
       "Generator tune-ups, winter checkups and repairs in Oklahoma City. Make sure your standby generator starts when the power goes out. Call or text (405) 615-8414.",
     h1: "Generator Tune-Ups & Maintenance in Oklahoma City",
@@ -247,7 +263,7 @@ export const SERVICE_SEO: ServiceSEO[] = [
     id: "surge-protection",
     slug: "surge-protection",
     keyword: "whole house surge protector",
-    metaTitle: "Whole-Home Surge Protector Installation in Oklahoma City",
+    metaTitle: "Whole-Home Surge Protectors in OKC",
     metaDesc:
       "Whole-home surge protector installation in Oklahoma City. Protect your HVAC, appliances and electronics from power surges. Call or text (405) 615-8414.",
     h1: "Whole-Home Surge Protection in Oklahoma City",
@@ -427,6 +443,11 @@ export const SERVICE_SEO: ServiceSEO[] = [
       },
     ],
     related: ["panel-upgrades", "electrical-repairs", "residential-electrician"],
+    photo: {
+      src: "/jobs/home-rewiring-box.jpg",
+      alt: "New wiring run to an outlet box during a home rewire by Early Birds Electric",
+      caption: "New wiring roughed in during a home rewire.",
+    },
   },
   {
     id: "new-construction",
@@ -464,6 +485,11 @@ export const SERVICE_SEO: ServiceSEO[] = [
       },
     ],
     related: ["panel-upgrades", "commercial-electrician", "lighting-installation"],
+    photo: {
+      src: "/jobs/new-construction-rough-in.jpg",
+      alt: "Electrical rough-in wiring in a new home under construction, wired by Early Birds Electric",
+      caption: "Rough-in wiring on a new home before drywall.",
+    },
   },
   {
     id: "emergency",
@@ -516,6 +542,10 @@ export interface CitySEO {
   slug: string; // matches SERVICE_AREAS[].slug
   intro: string;
   nearby: string[]; // other city slugs
+  // Local details that make this page about THIS city, not a copy of every other city page.
+  // Facts only: no made-up jobs, counts or customers.
+  local?: { heading: string; paras: string[] };
+  localFaqs?: FAQ[];
 }
 
 export const CITY_SEO: CitySEO[] = [
@@ -524,6 +554,23 @@ export const CITY_SEO: CitySEO[] = [
     intro:
       "From older neighborhoods near downtown to newer subdivisions on the edges of town, Oklahoma City homes need everything from panel upgrades to full rewires. Our crews work across OKC every week, so help is never far away.",
     nearby: ["midwest-city", "del-city", "nichols-hills", "edmond"],
+    local: {
+      heading: "Electrical work in Oklahoma City homes",
+      paras: [
+        "Oklahoma City covers a lot of ground, and its homes range from early-1900s houses in neighborhoods like Heritage Hills, Mesta Park and Crown Heights to brand-new subdivisions on the edges of town. Older homes can still have original panels, ungrounded two-prong outlets or sections of knob-and-tube or cloth-covered wiring that weren't built for today's loads.",
+        "Spring storms and winter ice are a fact of life in OKC. When the power comes back after an outage, the surge can take out HVAC boards, appliances and electronics, which is why we recommend whole-home surge protection and a generator tune-up before storm season.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "Do you work in older Oklahoma City neighborhoods?",
+        a: "Yes. We rewire and update older OKC homes, including replacing outdated panels, adding grounded outlets and replacing knob-and-tube or cloth-covered wiring, with the permit and inspection handled for you.",
+      },
+      {
+        q: "Do you pull electrical permits in Oklahoma City?",
+        a: "Yes. When a job requires a permit, we pull it with the City of Oklahoma City and schedule the inspection.",
+      },
+    ],
   },
   {
     slug: "choctaw",
@@ -536,30 +583,115 @@ export const CITY_SEO: CitySEO[] = [
     intro:
       "Edmond homeowners call us for panel upgrades, EV charger installs, lighting and remodel wiring. Whether your home is a newer build or an established one, we bring the same licensed, permitted work.",
     nearby: ["oklahoma-city", "nichols-hills", "jones"],
+    local: {
+      heading: "Electrical work in Edmond homes",
+      paras: [
+        "Edmond is one of the few cities in the metro with its own city-owned electric utility, Edmond Electric, while some parts of the area are served by OG&E. For panel upgrades, service changes and generator hookups, we coordinate the meter disconnect and reconnect with whichever utility serves your home.",
+        "Many Edmond homes are newer builds with big HVAC systems, smart appliances and home offices, which is why whole-home surge protection, EV chargers and 200-amp panel upgrades are some of the most common jobs we do here.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "My home gets power from Edmond Electric. Can you still upgrade my panel?",
+        a: "Yes. We pull the permit with the City of Edmond and coordinate the disconnect and reconnect with Edmond Electric or OG&E, whichever serves your address.",
+      },
+      {
+        q: "Do you install EV chargers in Edmond?",
+        a: "Yes. We install Level 2 chargers for every EV brand, check that your panel can handle the load, and handle the permit and inspection.",
+      },
+    ],
   },
   {
     slug: "norman",
     intro:
       "We serve Norman homes and businesses with repairs, panel upgrades, generator hookups and new construction wiring. Text or call for an upfront price before any work starts.",
     nearby: ["moore", "oklahoma-city", "del-city"],
+    local: {
+      heading: "Electrical work in Norman homes",
+      paras: [
+        "Norman homes get power from either OG&E or Oklahoma Electric Cooperative, depending on where you live. We work with both on panel upgrades, service repairs and generator hookups, so you don't have to figure out who to call.",
+        "From older houses near campus to newer neighborhoods and acreage on the east side, Norman sees everything from outdated panels to long circuit runs for shops and barns. Storm season here makes generator hookups and whole-home surge protection worth considering.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "Do you work with Oklahoma Electric Cooperative?",
+        a: "Yes. Whether your Norman home is on OG&E or Oklahoma Electric Cooperative, we coordinate meter disconnects and reconnects for panel upgrades and service work.",
+      },
+      {
+        q: "Can you wire a shop or barn on acreage outside Norman?",
+        a: "Yes. We run feeders and sub-panels to shops, barns and outbuildings, sized for the equipment you plan to run.",
+      },
+    ],
   },
   {
     slug: "midwest-city",
     intro:
       "Midwest City is right next door to our Choctaw home base. Many homes here are decades old, so we do a lot of panel replacements, rewiring and outlet upgrades, along with everyday repairs.",
     nearby: ["del-city", "choctaw", "oklahoma-city", "harrah"],
+    local: {
+      heading: "Electrical work in Midwest City homes",
+      paras: [
+        "Midwest City grew up alongside Tinker Air Force Base starting in the 1940s, so a lot of its homes are now 60 to 80 years old. Original 60- and 100-amp panels, ungrounded two-prong outlets and aging wiring are common, and they weren't built for modern HVAC, kitchens and electronics.",
+        "Panel upgrades, partial and whole-home rewires, and grounded outlet upgrades are some of the most common jobs here, and we're just a few minutes away from our Choctaw home base.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "My Midwest City home still has two-prong outlets. Is that a problem?",
+        a: "Two-prong outlets aren't grounded, which leaves you and your electronics less protected. We can add grounding or GFCI protection, or rewire the circuit, and explain the options and prices upfront.",
+      },
+      {
+        q: "Do older Midwest City homes need a panel upgrade?",
+        a: "Not always, but many original panels are 100 amps or less and are full. We'll check your panel and load and tell you honestly whether an upgrade makes sense.",
+      },
+    ],
   },
   {
     slug: "yukon",
     intro:
       "Yukon homeowners and businesses count on us for repairs, lighting, EV chargers and panel upgrades on the west side of the metro.",
     nearby: ["mustang", "oklahoma-city"],
+    local: {
+      heading: "Electrical work in Yukon homes",
+      paras: [
+        "Yukon sits on the west side of the metro in Canadian County, where a lot of homes are newer subdivisions and a fair number sit on acreage with shops and outbuildings. That means a mix of everyday repairs, lighting, EV chargers and sub-panels for detached garages and shops.",
+        "West-side ice storms and high winds can knock power out for days. A generator hookup with a transfer switch or interlock, plus a yearly tune-up, keeps the heat and fridge running when it happens.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "Can you run power to a detached shop in Yukon?",
+        a: "Yes. We install feeders and sub-panels for detached garages and shops, sized for your tools and equipment, with the permit and inspection handled.",
+      },
+      {
+        q: "Do you service generators in Yukon?",
+        a: "Yes. We do generator tune-ups, repairs and transfer switch service across Yukon and Canadian County.",
+      },
+    ],
   },
   {
     slug: "moore",
     intro:
       "Moore knows Oklahoma storms. We install generator hookups and transfer switches, repair storm-damaged meters and service lines, and handle everyday electrical work across Moore.",
     nearby: ["norman", "oklahoma-city", "del-city"],
+    local: {
+      heading: "Electrical work in Moore homes",
+      paras: [
+        "Few cities know Oklahoma storms like Moore. After the 1999 and 2013 tornadoes, a large share of Moore was rebuilt, so many homes here have newer wiring but still lose power during spring storms and winter ice like everyone else in the metro.",
+        "That's why the work we're most often asked about in Moore is backup power and protection: generator hookups and transfer switches, generator tune-ups, whole-home surge protection, and repairs to storm-damaged meter bases and service masts.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "My meter base was damaged in a storm. Can you fix it in Moore?",
+        a: "Yes. We repair storm-damaged meter bases and service masts, pull the permit, and coordinate with the utility to get your power back on.",
+      },
+      {
+        q: "Should I get a whole-home surge protector in Moore?",
+        a: "If your home loses power during storms, it's worth it. The surge when power comes back can damage HVAC systems and appliances, and a surge protector at the panel protects the whole house at once.",
+      },
+    ],
   },
   {
     slug: "jones",

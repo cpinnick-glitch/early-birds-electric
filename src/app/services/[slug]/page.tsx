@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Phone, ArrowRight, CheckCircle2, MapPin, ChevronRight, ShieldCheck, Star, MessageSquare } from "lucide-react";
 import { SERVICES } from "@/lib/data/services";
@@ -141,6 +142,23 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           </div>
         </div>
       </section>
+
+      {seo.photo && (
+        <section className="pb-16 bg-navy-900">
+          <figure className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="relative aspect-[4/3] sm:aspect-[16/9] overflow-hidden rounded-3xl border border-white/10">
+              <Image
+                src={seo.photo.src}
+                alt={seo.photo.alt}
+                fill
+                sizes="(max-width: 896px) 100vw, 896px"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="text-center text-sm text-slate-400 mt-3">{seo.photo.caption}</figcaption>
+          </figure>
+        </section>
+      )}
 
       {/* How it works */}
       <section className="py-16 bg-navy-950">

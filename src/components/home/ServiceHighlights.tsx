@@ -5,14 +5,40 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Home, Building2, Cpu, Wrench, Zap, Car,
-  Lightbulb, Search, Cable, AlertTriangle, ArrowRight, HardHat,
+  Lightbulb, Search, Cable, AlertTriangle, ArrowRight, HardHat, ShieldCheck, Fuel,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Home, Building2, Cpu, Wrench, Zap, Car, Lightbulb, Search, Cable, AlertTriangle, HardHat,
+  Home, Building2, Cpu, Wrench, Zap, Car, Lightbulb, Search, Cable, AlertTriangle, HardHat, ShieldCheck, Fuel,
 };
 
-const FEATURED_SERVICES = [
+type FeaturedService = {
+  icon: string;
+  title: string;
+  desc: string;
+  href: string;
+  image?: string; // real job photo; cards without one show a branded icon panel instead
+  accent: boolean;
+  fullWidth: boolean;
+};
+
+const FEATURED_SERVICES: FeaturedService[] = [
+  {
+    icon: "ShieldCheck",
+    title: "Whole-Home Surge Protection",
+    desc: "One surge protector at your panel guards your HVAC, appliances and electronics from storm and outage surges.",
+    href: "/services/surge-protection",
+    accent: false,
+    fullWidth: false,
+  },
+  {
+    icon: "Fuel",
+    title: "Generator Tune-Ups",
+    desc: "Make sure your standby generator actually starts this winter. Service and repairs for most brands.",
+    href: "/services/generator-maintenance",
+    accent: false,
+    fullWidth: false,
+  },
   {
     icon: "Cpu",
     title: "Panel Upgrades",
@@ -74,7 +100,7 @@ const FEATURED_SERVICES = [
     href: "/services/commercial-electrician",
     image: "/jobs/commercial-panels.jpg",
     accent: false,
-    fullWidth: true,
+    fullWidth: false,
   },
 ];
 
@@ -125,7 +151,11 @@ export function ServiceHighlights() {
                 >
                   {/* Photo */}
                   <div className={`relative overflow-hidden rounded-t-3xl ${service.fullWidth ? "h-72 lg:h-80 rounded-3xl" : "h-52"}`}>
-                    {service.image.startsWith("/") ? (
+                    {!service.image ? (
+                      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-navy-800 via-navy-900 to-black electric-grid">
+                        <Icon className="w-24 h-24 text-electric-500/80" aria-hidden="true" />
+                      </div>
+                    ) : service.image.startsWith("/") ? (
                       <Image
                         src={service.image}
                         alt={service.title}

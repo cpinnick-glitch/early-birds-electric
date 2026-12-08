@@ -85,7 +85,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "outlet-not-working",
     title: "Outlet Not Working? Common Causes and Fixes",
-    metaTitle: "Outlet Not Working? Causes & Fixes | Oklahoma City Electrician",
+    metaTitle: "Outlet Not Working? Causes & Fixes | OKC Electrician",
     metaDesc:
       "Outlet stopped working, bathroom outlets dead, or an outlet with power that won't run anything? Simple checks to try first and when to call a licensed OKC electrician. (405) 615-8414.",
     searches: ["outlet not working", "bathroom outlet stopped working", "outlet has power but nothing works when plugged in", "no power to outlets", "some outlets in house not working"],
@@ -181,7 +181,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "lights-flickering",
     title: "Why Are My Lights Flickering?",
-    metaTitle: "Why Are My Lights Flickering or Dimming? | Oklahoma City Electrician",
+    metaTitle: "Why Are My Lights Flickering? | OKC Electrician",
     metaDesc:
       "Lights flickering, dimming when the AC kicks on, or LED can lights flickering? Learn which causes are harmless and which are warning signs. Text or call (405) 615-8414.",
     searches: ["lights flickering in house", "led can lights flickering", "light flickering on and off", "lights dim when ac turns on", "whole house lights flickering"],
@@ -267,7 +267,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "what-size-generator-do-i-need",
     title: "What Size Generator Do I Need for My House?",
-    metaTitle: "What Size Generator Do I Need for My House? | OKC Generator Installer",
+    metaTitle: "What Size Generator Do I Need for My House? | OKC",
     metaDesc:
       "How big a generator does your home need? A simple guide to sizing a whole-house or portable generator for Oklahoma homes, from essentials-only to whole home. Free quote: (405) 615-8414.",
     searches: ["what size generator do i need for my house", "how big of a generator do i need", "generator for 2000 sq ft house", "how big of a generator for 200 amp service", "what size generator will run a house"],
@@ -455,7 +455,63 @@ export const GUIDES: Guide[] = [
     ],
     service: "generator-maintenance",
     quoteService: "Generator Repair / Tune-Up",
-    related: ["what-size-generator-do-i-need", "whole-house-generator-cost", "do-whole-house-surge-protectors-work"],
+    related: ["winter-generator-checklist", "whole-house-generator-cost", "do-whole-house-surge-protectors-work"],
+  },
+  {
+    slug: "winter-generator-checklist",
+    title: "Winter Generator Checklist for Oklahoma Homeowners",
+    metaTitle: "Winter Generator Checklist: Get Ready for Ice Storms | OKC",
+    metaDesc:
+      "Get your standby or portable generator ready before the next Oklahoma ice storm. Simple homeowner checks, what a tune-up covers, and when to call. Text or call (405) 615-8414.",
+    searches: ["generator winter maintenance", "prepare generator for winter", "generator tune up", "generac maintenance", "standby generator service"],
+    intro: [
+      "Oklahoma ice storms can knock the power out for days, and a generator that has sat since last winter is the one most likely to let you down. A few checks now, plus a yearly tune-up, are the best way to make sure yours starts when it matters.",
+      "Here's what you can safely check yourself, what a professional tune-up covers, and the warning signs that mean it's time to call.",
+    ],
+    sections: [
+      {
+        h2: "Checks you can do yourself",
+        bullets: [
+          "Look at the controller: it should be set to AUTO with no warning lights or error codes.",
+          "Make sure the weekly exercise cycle is still running. You should hear it start on its scheduled day.",
+          "Clear leaves, snow, ice and anything stored around the unit so it can breathe and the vents aren't blocked.",
+          "Confirm the gas valve is open, or that your propane tank has plenty of fuel before a storm is forecast.",
+          "For portable generators: start it and let it run for a few minutes, and keep fresh fuel and your inlet cord ready.",
+        ],
+      },
+      {
+        h2: "What a generator tune-up covers",
+        bullets: [
+          "Oil and filter change, and checking the air filter and spark plugs.",
+          "Battery test and terminal cleaning. A weak battery is the most common reason generators won't start.",
+          "Checking connections, wiring and the controller for alarms or worn parts.",
+          "Testing the transfer switch so the house actually switches over when the power goes out.",
+          "A run test under load and an honest report of anything that needs attention.",
+        ],
+      },
+      {
+        h2: "Why fall and early winter is the right time",
+        paras: [
+          "Most manufacturers call for service at least once a year. Doing it before winter means problems get fixed on your schedule instead of during an outage, when every generator tech in the metro is booked.",
+        ],
+      },
+    ],
+    callWhen: [
+      "It's been a year or more since its last tune-up",
+      "There's a warning light or error code on the controller",
+      "The weekly exercise isn't running",
+      "It didn't start, or the house didn't switch over, during the last outage",
+    ],
+    safety:
+      "Never run a portable generator in a garage, porch or near a window, and never plug it into a wall outlet to power the house. Use a transfer switch or interlock with an inlet box.",
+    faqs: [
+      { q: "How often should a generator be serviced?", a: "At least once a year for most standby generators, ideally in the fall, and sooner if it ran through a long outage." },
+      { q: "Do you service generators you didn't install?", a: "Yes. Text or call us with the brand and model and we'll let you know how we can help." },
+      { q: "Can a generator tune-up be done in cold weather?", a: "Yes. We service generators year-round, but booking before a storm is forecast is the easiest way to get on the schedule." },
+    ],
+    service: "generator-maintenance",
+    quoteService: "Generator Repair / Tune-Up",
+    related: ["generator-wont-start", "portable-generator-hookup", "do-whole-house-surge-protectors-work"],
   },
   {
     slug: "do-whole-house-surge-protectors-work",
@@ -606,7 +662,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "burning-smell-from-outlet",
     title: "Burning Smell From an Outlet or Panel: What to Do",
-    metaTitle: "Burning Smell From Outlet or Breaker Box? What to Do Now | OKC",
+    metaTitle: "Burning Smell From an Outlet? What to Do | OKC",
     metaDesc:
       "Smell burning plastic near an outlet, switch or breaker box? What to do right away, what causes it, and how to reach a licensed Oklahoma City electrician fast. (405) 615-8414.",
     searches: ["burning smell from outlet", "electrical burning smell no smoke", "breaker box smells like burning", "outlet hot to the touch", "fishy smell electrical"],
