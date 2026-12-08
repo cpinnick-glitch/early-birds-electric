@@ -102,9 +102,10 @@ async function sendReviewEmail(apiKey: string, to: string, first: string, review
 <p>If you have a minute, would you share your experience on Google? Reviews help neighbors find a local electrician they can trust, and they mean a lot to our crew.</p>
 <p style="margin:28px 0"><a href="${esc(reviewUrl)}" style="background:#84cc16;color:#000;font-weight:bold;text-decoration:none;padding:14px 22px;border-radius:8px;display:inline-block">Leave a Google review</a></p>
 <p>If anything isn't right, just reply to this email or call or text (405) 615-8414 and we'll make it right.</p>
+<p>Need us again? <a href="https://earlybirdselectric.com/book" style="color:#5e9e1e;font-weight:bold">Book your next appointment online</a>.</p>
 <p>Thanks again,<br>Chris Pinnick<br>Early Birds Electric</p>
 </div>`;
-  const text = `${hi.replace(/&[a-z]+;/g, "")}\n\nThank you for choosing Early Birds Electric. If you have a minute, would you share your experience on Google? ${reviewUrl}\n\nIf anything isn't right, reply to this email or call or text (405) 615-8414.\n\nThanks again,\nChris Pinnick, Early Birds Electric`;
+  const text = `${hi.replace(/&[a-z]+;/g, "")}\n\nThank you for choosing Early Birds Electric. If you have a minute, would you share your experience on Google? ${reviewUrl}\n\nIf anything isn't right, reply to this email or call or text (405) 615-8414.\n\nNeed us again? Book online: https://earlybirdselectric.com/book\n\nThanks again,\nChris Pinnick, Early Birds Electric`;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },

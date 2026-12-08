@@ -90,12 +90,12 @@ function customerEmail(name: string) {
           </a>
         </div>
         <div style="text-align:center;margin:0 0 24px;">
-          <a href="${SITE}/quote" style="color:#5e9e1e;font-weight:bold;">Or request a quote online &rarr;</a>
+          <a href="${SITE}/book" style="color:#5e9e1e;font-weight:bold;">Or book your appointment online &rarr;</a>
         </div>
 
         <p style="margin:0 0 4px;">Merry Christmas and happy holidays,</p>
         <p style="margin:0;font-weight:bold;">The ${COMPANY.name} Team</p>
-        <p style="margin:0;color:#6b7280;font-size:14px;">${COMPANY.phone} &middot; <a href="${SITE}" style="color:#6b7280;">earlybirdselectric.com</a></p>
+        <p style="margin:0;color:#6b7280;font-size:14px;">${COMPANY.phone} &middot; <a href="${SITE}/book" style="color:#6b7280;">Book online at earlybirdselectric.com/book</a></p>
       </div>
 
       <div style="padding:16px 32px;background:#f9fafb;border-top:1px solid #e5e7eb;font-size:12px;color:#6b7280;line-height:1.5;">

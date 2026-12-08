@@ -194,7 +194,7 @@ export async function POST(request: Request) {
         </p>
       </div>
       <div style="padding:20px 32px;background:#f9fafb;border-top:1px solid #e5e7eb;">
-        <p style="margin:0;color:#9ca3af;font-size:12px;">Early Birds Electric - Choctaw, OK - earlybirdselectric.com</p>
+        <p style="margin:0;color:#9ca3af;font-size:12px;">Early Birds Electric - Choctaw, OK - <a href="https://earlybirdselectric.com/book" style="color:#5E9E1E;">Book online at earlybirdselectric.com/book</a></p>
       </div>
     </div>
   `;
