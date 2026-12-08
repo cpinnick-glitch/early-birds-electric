@@ -41,18 +41,18 @@ export function QuickQuoteForm({ service }: { service: string }) {
   if (submitted) {
     return (
       <div className="text-center py-6">
-        <CheckCircle2 className="w-14 h-14 text-electric-500 mx-auto mb-4" />
-        <h3 className="text-2xl font-black text-white mb-2">Request received!</h3>
-        <p className="text-slate-400">
-          Thanks, {form.firstName}. We&apos;ll text or call you at <span className="text-white">{form.phone}</span> as soon as we can.
+        <CheckCircle2 className="w-14 h-14 text-lime-700 mx-auto mb-4" />
+        <h3 className="text-2xl font-extrabold text-ink mb-2">Request received!</h3>
+        <p className="text-ink-2">
+          Thanks, {form.firstName}. We&apos;ll text or call you at <span className="text-ink">{form.phone}</span> as soon as we can.
         </p>
       </div>
     );
   }
 
   const field = (bad: boolean) =>
-    `w-full bg-navy-900/60 border text-white rounded-xl px-4 py-3 text-base focus:outline-none focus:border-electric-500 transition-colors placeholder:text-slate-600 ${
-      showErrors && bad ? "border-red-500/70" : "border-white/10"
+    `w-full bg-white border text-ink rounded-xl px-4 py-3 text-base focus:outline-none focus:border-lime-700 transition-colors placeholder:text-ink-3 ${
+      showErrors && bad ? "border-red-500/70" : "border-ink/10"
     }`;
 
   return (
@@ -62,35 +62,35 @@ export function QuickQuoteForm({ service }: { service: string }) {
         tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label htmlFor="qq-first" className="block text-sm font-medium text-slate-400 mb-1.5">First name</label>
+          <label htmlFor="qq-first" className="block text-sm font-medium text-ink-2 mb-1.5">First name</label>
           <input id="qq-first" type="text" autoComplete="given-name" value={form.firstName}
             onChange={(e) => update("firstName", e.target.value)} className={field(!form.firstName.trim())} />
         </div>
         <div>
-          <label htmlFor="qq-last" className="block text-sm font-medium text-slate-400 mb-1.5">Last name</label>
+          <label htmlFor="qq-last" className="block text-sm font-medium text-ink-2 mb-1.5">Last name</label>
           <input id="qq-last" type="text" autoComplete="family-name" value={form.lastName}
             onChange={(e) => update("lastName", e.target.value)} className={field(!form.lastName.trim())} />
         </div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label htmlFor="qq-phone" className="block text-sm font-medium text-slate-400 mb-1.5">Phone</label>
+          <label htmlFor="qq-phone" className="block text-sm font-medium text-ink-2 mb-1.5">Phone</label>
           <input id="qq-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(405) 555-0000" value={form.phone}
             onChange={(e) => update("phone", e.target.value)} className={field(!phoneOk)} />
         </div>
         <div>
-          <label htmlFor="qq-city" className="block text-sm font-medium text-slate-400 mb-1.5">City <span className="text-slate-600">(optional)</span></label>
+          <label htmlFor="qq-city" className="block text-sm font-medium text-ink-2 mb-1.5">City <span className="text-ink-3">(optional)</span></label>
           <input id="qq-city" type="text" autoComplete="address-level2" placeholder="Choctaw" value={form.city}
             onChange={(e) => update("city", e.target.value)} className={field(false)} />
         </div>
       </div>
       <div>
-        <label htmlFor="qq-email" className="block text-sm font-medium text-slate-400 mb-1.5">Email <span className="text-slate-600">(optional)</span></label>
+        <label htmlFor="qq-email" className="block text-sm font-medium text-ink-2 mb-1.5">Email <span className="text-ink-3">(optional)</span></label>
         <input id="qq-email" type="email" autoComplete="email" value={form.email}
           onChange={(e) => update("email", e.target.value)} className={field(!emailOk)} />
       </div>
       <div>
-        <label htmlFor="qq-desc" className="block text-sm font-medium text-slate-400 mb-1.5">What do you need help with?</label>
+        <label htmlFor="qq-desc" className="block text-sm font-medium text-ink-2 mb-1.5">What do you need help with?</label>
         <textarea id="qq-desc" rows={3} value={form.description} onChange={(e) => update("description", e.target.value)}
           placeholder="A quick description is plenty."
           className={`${field(!form.description.trim())} resize-none`} />
@@ -104,10 +104,10 @@ export function QuickQuoteForm({ service }: { service: string }) {
         </p>
       )}
       <button type="submit" disabled={loading}
-        className="w-full inline-flex items-center justify-center gap-2 bg-electric-500 hover:bg-electric-400 disabled:opacity-60 text-black font-black text-lg h-14 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/15">
+        className="w-full inline-flex items-center justify-center gap-2 bg-lime hover:bg-lime-hover disabled:opacity-60 text-ink font-extrabold text-lg h-14 rounded-2xl transition-all hover:shadow-lg hover:shadow-lift">
         {loading ? <><Loader2 className="w-5 h-5 animate-spin" /> Sending...</> : <><Send className="w-5 h-5" /> Get My Quote</>}
       </button>
-      <p className="text-slate-500 text-xs text-center flex items-center justify-center gap-1.5">
+      <p className="text-ink-3 text-xs text-center flex items-center justify-center gap-1.5">
         <Phone className="w-3.5 h-3.5" /> Prefer to talk? Text or call (405) 615-8414
       </p>
     </form>

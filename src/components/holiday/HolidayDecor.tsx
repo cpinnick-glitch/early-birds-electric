@@ -1,43 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { isHolidaySeason } from "@/lib/holidaySeason";
 
 const BULB_COLORS = ["#e53935", "#78C829", "#fbc02d", "#1e88e5", "#ffffff"];
 
-type Flake = { left: number; size: number; duration: number; delay: number; drift: number; opacity: number };
-
-/** Festive touches (lights under the navbar + gentle snowfall), homepage only and only during the season. */
+/** Festive touches (lights under the navbar), homepage only and only during the season. */
 export function HolidayDecor() {
   const pathname = usePathname();
   const show = pathname === "/" && isHolidaySeason();
-  const [flakes, setFlakes] = useState<Flake[]>([]);
-
-  useEffect(() => {
-    let reduce = false;
-    try {
-      reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    } catch {
-      reduce = false;
-    }
-    if (reduce || !show) return;
-    const count = window.innerWidth < 768 ? 18 : 36;
-    // Next frame, so the snow is added after the page has painted (no extra render during hydration).
-    const frame = window.requestAnimationFrame(() =>
-      setFlakes(
-        Array.from({ length: count }, () => ({
-          left: Math.random() * 100,
-          size: 3 + Math.random() * 5,
-          duration: 9 + Math.random() * 10,
-          delay: -Math.random() * 18,
-          drift: -30 + Math.random() * 60,
-          opacity: 0.35 + Math.random() * 0.5,
-        }))
-      )
-    );
-    return () => window.cancelAnimationFrame(frame);
-  }, [show]);
 
   if (!show) return null;
 
@@ -66,26 +37,6 @@ export function HolidayDecor() {
         </div>
       </div>
 
-      {/* Snowfall */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 overflow-hidden">
-        {flakes.map((f, i) => (
-          <span
-            key={i}
-            className="snowflake absolute -top-4 rounded-full bg-white"
-            style={
-              {
-                left: `${f.left}%`,
-                width: f.size,
-                height: f.size,
-                opacity: f.opacity,
-                animationDuration: `${f.duration}s`,
-                animationDelay: `${f.delay}s`,
-                "--drift": `${f.drift}px`,
-              } as React.CSSProperties
-            }
-          />
-        ))}
-      </div>
     </>
   );
 }

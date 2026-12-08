@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Loader2, MessageCircle, Send, X } from "lucide-react";
+import { useScrolledPast } from "@/lib/useScrolledPast";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -24,10 +25,10 @@ function RichText({ text }: { text: string }) {
         if (!m) return <Fragment key={i}>{p}</Fragment>;
         const [, label, href] = m;
         if (href.startsWith("/")) {
-          return <Link key={i} href={href} className="font-bold text-electric-400 underline">{label}</Link>;
+          return <Link key={i} href={href} className="font-bold text-lime-700 underline">{label}</Link>;
         }
         if (href.startsWith("tel:") || href.startsWith("sms:")) {
-          return <a key={i} href={href} className="font-bold text-electric-400 underline">{label}</a>;
+          return <a key={i} href={href} className="font-bold text-lime-700 underline">{label}</a>;
         }
         return <Fragment key={i}>{label}</Fragment>;
       })}
@@ -48,6 +49,8 @@ export function ChatWidget() {
     return () => mq.removeEventListener("change", sync);
   }, []);
   const onFormPage = isPhone && ["/quote", "/book", "/contact"].includes(pathname ?? "");
+  const scrolledPastHero = useScrolledPast(640);
+  const scrolled = pathname !== "/" || scrolledPastHero;
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
@@ -81,25 +84,25 @@ export function ChatWidget() {
 
   return (
     <>
-      {!open && !(onFormPage) && (
+      {!open && !(onFormPage) && scrolled && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-20 left-3 lg:bottom-6 lg:left-6 z-[60] flex items-center gap-2 rounded-full bg-white p-3 lg:px-4 lg:py-3 text-sm font-bold text-navy-900 shadow-2xl hover:scale-105 transition"
+          className="fixed bottom-20 left-3 lg:bottom-6 lg:left-6 z-[60] flex items-center gap-2 rounded-full bg-white p-3 lg:px-4 lg:py-3 text-sm font-bold text-ink shadow-2xl hover:scale-105 transition"
           aria-label="Open chat"
         >
-          <MessageCircle className="w-5 h-5 text-electric-600" />
+          <MessageCircle className="w-5 h-5 text-lime-700" />
           <span className="hidden lg:inline">Questions? Chat</span>
         </button>
       )}
 
       {open && (
-        <div className="fixed inset-x-3 bottom-20 lg:inset-x-auto lg:left-6 lg:bottom-6 z-[70] lg:w-[380px] flex flex-col rounded-2xl border border-white/10 bg-navy-950 shadow-2xl shadow-black/70 overflow-hidden max-h-[70vh]">
-          <div className="flex items-center justify-between bg-electric-500 px-4 py-3">
+        <div className="fixed inset-x-3 bottom-20 lg:inset-x-auto lg:left-6 lg:bottom-6 z-[70] lg:w-[380px] flex flex-col rounded-2xl border border-ink/10 bg-paper shadow-2xl shadow-ink/15 overflow-hidden max-h-[70vh]">
+          <div className="flex items-center justify-between bg-lime px-4 py-3">
             <div>
-              <div className="font-black text-black leading-tight">Early Birds Electric</div>
-              <div className="text-xs text-black/70">AI assistant · for emergencies call (405) 615-8414</div>
+              <div className="font-extrabold text-ink leading-tight">Early Birds Electric</div>
+              <div className="text-xs text-ink-2">AI assistant · for emergencies call (405) 615-8414</div>
             </div>
-            <button onClick={() => setOpen(false)} aria-label="Close chat" className="text-black/80 hover:text-black">
+            <button onClick={() => setOpen(false)} aria-label="Close chat" className="text-ink-2 hover:text-ink">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -108,9 +111,7 @@ export function ChatWidget() {
             {messages.map((m, i) => (
               <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
-                    m.role === "user" ? "bg-electric-500 text-black" : "bg-white/10 text-slate-100"
-                  }`}
+                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${ m.role === "user" ? "bg-lime text-ink" : "bg-sky-50 text-ink-2" }`}
                 >
                   <RichText text={m.content} />
                 </div>
@@ -119,14 +120,14 @@ export function ChatWidget() {
             {messages.length === 1 && (
               <div className="flex flex-wrap gap-2 pt-1">
                 {SUGGESTIONS.map((s) => (
-                  <button key={s} onClick={() => send(s)} className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-slate-300 hover:border-electric-500">
+                  <button key={s} onClick={() => send(s)} className="rounded-full border border-ink/10 px-3 py-1.5 text-xs text-ink-2 hover:border-lime-700">
                     {s}
                   </button>
                 ))}
               </div>
             )}
             {sending && (
-              <div className="flex items-center gap-2 text-slate-400 text-sm">
+              <div className="flex items-center gap-2 text-ink-2 text-sm">
                 <Loader2 className="w-4 h-4 animate-spin" /> Typing...
               </div>
             )}
@@ -135,16 +136,16 @@ export function ChatWidget() {
 
           <form
             onSubmit={(e) => { e.preventDefault(); send(input); }}
-            className="flex items-center gap-2 border-t border-white/10 p-3"
+            className="flex items-center gap-2 border-t border-ink/10 p-3"
           >
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
               maxLength={800}
               placeholder="Type your question..."
-              className="flex-1 rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-electric-500"
+              className="flex-1 rounded-xl bg-white border border-ink/10 px-3 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-lime-700"
             />
-            <button type="submit" disabled={!input.trim() || sending} className="rounded-xl bg-electric-500 p-2.5 text-black disabled:opacity-40" aria-label="Send">
+            <button type="submit" disabled={!input.trim() || sending} className="rounded-xl bg-lime p-2.5 text-ink disabled:opacity-40" aria-label="Send">
               <Send className="w-4 h-4" />
             </button>
           </form>

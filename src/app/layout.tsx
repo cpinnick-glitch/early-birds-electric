@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -11,10 +11,11 @@ import { GoogleAds } from "@/components/analytics/GoogleAds";
 import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
 import { SERVICE_SEO } from "@/lib/data/seo";
 
-const inter = Inter({
-  variable: "--font-inter",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
   display: "swap",
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} h-full`}>
+    <html lang="en" className={`${archivo.variable} h-full`}>
       <head>
         <script
           type="application/ld+json"
@@ -120,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-navy-900 text-slate-50">
+      <body className="min-h-full flex flex-col bg-paper text-ink">
         <PublicChrome>
           <Navbar />
         </PublicChrome>

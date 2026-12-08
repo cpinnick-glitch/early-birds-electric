@@ -14,66 +14,61 @@ export default function ReviewsPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-24 pb-20 bg-gradient-to-b from-navy-950 to-navy-900 overflow-hidden electric-grid">
+      <section className="relative pt-24 pb-20 sky-morning overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-4">
-            <div className="w-8 h-px bg-electric-500" />
-            Customer Reviews
-            <div className="w-8 h-px bg-electric-500" />
-          </div>
-          <h1 className="text-5xl lg:text-6xl font-black text-white mb-6">
+          <h1 className="text-5xl lg:text-6xl font-display text-ink mb-6">
             Don&apos;t Take Our Word For It
           </h1>
           {/* Stars */}
           <div className="flex items-center justify-center gap-2 mb-3">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-8 h-8 fill-electric-500 text-electric-500" />
+              <Star key={i} className="w-8 h-8 fill-sun text-sun" />
             ))}
           </div>
-          <p className="text-slate-400 text-xl mb-4">
-            <span className="text-white font-bold">5-star</span>{" "}rated on Google
+          <p className="text-ink-2 text-xl mb-4">
+            <span className="text-ink font-bold">5-star</span>{" "}rated on Google
           </p>
-          <p className="text-slate-500 text-sm">
+          <p className="text-ink-3 text-sm">
             100% recommend on Facebook
           </p>
           <a
             href={COMPANY.googleReviewUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-xl bg-electric-500 hover:bg-electric-400 text-navy-950 font-bold transition-colors"
+            className="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-xl bg-lime hover:bg-lime-hover text-ink font-bold transition-colors"
           >
-            <Star className="w-5 h-5 fill-navy-950" />
+            <Star className="w-5 h-5 fill-ink" />
             Leave Us a Google Review
           </a>
         </div>
       </section>
 
       {/* Review cards */}
-      <section className="py-20 bg-navy-900">
+      <section className="py-20 bg-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {REVIEWS.map((review) => (
               <div
                 key={review.id}
-                className="bg-navy-800/60 border border-white/10 rounded-2xl p-8 relative hover:border-electric-500/30 transition-colors card-glow"
+                className="bg-white border border-ink/10 rounded-2xl p-8 relative hover:border-lime-700/30 transition-colors"
               >
-                <Quote className="w-8 h-8 text-electric-500/25 absolute top-6 right-6" />
+                <Quote className="w-8 h-8 text-lime-700/25 absolute top-6 right-6" />
                 <div className="flex gap-1 mb-4">
                   {[...Array(review.rating)].map((_, j) => (
-                    <Star key={j} className="w-4 h-4 fill-electric-500 text-electric-500" />
+                    <Star key={j} className="w-4 h-4 fill-sun text-sun" />
                   ))}
                 </div>
-                <p className="text-slate-300 text-sm leading-relaxed mb-6 italic">
+                <p className="text-ink-2 text-sm leading-relaxed mb-6 italic">
                   &quot;{review.text}&quot;
                 </p>
-                <div className="flex items-end justify-between border-t border-white/5 pt-4">
+                <div className="flex items-end justify-between border-t border-ink/10 pt-4">
                   <div>
-                    <div className="font-bold text-white text-sm">{review.author}</div>
-                    <div className="text-slate-500 text-xs">{review.location}</div>
+                    <div className="font-bold text-ink text-sm">{review.author}</div>
+                    <div className="text-ink-3 text-xs">{review.location}</div>
                   </div>
                   <div className="text-right">
-                    <div className="text-xs text-electric-500 font-medium">{review.service}</div>
-                    <div className="text-xs text-slate-600">{review.source}</div>
+                    <div className="text-xs text-lime-700 font-medium">{review.service}</div>
+                    <div className="text-xs text-ink-3">{review.source}</div>
                   </div>
                 </div>
               </div>
@@ -83,12 +78,12 @@ export default function ReviewsPage() {
       </section>
 
       {/* Leave a review CTA */}
-      <section className="py-20 bg-navy-950 text-center">
+      <section className="py-20 bg-paper text-center">
         <div className="max-w-2xl mx-auto px-4">
-          <h2 className="text-3xl font-black text-white mb-4">
+          <h2 className="text-3xl font-extrabold text-ink mb-4">
             Had a Great Experience?
           </h2>
-          <p className="text-slate-400 mb-8">
+          <p className="text-ink-2 mb-8">
             We&apos;d love to hear from you. Reviews help other Oklahoma homeowners find a
             trustworthy electrician — and they mean the world to our team.
           </p>
@@ -97,9 +92,9 @@ export default function ReviewsPage() {
               href={COMPANY.googleReviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-navy-900 font-bold px-6 py-3 rounded-xl transition-all"
+              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-sky-50 text-ink font-bold px-6 py-3 rounded-xl transition-all"
             >
-              <Star className="w-4 h-4 fill-electric-500 text-electric-500" />
+              <Star className="w-4 h-4 fill-sun text-sun" />
               Review on Google
             </a>
             <a
@@ -113,7 +108,7 @@ export default function ReviewsPage() {
             </a>
             <a
               href={`tel:${COMPANY.phone}`}
-              className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-bold px-6 py-3 rounded-xl transition-all"
+              className="inline-flex items-center gap-3 bg-lime hover:bg-lime-hover text-ink font-bold px-6 py-3 rounded-xl transition-all"
             >
               <Phone className="w-4 h-4" />
               Call Us

@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T21:34:25.605659+00:00",
+  "title": "Design System: Early Birds Electric",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "tonalRamp": [
+          "#081428",
+          "#0F2240",
+          "#1F3557",
+          "#33476A",
+          "#52668A",
+          "#8696B2",
+          "#C3CCDB",
+          "#EEF1F6"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "tonalRamp": [
+          "#0F2240",
+          "#1F3557",
+          "#33476A",
+          "#52668A",
+          "#8696B2",
+          "#B0BCCF",
+          "#D5DCE7",
+          "#F0F3F8"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "tonalRamp": [
+          "#1F3557",
+          "#33476A",
+          "#52668A",
+          "#6E82A3",
+          "#8C9DB9",
+          "#B0BCCF",
+          "#D5DCE7",
+          "#F0F3F8"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Morning Paper",
+        "tonalRamp": [
+          "#0E2A47",
+          "#1B4A7A",
+          "#2A6CAE",
+          "#3D8BD6",
+          "#6FAEE6",
+          "#A6CBEE",
+          "#C9DEF3",
+          "#EEF5FC"
+        ]
+      },
+      "sky-50": {
+        "role": "neutral",
+        "displayName": "Sky 50",
+        "tonalRamp": [
+          "#0E2A47",
+          "#1B4A7A",
+          "#2A6CAE",
+          "#3D8BD6",
+          "#6FAEE6",
+          "#A6CBEE",
+          "#C9DEF3",
+          "#EEF5FC"
+        ]
+      },
+      "sky-100": {
+        "role": "neutral",
+        "displayName": "Sky 100",
+        "tonalRamp": [
+          "#0E2A47",
+          "#1B4A7A",
+          "#2A6CAE",
+          "#3D8BD6",
+          "#6FAEE6",
+          "#A6CBEE",
+          "#C9DEF3",
+          "#EEF5FC"
+        ]
+      },
+      "sky-200": {
+        "role": "neutral",
+        "displayName": "Sky 200",
+        "tonalRamp": [
+          "#0E2A47",
+          "#1B4A7A",
+          "#2A6CAE",
+          "#3D8BD6",
+          "#6FAEE6",
+          "#A6CBEE",
+          "#C9DEF3",
+          "#EEF5FC"
+        ]
+      },
+      "sky-300": {
+        "role": "neutral",
+        "displayName": "Sky 300",
+        "tonalRamp": [
+          "#0E2A47",
+          "#1B4A7A",
+          "#2A6CAE",
+          "#3D8BD6",
+          "#6FAEE6",
+          "#A6CBEE",
+          "#C9DEF3",
+          "#EEF5FC"
+        ]
+      },
+      "sky-400": {
+        "role": "neutral",
+        "displayName": "Sky 400",
+        "tonalRamp": [
+          "#0E2A47",
+          "#1B4A7A",
+          "#2A6CAE",
+          "#3D8BD6",
+          "#6FAEE6",
+          "#A6CBEE",
+          "#C9DEF3",
+          "#EEF5FC"
+        ]
+      },
+      "sky-500": {
+        "role": "neutral",
+        "displayName": "Sky 500",
+        "tonalRamp": [
+          "#0E2A47",
+          "#1B4A7A",
+          "#2A6CAE",
+          "#3D8BD6",
+          "#6FAEE6",
+          "#A6CBEE",
+          "#C9DEF3",
+          "#EEF5FC"
+        ]
+      },
+      "sky-600": {
+        "role": "neutral",
+        "displayName": "Sky 600",
+        "tonalRamp": [
+          "#0E2A47",
+          "#1B4A7A",
+          "#2A6CAE",
+          "#3D8BD6",
+          "#6FAEE6",
+          "#A6CBEE",
+          "#C9DEF3",
+          "#EEF5FC"
+        ]
+      },
+      "sun": {
+        "role": "tertiary",
+        "displayName": "Low Sun Gold",
+        "tonalRamp": [
+          "#5C3F00",
+          "#8A5E00",
+          "#C08600",
+          "#E9A92A",
+          "#FFC94F",
+          "#FFD77E",
+          "#FFE5A8",
+          "#FFF4DC"
+        ]
+      },
+      "sun-soft": {
+        "role": "tertiary",
+        "displayName": "Sun Soft",
+        "tonalRamp": [
+          "#8A5E00",
+          "#C08600",
+          "#E9A92A",
+          "#FFC94F",
+          "#FFD77E",
+          "#FFE5A8",
+          "#FFF0CC",
+          "#FFF9EC"
+        ]
+      },
+      "peach": {
+        "role": "tertiary",
+        "displayName": "Peach",
+        "tonalRamp": [
+          "#6B2E0C",
+          "#9A4A1E",
+          "#C96E3C",
+          "#F09A66",
+          "#FFC6A0",
+          "#FFD7BD",
+          "#FFE7D8",
+          "#FFF5EE"
+        ]
+      },
+      "clay": {
+        "role": "secondary",
+        "displayName": "Red Dirt Clay",
+        "tonalRamp": [
+          "#3E160D",
+          "#5A2013",
+          "#74291A",
+          "#9C3D24",
+          "#C2654A",
+          "#E39C85",
+          "#F5C9B9",
+          "#FBE3D6"
+        ]
+      },
+      "clay-dark": {
+        "role": "secondary",
+        "displayName": "Clay Dark",
+        "tonalRamp": [
+          "#3E160D",
+          "#5A2013",
+          "#74291A",
+          "#9C3D24",
+          "#C2654A",
+          "#E39C85",
+          "#F5C9B9",
+          "#FBE3D6"
+        ]
+      },
+      "clay-soft": {
+        "role": "secondary",
+        "displayName": "Clay Soft",
+        "tonalRamp": [
+          "#3E160D",
+          "#5A2013",
+          "#74291A",
+          "#9C3D24",
+          "#C2654A",
+          "#E39C85",
+          "#F5C9B9",
+          "#FBE3D6"
+        ]
+      },
+      "lime": {
+        "role": "primary",
+        "displayName": "Truck Lime",
+        "tonalRamp": [
+          "#1E3A08",
+          "#2C5410",
+          "#3B7012",
+          "#5E9E1E",
+          "#78C829",
+          "#8BD63E",
+          "#B9E686",
+          "#E4F4CF"
+        ]
+      },
+      "lime-hover": {
+        "role": "primary",
+        "displayName": "Lime Hover",
+        "tonalRamp": [
+          "#1E3A08",
+          "#2C5410",
+          "#3B7012",
+          "#5E9E1E",
+          "#78C829",
+          "#8BD63E",
+          "#B9E686",
+          "#E4F4CF"
+        ]
+      },
+      "lime-soft": {
+        "role": "primary",
+        "displayName": "Lime Soft",
+        "tonalRamp": [
+          "#1E3A08",
+          "#2C5410",
+          "#3B7012",
+          "#5E9E1E",
+          "#78C829",
+          "#8BD63E",
+          "#B9E686",
+          "#E4F4CF"
+        ]
+      },
+      "lime-700": {
+        "role": "primary",
+        "displayName": "Deep Lime",
+        "tonalRamp": [
+          "#1E3A08",
+          "#2C5410",
+          "#3B7012",
+          "#5E9E1E",
+          "#78C829",
+          "#8BD63E",
+          "#B9E686",
+          "#E4F4CF"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "tonalRamp": [
+          "#0F2240",
+          "#33476A",
+          "#52668A",
+          "#A6CBEE",
+          "#E2EEFA",
+          "#EEF5FC",
+          "#F4F8FC",
+          "#FFFFFF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero h1 only; 3.3rem mobile, 4.5rem sm, 5.1rem lg, wdth 118."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s and the footer sign-off; 2.25/3/3.75rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step and card titles; sun-disc status at 1.7rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs in Ink 2, capped near 34-36rem; lead size 1.125-1.25rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, nav links, footer column headings (wdth 112)."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Real numbers: proof figures, phone, license, step numbers; tabular lining."
+      }
+    },
+    "shadows": [
+      {
+        "name": "day",
+        "value": "0 1px 2px rgba(15,34,64,0.06), 0 12px 32px -12px rgba(15,34,64,0.18)",
+        "purpose": "Resting sky panels and photo captions (--shadow-day)."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 4px rgba(15,34,64,0.08), 0 24px 48px -16px rgba(15,34,64,0.28)",
+        "purpose": "Large photos and form-button hover (--shadow-lift)."
+      },
+      {
+        "name": "hairline",
+        "value": "0 1px 2px rgba(15,34,64,0.06)",
+        "purpose": "Quiet translucent panels, secondary buttons, active nav pill."
+      },
+      {
+        "name": "lime-cast",
+        "value": "0 16px 32px -14px rgba(59,112,18,0.85)",
+        "purpose": "Under primary lime buttons only."
+      },
+      {
+        "name": "nav-scrolled",
+        "value": "0 8px 24px -16px rgba(15,34,64,0.35)",
+        "purpose": "Navbar once scrolled."
+      },
+      {
+        "name": "sun",
+        "value": "0 18px 60px -10px rgba(255,170,40,0.55)",
+        "purpose": "Warm glow token (--shadow-sun); .sun-disc derives its glow from --sun-edge."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Sunrise, sky warm-up and mobile menu."
+      },
+      {
+        "name": "sunrise",
+        "value": "1.4s",
+        "purpose": "Sun disc rises once on load."
+      },
+      {
+        "name": "sky-warm",
+        "value": "1.6s",
+        "purpose": "Hero sky saturates once on load."
+      },
+      {
+        "name": "sky-state",
+        "value": "1.2s ease",
+        "purpose": "Hero sky color transition between hour states."
+      },
+      {
+        "name": "menu",
+        "value": "0.25s",
+        "purpose": "Mobile menu height/opacity."
+      },
+      {
+        "name": "nav-scroll",
+        "value": "300ms",
+        "purpose": "Navbar background/shadow on scroll."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Book Online Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary lime action for booking; every page CTA.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m9 16 2 2 4-4\"/></svg>Book Online</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 12px; background: #78C829; color: #0F2240; font-family: var(--font-archivo), Archivo, system-ui, sans-serif; font-weight: 800; font-size: 1.25rem; padding: 20px 32px; border-radius: 16px; text-decoration: none; box-shadow: 0 16px 32px -14px rgba(59,112,18,0.85); transition: background-color .15s, transform .1s; } .ds-btn-primary:hover { background: #8BD63E; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 3px solid #3D8BD6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Call / Text Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action beside Book Online; tabular phone number.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3B7012\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span>Call or text <b class=\"ds-tab\">(405) 615-8414</b></span></a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.85); color: #0F2240; border: 1px solid rgba(15,34,64,0.1); font-family: var(--font-archivo), Archivo, system-ui, sans-serif; font-weight: 700; font-size: 1.125rem; padding: 20px 28px; border-radius: 16px; text-decoration: none; box-shadow: 0 1px 2px rgba(15,34,64,0.06); transition: background-color .15s; } .ds-btn-secondary:hover { background: #fff; } .ds-tab { font-weight: 800; font-variant-numeric: tabular-nums lining-nums; } .ds-btn-secondary:focus-visible { outline: 3px solid #3D8BD6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Nav Book Pill",
+      "kind": "button",
+      "refersTo": "button-primary-nav",
+      "description": "Compact pill CTA in the fixed navbar.",
+      "html": "<a class=\"ds-btn-nav\" href=\"#\">Book Online</a>",
+      "css": ".ds-btn-nav { display: inline-flex; align-items: center; gap: 8px; background: #78C829; color: #0F2240; font-family: var(--font-archivo), Archivo, system-ui, sans-serif; font-weight: 800; font-size: 0.95rem; padding: 12px 20px; border-radius: 9999px; text-decoration: none; box-shadow: 0 8px 20px -8px rgba(59,112,18,0.7); transition: background-color .15s; } .ds-btn-nav:hover { background: #8BD63E; } .ds-btn-nav:focus-visible { outline: 3px solid #3D8BD6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Form input on white with a Deep Lime focus border.",
+      "html": "<input class=\"ds-input\" placeholder=\"Your name\" />",
+      "css": ".ds-input { width: 100%; max-width: 320px; background: #fff; color: #0F2240; border: 1px solid rgba(15,34,64,0.1); border-radius: 12px; padding: 12px 16px; font-size: 1rem; font-family: var(--font-archivo), Archivo, system-ui, sans-serif; caret-color: #3B7012; transition: border-color .15s; } .ds-input::placeholder { color: #52668A; } .ds-input:focus { outline: none; border-color: #3B7012; } .ds-input:focus-visible { outline: 3px solid #3D8BD6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Pill nav links over the sky; current page is a white pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link is-active\" href=\"#\">Home</a><a class=\"ds-nav-link\" href=\"#\">Services</a><a class=\"ds-nav-link\" href=\"#\">About</a><a class=\"ds-nav-link\" href=\"#\">Reviews</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; padding: 16px; background: linear-gradient(180deg,#BFDCF5,#DCEBF9); border-radius: 16px; } .ds-nav-link { padding: 8px 14px; border-radius: 9999px; font-family: var(--font-archivo), Archivo, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; color: #33476A; text-decoration: none; transition: background-color .15s, color .15s; } .ds-nav-link:hover { color: #0F2240; background: rgba(255,255,255,0.6); } .ds-nav-link.is-active { color: #0F2240; background: rgba(255,255,255,0.8); box-shadow: 0 1px 2px rgba(15,34,64,0.08); } .ds-nav-link:focus-visible { outline: 3px solid #3D8BD6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Sky Panel",
+      "kind": "card",
+      "refersTo": "sky-panel",
+      "description": "White panel floating in the sky with a daylight shadow.",
+      "html": "<div class=\"ds-sky\"><div class=\"ds-panel\"><h3 class=\"ds-panel-title\">Booking takes about a minute.</h3><p class=\"ds-panel-body\">Book online any hour. Rather talk to a person? Call or text.</p></div></div>",
+      "css": ".ds-sky { padding: 32px; background: linear-gradient(180deg,#DCEBF8 0%,#EEF5FC 40%,#FFF1DC 100%); border-radius: 16px; } .ds-panel { background: #fff; border-radius: 32px; padding: 40px; box-shadow: 0 1px 2px rgba(15,34,64,0.06), 0 12px 32px -12px rgba(15,34,64,0.18); max-width: 420px; } .ds-panel-title { font-family: var(--font-archivo), Archivo, system-ui, sans-serif; font-variation-settings: \"wdth\" 118; font-weight: 800; letter-spacing: -0.025em; font-size: 1.75rem; line-height: 1; color: #0F2240; margin: 0; } .ds-panel-body { margin: 12px 0 0; color: #33476A; font-family: var(--font-archivo), Archivo, system-ui, sans-serif; line-height: 1.6; }"
+    },
+    {
+      "name": "Sun Disc Status",
+      "kind": "custom",
+      "refersTo": "sun-disc",
+      "description": "Signature: the sun carries today's hour-aware status.",
+      "html": "<div class=\"ds-hero\" data-sky=\"day\"><div class=\"ds-sun\"><p class=\"ds-sun-status\">Open now · until 6 PM</p><p class=\"ds-sun-advice\">Book a time online, or call and talk to us.</p></div></div>",
+      "css": ".ds-hero { padding: 32px; border-radius: 16px; background: linear-gradient(180deg,#A9D2F4 0%,#D6E9F9 48%,#FFF2D6 100%); display: flex; justify-content: flex-end; } .ds-sun { width: 260px; height: 260px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; background: radial-gradient(circle at 50% 45%, #FFE08A 0%, #FFE08A 52%, #FFB938 100%); box-shadow: 0 30px 90px -20px rgba(255,185,56,0.7); animation: ds-sunrise 1.4s cubic-bezier(0.16,1,0.3,1) both; } .ds-sun-status { font-family: var(--font-archivo), Archivo, system-ui, sans-serif; font-variation-settings: \"wdth\" 118; font-weight: 800; letter-spacing: -0.025em; font-size: 1.45rem; line-height: 1.02; color: #0F2240; margin: 0; } .ds-sun-advice { margin: 8px 0 0; font-size: 0.9rem; line-height: 1.35; color: #33476A; font-family: var(--font-archivo), Archivo, system-ui, sans-serif; } @keyframes ds-sunrise { from { transform: translateY(38%) scale(0.92); opacity: .4; } to { transform: none; opacity: 1; } } @media (prefers-reduced-motion: reduce) { .ds-sun { animation: none; } }"
+    },
+    {
+      "name": "Red-Dirt Proof Strip",
+      "kind": "custom",
+      "refersTo": "ground-band",
+      "description": "Proof figures riding the red-dirt ground under the hero photo.",
+      "html": "<ul class=\"ds-dirt\"><li><b>5.0</b><span>Google · 17 reviews</span></li><li><b>A+</b><span>BBB rating</span></li><li><b>2013</b><span>Founded in Choctaw</span></li><li><b>500+</b><span>Jobs completed</span></li></ul>",
+      "css": ".ds-dirt { list-style: none; margin: 0; display: grid; grid-template-columns: repeat(4, auto); gap: 24px; padding: 28px 32px; background-color: #9C3D24; background-image: repeating-linear-gradient(176deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 9px), linear-gradient(180deg,#A8452A 0%,#8E361F 100%); } .ds-dirt li { display: flex; align-items: baseline; gap: 12px; } .ds-dirt b { font-family: var(--font-archivo), Archivo, system-ui, sans-serif; font-variation-settings: \"wdth\" 118; font-weight: 800; letter-spacing: -0.025em; font-size: 2.25rem; line-height: 1; color: #fff; font-variant-numeric: tabular-nums lining-nums; } .ds-dirt span { font-family: var(--font-archivo), Archivo, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; color: #FBE3D6; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "First Light",
+    "overview": "Early Birds is the crew that's already up. The public site is an Oklahoma morning sky over red dirt: open, pale-to-clear blue ground warmed by a low gold sun, a red-dirt earth band that anchors every horizon and the footer, and truck lime as the one working color for every action. Ink is deep night-navy, never black. The world rejects the category's dark-neon contractor template and the white card grid.\n\nThe page is one continuous sky down the scroll rather than boxed sections. The hero sky reads the visitor's clock in Oklahoma time (dawn, day, dusk, night) and a sun disc carries today's live status; the home body runs morning blue to late-afternoon gold under `.day-sky`; the footer opens on an evening sky and lands on the ground. Real figures (rating, BBB, founding year, phone, license) are set in tabular numerals in the wide display voice. Motion is one slow sunrise on load; reduced motion is static. The seasonal holiday layer (`holiday.css`: twinkling bulbs, snowfall, a pulsing floating call button) is the one place motion repeats, and it leaves with the season.\n\nDensity is generous and persuasive: big wide headlines, short plain sentences, photos of the real crew and truck standing on the horizon line, and booking shown as ordered steps.",
+    "keyCharacteristics": [
+      "Sky gradients as ground, never flat white and never dark.",
+      "A red-dirt band with faint furrow grain anchors horizons and the footer.",
+      "Lime fills every action; ink is night-navy.",
+      "Archivo stretched wide (wdth 118, weight 800) for display and figures.",
+      "Low round sun discs as the signature shape; wide horizontal bands as layout.",
+      "Live, hour-aware status in the hero, nav and CTA copy."
+    ],
+    "rules": [
+      {
+        "name": "The Lime Works Rule",
+        "body": "Lime means \"do this\": booking, calling, the open state. It is a fill with ink text; for lime-colored text use Deep Lime (#3B7012).",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Black Rule",
+        "body": "The darkest public color is Night Ink (#0F2240). Pure black and the legacy navy/electric/slate tokens belong only to the private /owner dashboard.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Sky Rule",
+        "body": "Pages carry one continuous sky gradient (`.day-sky`, `.sky-morning`, `.sky-evening`) instead of alternating boxed section backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Real Numbers Rule",
+        "body": "Any real figure (rating, review count, year, phone, license, price) is set with `.tabular`; proof figures also take the display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "Sections open on the headline itself. No uppercase tracked eyebrow labels above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Daylight Shadow Rule",
+        "body": "Shadows are ink-tinted (rgba 15,34,64) and blurred with negative spread. No hard offset shadows, no black shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do ground every public page in a sky gradient and end it on the evening sky and red-dirt footer.",
+      "Do fill every primary action with Truck Lime (#78C829) and Night Ink text; use Deep Lime (#3B7012) when lime must be text or an icon on light ground.",
+      "Do set display and figures in Archivo at wdth 118, weight 800, -0.025em; set every real number with `.tabular`.",
+      "Do read hour state from `useSkyState()` for any status, CTA copy or sky tint, and render the day state on the server.",
+      "Do use ink-tinted soft shadows (Day, Lift, Hairline) and 12-32px radii; keep the sun disc as the one circular signature.",
+      "Do separate sections with the continuing gradient and `.horizon-rule`, not with boxed backgrounds.",
+      "Do show the real crew, truck and job photos; stand photos on the horizon."
+    ],
+    "donts": [
+      "Don't use pure black, dark-mode neon, or the legacy navy/electric/slate tokens on public pages; they exist only for /owner.",
+      "Don't put white text on lime, or use lime for decoration that isn't an action or the open state.",
+      "Don't add uppercase tracked eyebrow labels above headings.",
+      "Don't use hard offset or black shadows.",
+      "Don't build sections as a white card grid on a flat background.",
+      "Don't loop ambient motion in the core world; the sunrise plays once and is static under reduced motion. Repeating motion belongs only to the seasonal holiday layer, which also stops under reduced motion."
+    ]
+  }
+}

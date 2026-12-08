@@ -1,83 +1,58 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { MapPin, ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
 import { COMPANY } from "@/lib/data/company";
 
 export function ServiceAreaMap() {
+  const digits = COMPANY.phone.replace(/[^\d+]/g, "");
   return (
-    <section className="py-24 bg-navy-800/30 relative overflow-hidden">
-      <div className="absolute inset-0 electric-grid opacity-30" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-4">
-            <div className="w-8 h-px bg-electric-500" />
-            Where We Work
-            <div className="w-8 h-px bg-electric-500" />
-          </div>
-          <h2 className="text-4xl lg:text-5xl font-black text-white mb-4">
-            Serving the Oklahoma City Metro
-          </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Based in Choctaw, we serve the entire OKC metro area and surrounding communities.
-          </p>
-        </motion.div>
-
-        {/* Area grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-12">
-          {SERVICE_AREAS.map((area, i) => (
-            <motion.div
-              key={area.slug}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="bg-navy-800/60 border border-white/10 rounded-xl p-4 hover:border-electric-500/40 hover:bg-navy-800/80 transition-all group relative"
+    <section className="py-24 lg:py-28" aria-labelledby="areas-title">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16">
+          <div>
+            <h2 id="areas-title" className="font-display text-4xl sm:text-5xl text-ink leading-[0.98]">
+              Home base: Choctaw.
+              <br />
+              Working the whole metro.
+            </h2>
+            <p className="mt-5 text-lg text-ink-2 max-w-md">
+              We serve Oklahoma City and the surrounding communities. Don&apos;t see your town?{" "}
+              <a href={`tel:${digits}`} className="font-bold text-ink underline decoration-ink/30 hover:decoration-ink">
+                Call us
+              </a>{" "}
+              and we&apos;ll tell you right away if we can get to you, and when.
+            </p>
+            <Link
+              href="/service-areas"
+              className="mt-7 inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-6 py-3.5 font-bold text-ink hover:border-ink/35 transition-colors"
             >
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-electric-500 flex-shrink-0 mt-0.5" />
-                <div>
-                  <Link href={`/service-areas/${area.slug}`} className="font-bold text-white text-sm group-hover:text-electric-400 transition-colors after:absolute after:inset-0">
-                    {area.name}
-                  </Link>
-                  <div className="text-slate-500 text-xs">{area.county}</div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+              Full service area <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
 
-        {/* CTA + "Not listed?" */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <p className="text-slate-400 mb-6">
-            Don&apos;t see your city?{" "}
-            <a href={`tel:${COMPANY.phone}`} className="text-electric-400 font-semibold hover:underline">
-              Call us
-            </a>
-            {" "}and we&apos;ll tell you right away if we can get to you, and when.
-          </p>
-          <Link
-            href="/service-areas"
-            className="inline-flex items-center gap-2 bg-electric-500 hover:bg-electric-400 text-navy-900 font-bold px-8 py-4 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/15"
-          >
-            View Full Service Area
-            <ArrowRight className="w-5 h-5" />
-          </Link>
-        </motion.div>
+          {/* Towns along the horizon */}
+          <ul className="flex flex-wrap items-baseline gap-x-2 gap-y-3 self-center">
+            {SERVICE_AREAS.map((area) => {
+              const home = area.slug === "choctaw";
+              return (
+                <li key={area.slug}>
+                  <Link
+                    href={`/service-areas/${area.slug}`}
+                    className={
+                      home
+                        ? "inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-display text-xl sm:text-2xl text-white hover:bg-ink-2 transition-colors"
+                        : "inline-flex items-center rounded-full bg-white/80 px-5 py-2.5 font-display text-xl sm:text-2xl text-ink shadow-[0_1px_2px_rgba(15,34,64,0.06)] hover:bg-lime hover:text-ink transition-colors"
+                    }
+                  >
+                    {home && <MapPin className="w-5 h-5 text-sun" aria-hidden="true" />}
+                    {area.name}
+                    <span className="sr-only">, {area.county}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );

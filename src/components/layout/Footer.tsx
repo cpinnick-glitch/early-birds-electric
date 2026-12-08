@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, MapPin, Clock, Zap, Star, Shield, Award, ExternalLink, Users } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageSquare, CalendarCheck, ArrowUpRight } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
 
 const APPLY_FORM_URL =
@@ -36,192 +36,186 @@ const AREA_LINKS = [
   { name: "Harrah", slug: "harrah" },
 ];
 
+const linkCls = "text-clay-soft hover:text-white transition-colors text-[0.95rem]";
+
 export function Footer() {
+  const digits = COMPANY.phone.replace(/[^\d+]/g, "");
   return (
-    <footer className="bg-navy-950 border-t border-white/10 pb-16 lg:pb-0">
-      {/* Emergency bar */}
-      <div className="bg-electric-500 py-3">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-navy-900 font-bold">
-            <Zap className="w-5 h-5" />
-            <span>Electrical Emergency? Text or Call Us</span>
-          </div>
-          <a
-            href={`tel:${COMPANY.phone}`}
-            className="bg-navy-900 text-electric-500 font-bold px-6 py-1.5 rounded-full text-sm hover:bg-navy-800 transition-colors"
-          >
-            Call Now: {COMPANY.phone}
-          </a>
-        </div>
-      </div>
-
-      {/* Careers bar */}
-      <div className="bg-navy-900 border-b border-white/10 py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-3 text-center sm:text-left">
-            <Users className="w-5 h-5 text-electric-500 flex-shrink-0 hidden sm:block" />
-            <div>
-              <div className="text-white font-bold">Thinking about joining our team?</div>
-              <div className="text-slate-400 text-sm">We&apos;re always glad to hear from people who take pride in good work.</div>
-            </div>
-          </div>
-          <a
-            href={APPLY_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center bg-electric-500/15 hover:bg-electric-500/25 border border-electric-500/50 hover:border-electric-500 text-electric-400 hover:text-electric-300 font-bold px-6 py-2 rounded-full text-sm transition-all whitespace-nowrap"
-          >
-            Apply Here
-          </a>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-white rounded-xl p-1 flex-shrink-0">
-                <Image src="/eb-logo-sm.png" alt="Early Birds Electric" width={200} height={217} className="w-full h-full object-contain" />
-              </div>
-              <div className="leading-none">
-                <div className="font-black text-lg text-white">EARLY BIRDS</div>{" "}
-                <div className="font-black text-lg text-electric-500 -mt-0.5">ELECTRIC</div>
-              </div>
-            </Link>
-            <p className="text-slate-400 text-sm leading-relaxed mb-4">
-              Licensed Oklahoma electricians serving the OKC metro since 2013. We show up on time, do it right, and treat your home like our own.
+    <footer className="pb-16 lg:pb-0">
+      {/* Evening: the last of the sky before the ground */}
+      <div className="sky-evening relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-40 left-[8%] h-80 w-80 rounded-full sun-disc opacity-70"
+          style={{ ["--sun-core" as string]: "#FFC170", ["--sun-edge" as string]: "#F0793F" }}
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-end">
+          <div>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-ink leading-[0.98]">
+              Done for the day.
+              <br />
+              Up early tomorrow.
+            </h2>
+            <p className="mt-5 text-lg text-ink-2 max-w-xl">
+              Book tonight and we&apos;ll confirm your time in the morning. Electrical emergency? Text or call us, weekends included.
             </p>
-            {/* Trust badges */}
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2 text-xs text-slate-400">
-                <Shield className="w-4 h-4 text-electric-500 flex-shrink-0" />
-                <span>Licensed & Insured · {COMPANY.license}</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs text-slate-400">
-                <Award className="w-4 h-4 text-electric-500 flex-shrink-0" />
-                <span>BBB Rating: A+</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs text-slate-400">
-                <Star className="w-4 h-4 text-electric-500 flex-shrink-0 fill-electric-500" />
-                <span>5.0 Stars on Google · 100% Recommend on Facebook</span>
-              </div>
-            </div>
-            <a
-              href={COMPANY.social.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-sm"
+          </div>
+          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-self-end">
+            <Link
+              href="/book"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-lime px-7 py-4 text-lg font-extrabold text-ink shadow-[0_12px_28px_-12px_rgba(59,112,18,0.8)] hover:bg-lime-hover transition-colors"
             >
-              <ExternalLink className="w-4 h-4" />
-              Follow on Facebook
+              <CalendarCheck className="w-5 h-5" aria-hidden="true" />
+              Book Online
+            </Link>
+            <a
+              href={`sms:${digits}`}
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/80 border border-ink/10 px-7 py-4 text-lg font-bold text-ink hover:bg-white transition-colors"
+            >
+              <MessageSquare className="w-5 h-5 text-lime-700" aria-hidden="true" />
+              Text <span className="tabular">{COMPANY.phone}</span>
             </a>
           </div>
-
-          {/* Services */}
-          <div>
-            <h3 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Services</h3>
-            <ul className="space-y-2">
-              {SERVICES_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-slate-400 hover:text-electric-400 text-sm transition-colors flex items-center gap-1.5"
-                  >
-                    <span className="text-electric-500">›</span>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <h3 className="font-bold text-white mt-8 mb-4 text-sm uppercase tracking-wider">Help &amp; Guides</h3>
-            <ul className="space-y-2">
-              {GUIDE_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-slate-400 hover:text-electric-400 text-sm transition-colors flex items-center gap-1.5"
-                  >
-                    <span className="text-electric-500">›</span>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Service Areas */}
-          <div>
-            <h3 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Service Areas</h3>
-            <ul className="space-y-2">
-              {AREA_LINKS.map((area) => (
-                <li key={area.slug}>
-                  <Link
-                    href={`/service-areas/${area.slug}`}
-                    className="text-slate-400 hover:text-electric-400 text-sm transition-colors flex items-center gap-1.5"
-                  >
-                    <span className="text-electric-500">›</span>
-                    {area.name}, OK
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Contact Us</h3>
-            <ul className="space-y-4">
-              <li>
-                <a href={`tel:${COMPANY.phone}`} className="flex items-start gap-3 group">
-                  <Phone className="w-4 h-4 text-electric-500 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <div className="text-sm text-slate-400 mb-0.5">Phone</div>
-                    <div className="text-white font-semibold group-hover:text-electric-400 transition-colors">
-                      {COMPANY.phone}
-                    </div>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${COMPANY.email}`} className="flex items-start gap-3 group">
-                  <Mail className="w-4 h-4 text-electric-500 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <div className="text-sm text-slate-400 mb-0.5">Email</div>
-                    <div className="text-white text-sm group-hover:text-electric-400 transition-colors break-all">
-                      {COMPANY.email}
-                    </div>
-                  </div>
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-electric-500 mt-0.5 flex-shrink-0" />
-                <div>
-                  <div className="text-sm text-slate-400 mb-0.5">Location</div>
-                  <div className="text-white text-sm">{COMPANY.address.full}</div>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <Clock className="w-4 h-4 text-electric-500 mt-0.5 flex-shrink-0" />
-                <div>
-                  <div className="text-sm text-slate-400 mb-0.5">Hours</div>
-                  <div className="text-white text-sm">{COMPANY.hours.weekdays}</div>
-                  <div className="text-white text-sm">{COMPANY.hours.weekends}</div>
-                  <div className="text-electric-400 text-sm font-medium">{COMPANY.hours.emergency}</div>
-                </div>
-              </li>
-            </ul>
-          </div>
         </div>
+      </div>
 
-        {/* Bottom bar */}
-        <div className="electric-divider my-10" />
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-          <p>© {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link href="/contact" className="hover:text-electric-400 transition-colors whitespace-nowrap">Contact</Link>
-            <Link href="/quote" className="hover:text-electric-400 transition-colors whitespace-nowrap">Virtual Estimate</Link>
-            <span className="whitespace-nowrap">{COMPANY.license}</span>
+      {/* The ground */}
+      <div className="red-dirt text-clay-soft">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-x-10 gap-y-12">
+            <div>
+              <Link href="/" className="inline-flex items-center gap-3 rounded-xl" aria-label="Early Birds Electric home">
+                <span className="rounded-2xl bg-white p-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.5)]">
+                  <Image src="/eb-logo-sm.png" alt="" width={200} height={217} className="h-14 w-auto" />
+                </span>
+                <span className="flex flex-col leading-[0.95]">
+                  <span className="font-display text-lg text-white">Early Birds</span>
+                  <span className="font-display text-lg text-lime-hover">Electric</span>
+                </span>
+              </Link>
+              <p className="mt-5 text-[0.95rem] leading-relaxed text-clay-soft max-w-sm">
+                Licensed Oklahoma electricians serving the OKC metro since {COMPANY.founded}. We show up on time, do it right, and treat your home like our own.
+              </p>
+              <dl className="mt-6 grid grid-cols-3 gap-3 max-w-sm tabular">
+                <div className="rounded-xl bg-white/8 px-3 py-2.5">
+                  <dt className="text-[0.72rem] font-semibold text-clay-soft">Google</dt>
+                  <dd className="text-lg font-extrabold text-white">{COMPANY.rating} ★</dd>
+                </div>
+                <div className="rounded-xl bg-white/8 px-3 py-2.5">
+                  <dt className="text-[0.72rem] font-semibold text-clay-soft">BBB</dt>
+                  <dd className="text-lg font-extrabold text-white">{COMPANY.bbbRating}</dd>
+                </div>
+                <div className="rounded-xl bg-white/8 px-3 py-2.5">
+                  <dt className="text-[0.72rem] font-semibold text-clay-soft">Since</dt>
+                  <dd className="text-lg font-extrabold text-white">{COMPANY.founded}</dd>
+                </div>
+              </dl>
+              <a
+                href={COMPANY.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-1.5 text-[0.95rem] font-semibold text-white hover:underline"
+              >
+                Follow on Facebook <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div>
+              <h3 className="font-wide font-extrabold text-white mb-4">Services</h3>
+              <ul className="space-y-2.5">
+                {SERVICES_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={linkCls}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="font-wide font-extrabold text-white mt-9 mb-4">Help &amp; Guides</h3>
+              <ul className="space-y-2.5">
+                {GUIDE_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={linkCls}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-wide font-extrabold text-white mb-4">Service Areas</h3>
+              <ul className="space-y-2.5">
+                {AREA_LINKS.map((area) => (
+                  <li key={area.slug}>
+                    <Link href={`/service-areas/${area.slug}`} className={linkCls}>{area.name}, OK</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-wide font-extrabold text-white mb-4">Contact</h3>
+              <ul className="space-y-4 text-[0.95rem]">
+                <li>
+                  <a href={`tel:${digits}`} className="flex items-start gap-3 group">
+                    <Phone className="w-4 h-4 mt-1 flex-shrink-0 text-sun" aria-hidden="true" />
+                    <span className="tabular text-lg font-extrabold text-white group-hover:underline">{COMPANY.phone}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${COMPANY.email}`} className="flex items-start gap-3 group">
+                    <Mail className="w-4 h-4 mt-1 flex-shrink-0 text-sun" aria-hidden="true" />
+                    <span className="break-all text-white group-hover:underline">{COMPANY.email}</span>
+                  </a>
+                </li>
+                <li className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 mt-1 flex-shrink-0 text-sun" aria-hidden="true" />
+                  <span className="text-white">{COMPANY.address.full}</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Clock className="w-4 h-4 mt-1 flex-shrink-0 text-sun" aria-hidden="true" />
+                  <span className="text-white">
+                    {COMPANY.hours.weekdays}
+                    <br />
+                    {COMPANY.hours.weekends}
+                    <br />
+                    <span className="font-bold text-[#FFE3A3]">{COMPANY.hours.emergency}</span>
+                  </span>
+                </li>
+              </ul>
+              <div className="mt-7 rounded-2xl bg-clay-dark/60 p-4">
+                <p className="font-bold text-white">Thinking about joining our team?</p>
+                <p className="mt-1 text-sm text-clay-soft">We&apos;re always glad to hear from people who take pride in good work.</p>
+                <a
+                  href={APPLY_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-clay-dark hover:bg-clay-soft transition-colors"
+                >
+                  Apply Here <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Signed at the foot */}
+          <div className="mt-14 pt-8 border-t border-white/15 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <Image
+                src="/owner-headshot.png"
+                alt="Chris Pinnick"
+                width={56}
+                height={56}
+                className="h-14 w-14 rounded-full object-cover ring-2 ring-white/30"
+              />
+              <p className="text-[0.95rem] leading-snug">
+                <span className="block font-display text-lg text-white">Chris Pinnick</span>
+                <span className="text-clay-soft">Founder &amp; owner · in electrical work since 2002 · Choctaw, OK</span>
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-clay-soft">
+              <span>© {new Date().getFullYear()} {COMPANY.legalName}</span>
+              <span className="tabular">{COMPANY.license}</span>
+              <Link href="/contact" className="hover:text-white">Contact</Link>
+              <Link href="/quote" className="hover:text-white">Virtual Estimate</Link>
+            </div>
           </div>
         </div>
       </div>

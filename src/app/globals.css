@@ -1,7 +1,39 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Lime green truck palette */
+  /* ── First Light: Oklahoma morning sky over red dirt ─────────────────── */
+  /* Ink: night-navy, never black */
+  --color-ink: #0F2240;
+  --color-ink-2: #33476A;
+  --color-ink-3: #52668A;
+
+  /* Sky: from paper-white morning to clear blue (the bird's blue) */
+  --color-paper: #F4F8FC;
+  --color-sky-50: #EEF5FC;
+  --color-sky-100: #E2EEFA;
+  --color-sky-200: #C9DEF3;
+  --color-sky-300: #A6CBEE;
+  --color-sky-400: #6FAEE6;
+  --color-sky-500: #3D8BD6;
+  --color-sky-600: #2A6CAE;
+
+  /* Sun: low gold, the bird's beak */
+  --color-sun: #FFC94F;
+  --color-sun-soft: #FFE5A8;
+  --color-peach: #FFC6A0;
+
+  /* Red dirt */
+  --color-clay: #9C3D24;
+  --color-clay-dark: #74291A;
+  --color-clay-soft: #FBE3D6;
+
+  /* Truck lime (actions) and its readable deep shade for text */
+  --color-lime: #78C829;
+  --color-lime-hover: #8BD63E;
+  --color-lime-soft: #E4F4CF;
+  --color-lime-700: #3B7012;
+
+  /* Legacy dark palette, still used by the private owner dashboard */
   --color-navy-950: #030303;
   --color-navy-900: #080808;
   --color-navy-800: #111111;
@@ -17,10 +49,6 @@
   --color-grey-600: #333333;
   --color-grey-500: #444444;
 
-  --color-amber-400: #95D44A;
-  --color-amber-500: #78C829;
-  --color-orange-500: #78C829;
-
   --color-slate-50:  #f9fafb;
   --color-slate-100: #f3f4f6;
   --color-slate-200: #e5e7eb;
@@ -34,35 +62,16 @@
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, -apple-system, sans-serif;
+
+  --shadow-day: 0 1px 2px rgba(15, 34, 64, 0.06), 0 12px 32px -12px rgba(15, 34, 64, 0.18);
+  --shadow-lift: 0 2px 4px rgba(15, 34, 64, 0.08), 0 24px 48px -16px rgba(15, 34, 64, 0.28);
+  --shadow-sun: 0 18px 60px -10px rgba(255, 170, 40, 0.55);
 }
 
 :root {
-  --background: #080808;
-  --foreground: #f9fafb;
-}
-
-@keyframes glow {
-  from { box-shadow: 0 0 20px rgba(120,200,41,0.3), 0 0 40px rgba(120,200,41,0.1); }
-  to   { box-shadow: 0 0 50px rgba(120,200,41,0.6), 0 0 100px rgba(120,200,41,0.2); }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-20px); }
-}
-@keyframes slideInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes flicker {
-  0%,94%,100% { opacity: 1; }
-  95%          { opacity: 0.7; }
-  97%          { opacity: 1; }
-  98%          { opacity: 0.5; }
-}
-@keyframes scanline {
-  from { transform: translateY(-100%); }
-  to   { transform: translateY(100vh); }
+  --background: #F4F8FC;
+  --foreground: #0F2240;
 }
 
 @layer base {
@@ -74,60 +83,139 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    font-variant-numeric: lining-nums;
   }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: #FFE5A8; color: #0F2240; }
+  input, textarea, select { caret-color: #3B7012; accent-color: #78C829; }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 0.08em; }
 }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #080808; }
-::-webkit-scrollbar-thumb { background: #78C829; border-radius: 3px; }
+/* Wide display voice: Archivo stretched to its expanded width */
+.font-display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variation-settings: "wdth" 118;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.font-wide { font-variation-settings: "wdth" 112; }
+.tabular { font-variant-numeric: tabular-nums lining-nums; }
 
-/* Subtle grid */
+/* Browser surfaces */
+html { scrollbar-color: #A6CBEE #EEF5FC; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #EEF5FC; }
+::-webkit-scrollbar-thumb { background: #A6CBEE; border-radius: 10px; border: 2px solid #EEF5FC; }
+::-webkit-scrollbar-thumb:hover { background: #6FAEE6; }
+
+*:focus-visible {
+  outline: 3px solid #3D8BD6;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── The sky ────────────────────────────────────────────────────────────── */
+/* One continuous sky down the page: morning at the top, evening by the footer. */
+.sky-morning {
+  background:
+    radial-gradient(120% 70% at 85% 0%, rgba(255, 214, 140, 0.55) 0%, rgba(255, 214, 140, 0) 55%),
+    linear-gradient(180deg, #CFE4F7 0%, #E4F0FB 45%, #F4F8FC 100%);
+}
+/* Home page: one sky from morning blue to late-afternoon gold, meeting the footer's dusk. */
+.day-sky {
+  background: linear-gradient(180deg, #DCEBF8 0%, #EEF5FC 14%, #F2F7FC 38%, #EAF3FC 60%, #F8F2E6 84%, #FFF1DC 100%);
+}
+.sky-noon { background: linear-gradient(180deg, #F4F8FC 0%, #EAF3FC 100%); }
+.sky-afternoon { background: linear-gradient(180deg, #EAF3FC 0%, #FFF4E0 100%); }
+.sky-evening {
+  background:
+    radial-gradient(90% 80% at 20% 100%, rgba(255, 170, 110, 0.5) 0%, rgba(255, 170, 110, 0) 60%),
+    linear-gradient(180deg, #FFF1DC 0%, #FFD9BE 100%);
+}
+
+/* The hero sky follows the visitor's clock (Oklahoma time). */
+.hero-sky {
+  --sky-top: #BFDCF5;
+  --sky-mid: #DCEBF9;
+  --sky-low: #FFF0D2;
+  --sun-core: #FFE08A;
+  --sun-edge: #FFB938;
+  background:
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-low) 100%);
+  transition: --sky-top 1.2s ease, --sky-mid 1.2s ease, --sky-low 1.2s ease;
+}
+.hero-sky[data-sky="dawn"] {
+  --sky-top: #C9D7F0;
+  --sky-mid: #F3DCD3;
+  --sky-low: #FFD7A8;
+  --sun-core: #FFD27A;
+  --sun-edge: #FF9E4A;
+}
+.hero-sky[data-sky="day"] {
+  --sky-top: #A9D2F4;
+  --sky-mid: #D6E9F9;
+  --sky-low: #FFF2D6;
+}
+.hero-sky[data-sky="dusk"] {
+  --sky-top: #8FA9D6;
+  --sky-mid: #E9C7C2;
+  --sky-low: #FFC796;
+  --sun-core: #FFC170;
+  --sun-edge: #F0793F;
+}
+.hero-sky[data-sky="night"] {
+  --sky-top: #1C2F57;
+  --sky-mid: #3A4F7E;
+  --sky-low: #8C7FA0;
+  --sun-core: #F4F1E6;
+  --sun-edge: #C9CDE0;
+}
+@property --sky-top { syntax: "<color>"; inherits: true; initial-value: #BFDCF5; }
+@property --sky-mid { syntax: "<color>"; inherits: true; initial-value: #DCEBF9; }
+@property --sky-low { syntax: "<color>"; inherits: true; initial-value: #FFF0D2; }
+
+.sun-disc {
+  background: radial-gradient(circle at 50% 45%, var(--sun-core) 0%, var(--sun-core) 52%, var(--sun-edge) 100%);
+  box-shadow: 0 30px 90px -20px color-mix(in srgb, var(--sun-edge) 70%, transparent);
+}
+
+/* Red-dirt ground: soil with a faint furrow grain */
+.red-dirt {
+  background-color: #9C3D24;
+  background-image:
+    repeating-linear-gradient(176deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #A8452A 0%, #8E361F 100%);
+}
+
+/* Horizon rule: the line where sky meets ground */
+.horizon-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(15, 34, 64, 0.22) 12%, rgba(15, 34, 64, 0.22) 88%, transparent);
+}
+
+/* ── Motion: one sunrise on load ───────────────────────────────────────── */
+@keyframes sunrise {
+  from { transform: translateY(38%) scale(0.92); opacity: 0.4; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes sky-warm {
+  from { filter: saturate(0.7) brightness(0.94); }
+  to   { filter: saturate(1) brightness(1); }
+}
+.animate-sunrise { animation: sunrise 1.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-sky-warm { animation: sky-warm 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sunrise, .animate-sky-warm { animation: none; }
+  .hero-sky { transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Legacy helpers kept for the owner dashboard */
 .electric-grid {
   background-image:
     linear-gradient(rgba(120,200,41,0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(120,200,41,0.04) 1px, transparent 1px);
   background-size: 60px 60px;
-}
-
-/* Neon glow text */
-.glow-text {
-  text-shadow: 0 0 18px rgba(120,200,41,0.25);
-}
-
-/* Gradient text — lime green */
-.gradient-text {
-  background: linear-gradient(135deg, #78C829 0%, #95D44A 50%, #BDED72 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Card hover glow */
-.card-glow:hover {
-  box-shadow: 0 0 30px rgba(120,200,41,0.12), 0 24px 60px rgba(0,0,0,0.7);
-}
-
-/* Divider */
-.electric-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #78C829, #95D44A, transparent);
-}
-
-/* Neon border */
-.neon-border {
-  border: 1px solid rgba(120,200,41,0.3);
-  box-shadow: 0 0 15px rgba(120,200,41,0.08), inset 0 0 15px rgba(120,200,41,0.02);
-}
-
-/* Image overlay */
-.img-overlay::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(8,8,8,0.2) 0%, rgba(8,8,8,0.8) 100%);
-}
-
-*:focus-visible {
-  outline: 2px solid #78C829;
-  outline-offset: 2px;
 }

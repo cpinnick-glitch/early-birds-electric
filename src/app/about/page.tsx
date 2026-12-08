@@ -38,20 +38,15 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-24 pb-20 bg-gradient-to-b from-navy-950 to-navy-900 overflow-hidden electric-grid">
-        <div className="absolute -right-40 top-20 w-96 h-96 bg-electric-500/5 rounded-full blur-[100px]" />
+      <section className="relative pt-24 pb-20 sky-morning overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-4">
-              <div className="w-8 h-px bg-electric-500" />
-              Our Story
-            </div>
-            <h1 className="text-5xl lg:text-6xl font-black text-white mb-6 leading-tight">
+            <h1 className="text-5xl lg:text-6xl font-display text-ink mb-6 leading-tight">
               Oklahoma Electricians
               <br />
-              <span className="gradient-text">You Can Trust</span>
+              <span className="text-lime-700">You Can Trust</span>
             </h1>
-            <p className="text-slate-300 text-xl leading-relaxed">
+            <p className="text-ink-2 text-xl leading-relaxed">
               Founded in Choctaw, built on hard work. Early Birds Electric has been keeping
               Oklahoma homes and businesses safe and powered since 2013.
             </p>
@@ -60,7 +55,7 @@ export default function AboutPage() {
       </section>
 
       {/* Meet the owner */}
-      <section className="py-16 bg-navy-900 border-b border-white/5">
+      <section className="py-16 bg-paper border-b border-ink/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid sm:grid-cols-[auto,1fr] gap-10 lg:gap-16 items-center">
             <div className="flex flex-col items-center sm:items-start">
@@ -70,28 +65,24 @@ export default function AboutPage() {
                   alt="Chris Pinnick, licensed electrician and founder of Early Birds Electric"
                   width={208}
                   height={208}
-                  className="w-52 h-52 rounded-2xl object-cover border-4 border-electric-500/30 shadow-xl shadow-black/60"
+                  className="w-52 h-52 rounded-2xl object-cover border-4 border-lime-700/30 shadow-xl shadow-ink/15"
                 />
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-electric-500 text-black text-xs font-black px-4 py-1.5 rounded-full whitespace-nowrap">
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-lime text-ink text-xs font-extrabold px-4 py-1.5 rounded-full whitespace-nowrap">
                   Founder & Owner
                 </div>
               </div>
               <div className="mt-8 text-center sm:text-left">
-                <div className="font-black text-white text-xl">Chris Pinnick</div>
-                <div className="text-slate-400 text-sm">Licensed Electrical Contractor</div>
+                <div className="font-extrabold text-ink text-xl">Chris Pinnick</div>
+                <div className="text-ink-2 text-sm">Licensed Electrical Contractor</div>
               </div>
             </div>
             <div>
-              <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-4">
-                <div className="w-8 h-px bg-electric-500" />
-                Meet the Owner
-              </div>
-              <h2 className="text-3xl lg:text-4xl font-black text-white mb-5 leading-tight">
+              <h2 className="text-3xl lg:text-4xl font-display text-ink mb-5 leading-tight">
                 Built on Hard Work
                 <br />
-                <span className="gradient-text">& Honest Service</span>
+                <span className="text-lime-700">& Honest Service</span>
               </h2>
-              <div className="space-y-4 text-slate-300 leading-relaxed">
+              <div className="space-y-4 text-ink-2 leading-relaxed">
                 <p>
                   Chris Pinnick founded Early Birds Electric in 2013 with one simple goal: deliver honest, reliable electrical work that Oklahoma families and businesses can truly count on. A licensed electrical contractor with over a decade of hands-on experience, Chris personally ensures every job is done to code — and done right the first time.
                 </p>
@@ -105,18 +96,13 @@ export default function AboutPage() {
       </section>
 
       {/* Meet the crew */}
-      <section className="py-16 bg-navy-900 border-b border-white/5">
+      <section className="py-16 bg-paper border-b border-ink/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-4">
-              <div className="w-8 h-px bg-electric-500" />
-              Meet the Crew
-              <div className="w-8 h-px bg-electric-500" />
-            </div>
-            <h2 className="text-3xl lg:text-4xl font-black text-white leading-tight">
-              The Team Behind <span className="gradient-text">Early Birds</span>
+            <h2 className="text-3xl lg:text-4xl font-display text-ink leading-tight">
+              The Team Behind <span className="text-lime-700">Early Birds</span>
             </h2>
-            <p className="text-slate-400 text-lg mt-4 max-w-2xl mx-auto">
+            <p className="text-ink-2 text-lg mt-4 max-w-2xl mx-auto">
               Local electricians you&apos;ll actually see at your door: uniformed, licensed and insured, rolling up in the green trucks.
             </p>
           </div>
@@ -127,7 +113,7 @@ export default function AboutPage() {
               width={1920}
               height={1440}
               sizes="(max-width: 768px) 100vw, 600px"
-              className="w-full h-auto rounded-2xl border border-white/10"
+              className="w-full h-auto rounded-2xl border border-ink/10"
             />
             <Image
               src="/team/truck-side.jpg"
@@ -135,22 +121,22 @@ export default function AboutPage() {
               width={1200}
               height={900}
               sizes="(max-width: 768px) 100vw, 600px"
-              className="w-full h-auto rounded-2xl border border-white/10"
+              className="w-full h-auto rounded-2xl border border-ink/10"
             />
           </div>
         </div>
       </section>
 
       {/* Story section */}
-      <section className="py-20 bg-navy-900">
+      <section className="py-20 bg-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Text */}
             <div>
-              <h2 className="text-3xl lg:text-4xl font-black text-white mb-6">
+              <h2 className="text-3xl lg:text-4xl font-display text-ink mb-6">
                 Started Right, Built to Last
               </h2>
-              <div className="space-y-5 text-slate-300 leading-relaxed">
+              <div className="space-y-5 text-ink-2 leading-relaxed">
                 <p>
                   Early Birds Electric was founded in 2013 by Chris Pinnick with one simple
                   idea: do the job right and treat every customer the way you&apos;d want to be
@@ -173,14 +159,14 @@ export default function AboutPage() {
               <div className="mt-8 flex flex-col sm:flex-row gap-4">
                 <a
                   href={`tel:${COMPANY.phone}`}
-                  className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-bold px-6 py-3 rounded-xl transition-all"
+                  className="inline-flex items-center gap-3 bg-lime hover:bg-lime-hover text-ink font-bold px-6 py-3 rounded-xl transition-all"
                 >
                   <Phone className="w-4 h-4" />
                   {COMPANY.phone}
                 </a>
                 <Link
                   href="/quote"
-                  className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold px-6 py-3 rounded-xl transition-all"
+                  className="inline-flex items-center gap-3 bg-white hover:bg-sky-50 border border-ink/20 text-ink font-bold px-6 py-3 rounded-xl transition-all"
                 >
                   Virtual Estimate
                   <ArrowRight className="w-4 h-4" />
@@ -199,14 +185,14 @@ export default function AboutPage() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center gap-6 bg-navy-800/60 border border-white/10 rounded-xl p-5 hover:border-electric-500/30 transition-colors"
+                  className="flex items-center gap-6 bg-white border border-ink/10 rounded-xl p-5 hover:border-lime-700/30 transition-colors"
                 >
-                  <div className="w-16 h-16 bg-electric-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <span className="font-black text-electric-500 text-lg">{item.value}</span>
+                  <div className="w-16 h-16 bg-lime-soft rounded-xl flex items-center justify-center flex-shrink-0">
+                    <span className="font-extrabold text-lime-700 text-lg">{item.value}</span>
                   </div>
                   <div>
-                    <div className="font-bold text-white text-sm">{item.label}</div>
-                    <div className="text-slate-400 text-xs">{item.desc}</div>
+                    <div className="font-bold text-ink text-sm">{item.label}</div>
+                    <div className="text-ink-2 text-xs">{item.desc}</div>
                   </div>
                 </div>
               ))}
@@ -216,11 +202,11 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-20 bg-navy-950/80">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <h2 className="text-3xl lg:text-4xl font-black text-white mb-4">How We Work</h2>
-            <p className="text-slate-400 max-w-xl mx-auto">
+            <h2 className="text-3xl lg:text-4xl font-display text-ink mb-4">How We Work</h2>
+            <p className="text-ink-2 max-w-xl mx-auto">
               These aren&apos;t just values on a wall. They&apos;re the way every Early Birds electrician
               shows up to every single job.
             </p>
@@ -229,13 +215,13 @@ export default function AboutPage() {
             {VALUES.map((v) => (
               <div
                 key={v.title}
-                className="bg-navy-800/60 border border-white/10 rounded-2xl p-6 hover:border-electric-500/30 transition-colors"
+                className="bg-white border border-ink/10 rounded-2xl p-6 hover:border-lime-700/30 transition-colors"
               >
-                <div className="w-12 h-12 bg-electric-500/15 rounded-xl flex items-center justify-center mb-5">
-                  <v.icon className="w-6 h-6 text-electric-500" />
+                <div className="w-12 h-12 bg-lime-soft rounded-xl flex items-center justify-center mb-5">
+                  <v.icon className="w-6 h-6 text-lime-700" />
                 </div>
-                <h3 className="font-bold text-white mb-3">{v.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{v.desc}</p>
+                <h3 className="font-bold text-ink mb-3">{v.title}</h3>
+                <p className="text-ink-2 text-sm leading-relaxed">{v.desc}</p>
               </div>
             ))}
           </div>
@@ -243,14 +229,14 @@ export default function AboutPage() {
       </section>
 
       {/* Licensing section */}
-      <section className="py-20 bg-navy-900">
+      <section className="py-20 bg-paper">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="bg-electric-500/5 border border-electric-500/20 rounded-2xl p-10">
-            <Zap className="w-12 h-12 text-electric-500 mx-auto mb-6" />
-            <h2 className="text-3xl font-black text-white mb-4">
+          <div className="bg-lime-soft/60 border border-lime-700/25 rounded-2xl p-10">
+            <Zap className="w-12 h-12 text-lime-700 mx-auto mb-6" />
+            <h2 className="text-3xl font-extrabold text-ink mb-4">
               Licensed, Insured & Oklahoma Proud
             </h2>
-            <p className="text-slate-300 leading-relaxed mb-6">
+            <p className="text-ink-2 leading-relaxed mb-6">
               Every Early Birds electrician is a licensed professional who has passed the
               Oklahoma Construction Industries Board exam and carries all required certifications.
               We maintain full general liability insurance so you&apos;re protected on every job.
@@ -265,7 +251,7 @@ export default function AboutPage() {
               ].map((badge) => (
                 <span
                   key={badge}
-                  className="bg-electric-500/10 border border-electric-500/30 text-electric-400 text-sm font-medium px-4 py-1.5 rounded-full"
+                  className="bg-lime-soft border border-lime-700/30 text-lime-700 text-sm font-medium px-4 py-1.5 rounded-full"
                 >
                   {badge}
                 </span>
@@ -273,7 +259,7 @@ export default function AboutPage() {
             </div>
             <a
               href={`tel:${COMPANY.phone}`}
-              className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-navy-900 font-black px-8 py-4 rounded-2xl transition-all hover:shadow-lg hover:shadow-electric-500/15"
+              className="inline-flex items-center gap-3 bg-lime hover:bg-lime-hover text-ink font-extrabold px-8 py-4 rounded-2xl transition-all hover:shadow-lg hover:shadow-lift"
             >
               <Phone className="w-5 h-5" />
               Call Us Today

@@ -34,33 +34,33 @@ export default function GuidesIndex() {
           itemListElement: GUIDES.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/guides/${g.slug}`, name: g.title })),
         }}
       />
-      <section className="pt-24 pb-12 bg-gradient-to-b from-navy-950 to-navy-900 electric-grid">
+      <section className="pt-24 pb-12 sky-morning">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-1.5 text-sm text-slate-500 mb-6">
-            <Link href="/" className="hover:text-electric-400">Home</Link>
+          <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-1.5 text-sm text-ink-3 mb-6">
+            <Link href="/" className="hover:text-lime-700">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-slate-300">Help &amp; Guides</span>
+            <span className="text-ink-2">Help &amp; Guides</span>
           </nav>
-          <h1 className="text-4xl sm:text-5xl font-black text-white mb-5">Electrical Help &amp; Guides</h1>
-          <p className="text-slate-300 text-lg max-w-2xl mx-auto">
+          <h1 className="text-4xl sm:text-5xl font-display text-ink mb-5">Electrical Help &amp; Guides</h1>
+          <p className="text-ink-2 text-lg max-w-2xl mx-auto">
             Straight answers from licensed Oklahoma electricians: what&apos;s causing the problem, what you can safely check yourself, and when to call.
           </p>
         </div>
       </section>
-      <section className="py-12 bg-navy-900">
+      <section className="py-12 bg-paper">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {groups.map((grp) => (
             <div key={grp.title}>
-              <h2 className="text-2xl font-black text-white mb-5">{grp.title}</h2>
+              <h2 className="text-2xl font-extrabold text-ink mb-5">{grp.title}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {grp.slugs.map((s) => {
                   const g = bySlug.get(s);
                   if (!g) return null;
                   return (
-                    <Link key={g.slug} href={`/guides/${g.slug}`} className="group block bg-navy-800/60 border border-white/10 hover:border-electric-500/40 rounded-2xl p-6 transition-colors">
-                      <h3 className="text-lg font-black text-white mb-2 group-hover:text-electric-400">{g.title}</h3>
-                      <p className="text-sm text-slate-400 leading-relaxed mb-3">{g.intro[0]}</p>
-                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-electric-400">
+                    <Link key={g.slug} href={`/guides/${g.slug}`} className="group block bg-white border border-ink/10 hover:border-lime-700/40 rounded-2xl p-6 transition-colors">
+                      <h3 className="text-lg font-extrabold text-ink mb-2 group-hover:text-lime-700">{g.title}</h3>
+                      <p className="text-sm text-ink-2 leading-relaxed mb-3">{g.intro[0]}</p>
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-lime-700">
                         Read guide <ArrowRight className="w-4 h-4" />
                       </span>
                     </Link>
@@ -71,11 +71,11 @@ export default function GuidesIndex() {
           ))}
         </div>
       </section>
-      <section className="py-14 bg-navy-950 text-center">
+      <section className="py-14 bg-paper text-center">
         <div className="max-w-2xl mx-auto px-4">
-          <h2 className="text-3xl font-black text-white mb-4">Rather Have Us Take a Look?</h2>
-          <p className="text-slate-400 mb-8">Text or call Early Birds Electric anywhere in the Oklahoma City metro for an honest answer and an upfront price.</p>
-          <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-xl px-10 py-5 rounded-2xl transition-all">
+          <h2 className="text-3xl font-extrabold text-ink mb-4">Rather Have Us Take a Look?</h2>
+          <p className="text-ink-2 mb-8">Text or call Early Birds Electric anywhere in the Oklahoma City metro for an honest answer and an upfront price.</p>
+          <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center gap-3 bg-lime hover:bg-lime-hover text-ink font-extrabold text-xl px-10 py-5 rounded-2xl transition-all">
             <Phone className="w-6 h-6" />
             {COMPANY.phone}
           </a>

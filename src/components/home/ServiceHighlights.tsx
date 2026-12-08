@@ -1,239 +1,189 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import {
-  Home, Building2, Cpu, Wrench, Zap, Car,
-  Lightbulb, Search, Cable, AlertTriangle, ArrowRight, HardHat, ShieldCheck, Fuel,
-} from "lucide-react";
-
-const ICON_MAP: Record<string, React.ElementType> = {
-  Home, Building2, Cpu, Wrench, Zap, Car, Lightbulb, Search, Cable, AlertTriangle, HardHat, ShieldCheck, Fuel,
-};
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 type FeaturedService = {
-  icon: string;
   title: string;
   desc: string;
   href: string;
-  image?: string; // real job photo; cards without one show a branded icon panel instead
-  accent: boolean;
-  fullWidth: boolean;
+  image: string;
+  alt: string;
+  remote?: boolean;
 };
 
 const FEATURED_SERVICES: FeaturedService[] = [
   {
-    icon: "ShieldCheck",
-    title: "Whole-Home Surge Protection",
-    desc: "One surge protector at your panel guards your HVAC, appliances and electronics from storm and outage surges.",
-    href: "/services/surge-protection",
-    accent: false,
-    fullWidth: false,
-  },
-  {
-    icon: "Fuel",
-    title: "Generator Tune-Ups",
-    desc: "Make sure your standby generator actually starts this winter. Service and repairs for most brands.",
-    href: "/services/generator-maintenance",
-    accent: false,
-    fullWidth: false,
-  },
-  {
-    icon: "Cpu",
     title: "Panel Upgrades",
     desc: "200-amp service upgrades and replacements for outdated panels.",
     href: "/services/panel-upgrades",
     image: "/jobs/panel-upgrade-labeled.jpg",
-    accent: false,
-    fullWidth: false,
+    alt: "A new electrical panel installed and labeled by Early Birds Electric",
   },
   {
-    icon: "AlertTriangle",
-    title: "Emergency Service",
-    desc: "Lost power, a sparking outlet, or a breaker that won't reset? Text or call us, weekends included.",
-    href: "/services/emergency-electrician",
-    image: "https://images.unsplash.com/photo-1607631697491-61972eecf928?w=600&q=80&auto=format&fit=crop",
-    accent: true,
-    fullWidth: false,
+    title: "Whole-Home Surge Protection",
+    desc: "One surge protector at your panel guards your HVAC, appliances and electronics from storm and outage surges.",
+    href: "/services/surge-protection",
+    image: "/jobs/commercial-panels.jpg",
+    alt: "Electrical panels wired by Early Birds Electric",
   },
   {
-    icon: "Cable",
-    title: "Home Rewiring",
-    desc: "Full rewires for older homes. Knob-and-tube, aluminum wiring replaced safely.",
-    href: "/services/home-rewiring",
-    image: "/jobs/home-rewiring-box.jpg",
-    accent: false,
-    fullWidth: false,
+    title: "Generator Tune-Ups",
+    desc: "Make sure your standby generator actually starts this winter. Service and repairs for most brands.",
+    href: "/services/generator-maintenance",
+    image: "/jobs/generator-install.jpg",
+    alt: "A standby generator installed by Early Birds Electric",
   },
   {
-    icon: "Car",
-    title: "EV Charger Install",
-    desc: "Level 2 EV charging stations wired and permitted. Charge your car overnight at home.",
-    href: "/services/ev-charger-installation",
-    image: "https://images.unsplash.com/photo-1672149165274-5991710f3881?w=600&q=80&auto=format&fit=crop",
-    accent: false,
-    fullWidth: false,
-  },
-  {
-    icon: "Zap",
     title: "Generator Hookup",
     desc: "We install and wire standby generators for the outages Oklahoma storms bring.",
     href: "/services/generator-installation",
     image: "/jobs/generator-install.jpg",
-    accent: false,
-    fullWidth: false,
+    alt: "A standby generator installed by Early Birds Electric",
   },
   {
-    icon: "HardHat",
+    title: "Emergency Service",
+    desc: "Lost power, a sparking outlet, or a breaker that won't reset? Text or call us, weekends included.",
+    href: "/services/emergency-electrician",
+    image: "https://images.unsplash.com/photo-1607631697491-61972eecf928?w=900&q=75&auto=format&fit=crop",
+    alt: "An electrician checking wiring with a tester",
+    remote: true,
+  },
+  {
+    title: "Home Rewiring",
+    desc: "Full rewires for older homes. Knob-and-tube and aluminum wiring replaced safely.",
+    href: "/services/home-rewiring",
+    image: "/jobs/home-rewiring-box.jpg",
+    alt: "New wiring in a home being rewired by Early Birds Electric",
+  },
+  {
+    title: "EV Charger Install",
+    desc: "Level 2 EV charging stations wired and permitted. Charge your car overnight at home.",
+    href: "/services/ev-charger-installation",
+    image: "https://images.unsplash.com/photo-1672149165274-5991710f3881?w=900&q=75&auto=format&fit=crop",
+    alt: "An electric car plugged into a home charger",
+    remote: true,
+  },
+  {
     title: "New Construction",
     desc: "Full electrical rough-in and finish work for new homes and additions. We coordinate with your builder start to finish.",
     href: "/services/new-construction-wiring",
     image: "/jobs/new-construction-rough-in.jpg",
-    accent: false,
-    fullWidth: false,
+    alt: "Electrical rough-in wiring in a new home under construction",
   },
   {
-    icon: "Building2",
     title: "Commercial Electrical",
     desc: "Office buildouts, retail spaces, warehouses, and restaurants across the OKC metro.",
     href: "/services/commercial-electrician",
     image: "/jobs/commercial-panels.jpg",
-    accent: false,
-    fullWidth: false,
+    alt: "Commercial electrical panels installed by Early Birds Electric",
   },
 ];
 
+function Photo({ s, className, sizes }: { s: FeaturedService; className?: string; sizes: string }) {
+  if (s.remote) {
+    // Remote stock photos aren't on the image optimizer's allow-list, so a plain img is intended here.
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={s.image} alt={s.alt} loading="lazy" decoding="async" className={cn("object-cover", className)} />;
+  }
+  return <Image src={s.image} alt={s.alt} fill sizes={sizes} className={cn("object-cover", className)} />;
+}
+
 export function ServiceHighlights() {
+  const [active, setActive] = useState(0);
+  const current = FEATURED_SERVICES[active];
+
   return (
-    <section className="w-full py-40 bg-navy-900 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-          <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-5">
-            <div className="w-8 h-px bg-electric-500" />
-            What We Do
-            <div className="w-8 h-px bg-electric-500" />
-          </div>
-          <h2 className="text-5xl lg:text-6xl font-black text-white mb-6">
-            Electrical Services
+    <section className="py-24 lg:py-32" aria-labelledby="services-title">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 lg:mb-16">
+          <h2 id="services-title" className="font-display text-4xl sm:text-5xl lg:text-6xl text-ink leading-[0.98]">
+            What we fix, install
+            <br className="hidden sm:block" /> and wire.
           </h2>
-          <p className="text-slate-400 text-xl max-w-2xl leading-relaxed mx-auto">
-            Residential and commercial electrical work, from one outlet to a full rewire.
+          <p className="text-lg text-ink-2 max-w-md">
+            Residential and commercial electrical work across the OKC metro, from one outlet to a full rewire.
           </p>
-        </motion.div>
-
-        {/* Service grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {FEATURED_SERVICES.map((service, i) => {
-            const Icon = ICON_MAP[service.icon] || Zap;
-            return (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className={service.fullWidth ? "sm:col-span-2 lg:col-span-3" : ""}
-              >
-                <Link
-                  href={service.href}
-                  className={`group block rounded-3xl border transition-all duration-300 card-glow h-full ${
-                    service.accent
-                      ? "border-electric-500/40 hover:border-electric-500"
-                      : "border-white/8 hover:border-electric-500/30"
-                  }`}
-                >
-                  {/* Photo */}
-                  <div className={`relative overflow-hidden rounded-t-3xl ${service.fullWidth ? "h-72 lg:h-80 rounded-3xl" : "h-52"}`}>
-                    {!service.image ? (
-                      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-navy-800 via-navy-900 to-black electric-grid">
-                        <Icon className="w-24 h-24 text-electric-500/80" aria-hidden="true" />
-                      </div>
-                    ) : service.image.startsWith("/") ? (
-                      <Image
-                        src={service.image}
-                        alt=""
-                        fill
-                        sizes={service.fullWidth ? "(max-width: 1280px) 100vw, 1216px" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"}
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    ) : (
-                      // Remote stock photos aren't on the image optimizer's allow-list, so a plain img is intended here.
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={service.image}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                    <div className={`absolute top-4 left-4 w-12 h-12 rounded-xl flex items-center justify-center ${
-                      service.accent ? "bg-electric-500" : "bg-black/60 backdrop-blur-sm border border-white/20"
-                    }`}>
-                      <Icon className={`w-6 h-6 ${service.accent ? "text-black" : "text-electric-500"}`} />
-                    </div>
-                    {service.accent && (
-                      <div className="absolute top-4 right-4 bg-electric-500 text-black text-xs font-black px-3 py-1 rounded-full">
-                        Text or Call
-                      </div>
-                    )}
-                    {service.fullWidth && (
-                      <div className="absolute bottom-6 left-8 right-8 lg:right-auto lg:max-w-xl">
-                        <h3 className="text-3xl lg:text-4xl font-black text-white mb-2 group-hover:text-electric-400 transition-colors">
-                          {service.title}
-                        </h3>
-                        <p className="text-slate-300 text-base leading-relaxed mb-4">{service.desc}</p>
-                        <div className="flex items-center gap-1 text-electric-500 font-bold">
-                          See Commercial Services
-                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Content — hidden for full-width (text is overlaid on photo) */}
-                  {!service.fullWidth && (
-                    <div className={`pl-12 pr-10 py-8 rounded-b-3xl ${service.accent ? "bg-electric-500/8" : "bg-navy-800/80"}`}>
-                      <h3 className="text-xl font-black text-white mb-3 group-hover:text-electric-400 transition-colors">
-                        {service.title}
-                      </h3>
-                      <p className="text-slate-400 text-sm leading-relaxed mb-5">{service.desc}</p>
-                      <div className="flex items-center gap-1 text-electric-500 text-sm font-bold">
-                        Learn More
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </div>
-                  )}
-                </Link>
-              </motion.div>
-            );
-          })}
         </div>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="text-center mt-16"
-        >
+        <div className="grid lg:grid-cols-[1fr_1.05fr] gap-10 lg:gap-14 items-start">
+          {/* The list: hovering or focusing a row shows its job photo */}
+          <ul className="border-t border-ink/12">
+            {FEATURED_SERVICES.map((s, i) => (
+              <li key={s.title} className="border-b border-ink/12">
+                <Link
+                  href={s.href}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  className={cn(
+                    "group grid grid-cols-[4.5rem_1fr_auto] sm:grid-cols-[1fr_auto] items-center gap-4 py-5 sm:py-6 pr-1 transition-colors rounded-lg",
+                    active === i ? "lg:text-ink" : "lg:text-ink-2"
+                  )}
+                >
+                  <span className="relative h-16 w-[4.5rem] overflow-hidden rounded-xl sm:hidden">
+                    <Photo s={s} sizes="72px" className="absolute inset-0 h-full w-full" />
+                  </span>
+                  <span>
+                    <span className="block font-display text-xl sm:text-2xl lg:text-[1.65rem] text-ink group-hover:text-lime-700 transition-colors">
+                      {s.title}
+                    </span>
+                    <span className="mt-1 block text-[0.95rem] leading-snug text-ink-2 max-w-md lg:hidden">{s.desc}</span>
+                  </span>
+                  <span
+                    className={cn(
+                      "flex h-10 w-10 items-center justify-center rounded-full transition-colors",
+                      active === i ? "lg:bg-lime lg:text-ink" : "",
+                      "bg-white text-ink group-hover:bg-lime"
+                    )}
+                    aria-hidden="true"
+                  >
+                    <ArrowRight className="w-5 h-5" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          {/* The photo panel (large screens) */}
+          <div className="hidden lg:block sticky top-28">
+            <div className="relative aspect-[4/3.4] overflow-hidden rounded-[2rem] bg-sky-100 shadow-[var(--shadow-lift)]">
+              {FEATURED_SERVICES.map((s, i) => (
+                <div
+                  key={s.title}
+                  className={cn(
+                    "absolute inset-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    i === active ? "opacity-100 scale-100" : "opacity-0 scale-[1.03]"
+                  )}
+                  aria-hidden={i !== active}
+                >
+                  <Photo s={s} sizes="600px" className="absolute inset-0 h-full w-full" />
+                </div>
+              ))}
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <div className="rounded-2xl bg-white/92 backdrop-blur-md p-5 shadow-[var(--shadow-day)]">
+                  <p className="font-display text-xl text-ink">{current.title}</p>
+                  <p className="mt-1 text-ink-2 leading-snug">{current.desc}</p>
+                  <Link href={current.href} className="mt-3 inline-flex items-center gap-1.5 font-bold text-lime-700 hover:underline" tabIndex={-1}>
+                    See {current.title.toLowerCase()} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 hover:border-electric-500/50 text-white font-bold px-10 py-5 rounded-2xl transition-all duration-200 text-lg"
+            className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-6 py-3.5 font-bold text-ink hover:border-ink/35 transition-colors"
           >
-            View All Services
-            <ArrowRight className="w-5 h-5" />
+            See all 13 services
+            <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

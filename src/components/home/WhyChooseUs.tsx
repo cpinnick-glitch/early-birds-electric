@@ -1,153 +1,99 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { Shield, Clock, Star, Award, Wrench, ThumbsUp } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { COMPANY } from "@/lib/data/company";
 
-const REASONS = [
+const PROMISES = [
   {
-    icon: Shield,
-    title: "Licensed & Fully Insured",
-    desc: "Every job is run by a licensed Oklahoma electrician, and we carry full liability insurance.",
+    line: "Up early.",
+    points: [
+      { t: "Quick to get out", d: "Customers tell us we get them on the schedule within a day or two, and we confirm your arrival window by call or text." },
+      { t: "Local and reachable", d: "When you call Early Birds, you're talking to your neighbors in Choctaw." },
+    ],
   },
   {
-    icon: Clock,
-    title: "On Time, Every Time",
-    desc: "When we say 8 AM, we mean 8 AM, not a 4-hour window.",
+    line: "Done right.",
+    points: [
+      { t: "Licensed and fully insured", d: `Every job is run by a licensed Oklahoma electrician (${COMPANY.license}), and we carry full liability insurance.` },
+      { t: "5-star reputation", d: `Rated ${COMPANY.rating} stars on Google, ${COMPANY.facebookRecommend} recommended on Facebook, and ${COMPANY.bbbRating} with the BBB.` },
+    ],
   },
   {
-    icon: Star,
-    title: "5-Star Reputation",
-    desc: "Rated 5.0 stars on Google and 100% recommended on Facebook by Oklahoma homeowners and builders.",
-  },
-  {
-    icon: Award,
-    title: "BBB Rating: A+",
-    desc: "We have an A+ rating with the Better Business Bureau.",
-  },
-  {
-    icon: Wrench,
-    title: "Honest Diagnosis",
-    desc: "We tell you what's wrong and fix that. We don't upsell work you don't need.",
-  },
-  {
-    icon: ThumbsUp,
-    title: "Local Oklahoma Company",
-    desc: "When you call Early Birds, you're talking to your neighbors in Choctaw.",
+    line: "Priced fair.",
+    points: [
+      { t: "Honest diagnosis", d: "We tell you what's wrong and fix that. We don't upsell work you don't need." },
+      { t: "Upfront prices", d: "You get an upfront price before any work starts. Many home repairs are flat-rate, so you know the cost before we begin." },
+    ],
   },
 ];
 
 export function WhyChooseUs() {
   return (
-    <section className="w-full py-40 bg-navy-950 relative overflow-hidden">
-      <div className="absolute inset-0 electric-grid opacity-30" />
-
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Centered section header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-          <div className="inline-flex items-center gap-2 text-electric-500 text-sm font-bold uppercase tracking-widest mb-5">
-            <div className="w-8 h-px bg-electric-500" />
-            Why Early Birds?
-            <div className="w-8 h-px bg-electric-500" />
-          </div>
-          <h2 className="text-5xl lg:text-6xl font-black text-white mb-6 leading-tight">
-            We&apos;re the Electricians
-            <br />
-            <span className="gradient-text">Oklahoma Calls Back</span>
-          </h2>
-          <p className="text-slate-400 text-xl max-w-2xl leading-relaxed mx-auto">
-            Chris Pinnick has been doing electrical work since 2002 and founded Early Birds Electric in 2013.
-          </p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-24 items-center">
-          {/* Left: photo */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="relative"
-          >
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden">
+    <section className="py-24 lg:py-32" aria-labelledby="why-title">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20 items-start">
+        {/* Owner */}
+        <div className="lg:sticky lg:top-28">
+          <div className="relative overflow-hidden rounded-[2rem] shadow-[var(--shadow-lift)]">
+            <Image
+              src="/team/truck-front.jpg"
+              alt="An Early Birds Electric service truck"
+              width={1600}
+              height={1200}
+              sizes="(max-width: 1024px) 100vw, 520px"
+              className="aspect-[4/3.6] w-full object-cover"
+            />
+            <div className="absolute inset-x-4 bottom-4 flex items-center gap-4 rounded-2xl bg-white/92 backdrop-blur-md p-4 shadow-[var(--shadow-day)]">
               <Image
-                src="/team/truck-front.jpg"
-                alt="An Early Birds Electric service truck"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                src="/owner-headshot.png"
+                alt="Chris Pinnick, licensed electrician and owner of Early Birds Electric"
+                width={64}
+                height={64}
+                className="h-16 w-16 flex-shrink-0 rounded-xl object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/80 to-transparent" />
-              {/* Owner badge */}
-              <div className="absolute bottom-6 left-6 right-6 bg-black/85 backdrop-blur-md border border-electric-500/30 rounded-2xl p-5">
-                <div className="flex items-center gap-4">
-                  <Image
-                    src="/owner-headshot.png"
-                    alt="Chris Pinnick, licensed electrician and owner of Early Birds Electric"
-                    width={64}
-                    height={64}
-                    className="w-16 h-16 rounded-xl object-cover flex-shrink-0 border-2 border-electric-500/40"
-                  />
-                  <div className="min-w-0">
-                    <div className="text-electric-500 text-xs font-bold uppercase tracking-wider mb-0.5">Founder & Owner</div>
-                    <div className="text-white font-black text-lg leading-tight">Chris Pinnick</div>
-                    <div className="text-slate-400 text-sm">Licensed Electrician · Since 2002</div>
-                  </div>
-                </div>
+              <div>
+                <p className="font-display text-lg text-ink leading-tight">Chris Pinnick</p>
+                <p className="text-sm text-ink-2">Founder &amp; owner · in electrical work since 2002</p>
               </div>
             </div>
-            {/* Neon glow behind image */}
-            <div className="absolute -inset-4 bg-electric-500/5 rounded-3xl blur-2xl -z-10" />
-          </motion.div>
-
-          {/* Right: reasons grid */}
-          <div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {REASONS.map((reason, i) => (
-                <motion.div
-                  key={reason.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className="bg-navy-800/80 border border-white/8 rounded-2xl p-6 hover:border-electric-500/30 transition-all"
-                >
-                  <div className="w-10 h-10 bg-electric-500/15 rounded-xl flex items-center justify-center mb-4">
-                    <reason.icon className="w-5 h-5 text-electric-500" />
-                  </div>
-                  <h3 className="font-bold text-white text-sm mb-2">{reason.title}</h3>
-                  <p className="text-slate-500 text-xs leading-relaxed">{reason.desc}</p>
-                </motion.div>
-              ))}
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="flex gap-4 mt-10"
-            >
-              <Link
-                href="/about"
-                className="inline-flex items-center justify-center gap-2 bg-electric-500 hover:bg-electric-400 text-black font-bold px-6 py-3 rounded-xl transition-all hover:shadow-lg hover:shadow-electric-500/15"
-              >
-                Our Story
-              </Link>
-              <Link
-                href="/reviews"
-                className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold px-6 py-3 rounded-xl transition-all"
-              >
-                Read Reviews
-              </Link>
-            </motion.div>
           </div>
+          <h2 id="why-title" className="mt-10 font-display text-4xl sm:text-5xl text-ink leading-[0.98]">
+            The electricians Oklahoma calls back.
+          </h2>
+          <p className="mt-4 text-lg text-ink-2 max-w-md">
+            Chris Pinnick has been doing electrical work since 2002 and founded Early Birds Electric in {COMPANY.founded}. He&apos;s still
+            on the jobs, with the same crew.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-bold text-white hover:bg-ink-2 transition-colors"
+            >
+              Our story <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/reviews"
+              className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-6 py-3.5 font-bold text-ink hover:border-ink/35 transition-colors"
+            >
+              Read reviews
+            </Link>
+          </div>
+        </div>
+
+        {/* Three promises */}
+        <div>
+          {PROMISES.map((p) => (
+            <div key={p.line} className="border-t border-ink/12 py-10 first:pt-0 first:border-t-0 lg:first:pt-2">
+              <p className="font-display text-5xl sm:text-6xl lg:text-7xl text-ink leading-none">{p.line}</p>
+              <dl className="mt-7 grid sm:grid-cols-2 gap-x-10 gap-y-6">
+                {p.points.map((pt) => (
+                  <div key={pt.t}>
+                    <dt className="font-bold text-lg text-ink">{pt.t}</dt>
+                    <dd className="mt-1.5 text-ink-2 leading-relaxed">{pt.d}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
         </div>
       </div>
     </section>

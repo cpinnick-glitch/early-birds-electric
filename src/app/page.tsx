@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { Stats } from "@/components/home/Stats";
 import { ServiceHighlights } from "@/components/home/ServiceHighlights";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { ReviewsSection } from "@/components/home/ReviewsSection";
 import { ServiceAreaMap } from "@/components/home/ServiceAreaMap";
-import { EmergencyBanner } from "@/components/home/EmergencyBanner";
 import { FAQSection } from "@/components/home/FAQSection";
-import { BigPhoneBanner } from "@/components/home/BigPhoneBanner";
+import { BookingSteps } from "@/components/home/BookingSteps";
 import { HolidaySpecials } from "@/components/home/HolidaySpecials";
 import { JsonLd, faqLd } from "@/components/seo/JsonLd";
 import { FAQS } from "@/lib/data/faqs";
@@ -27,15 +25,15 @@ export default function HomePage() {
     <>
       <JsonLd data={faqLd(FAQS)} />
       <Hero />
+      <div className="day-sky">
       <HolidaySpecials />
-      <BigPhoneBanner />
-      <Stats />
+      <BookingSteps />
       <ServiceHighlights />
       <WhyChooseUs />
       <ReviewsSection />
-      <EmergencyBanner />
       <ServiceAreaMap />
       <FAQSection />
+      </div>
     </>
   );
 }
