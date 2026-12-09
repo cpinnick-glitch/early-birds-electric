@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
-import { GADS_ID, GOOGLE_TAG_ID, rememberAdClick, trackConversion } from "@/lib/ads";
+import { GA4_ID, GADS_ID, GOOGLE_TAG_ID, rememberAdClick, trackConversion } from "@/lib/ads";
 
 export function GoogleAds() {
   useEffect(() => {
@@ -18,11 +18,16 @@ export function GoogleAds() {
 
   return (
     <>
-      {/* Google tag, exactly as Google Ads gives it */}
-      <Script src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`} strategy="afterInteractive" />
+      {/* Google tag (gtag.js): Google Analytics 4 + Google Ads */}
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="afterInteractive" />
       <Script id="google-tag-init" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());${GADS_ID ? `gtag('config','${GADS_ID}');` : ""}`}
+        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA4_ID}');${GADS_ID ? `gtag('config','${GADS_ID}');` : ""}`}
       </Script>
+      {/* Google Tag Manager container, with the start event it needs to fire its tags */}
+      <Script id="gtm-init" strategy="afterInteractive">
+        {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`}
+      </Script>
+      <Script src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`} strategy="afterInteractive" />
     </>
   );
 }
