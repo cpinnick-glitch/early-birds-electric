@@ -104,7 +104,7 @@ export function CouponPopup() {
           aria-labelledby="coupon-title"
         >
           <motion.div
-            className="relative w-full max-w-md overflow-hidden rounded-[14px] border-2 border-red-500/70 bg-[#0b0b0b] shadow-2xl shadow-red-900/40"
+            className="relative w-full max-w-md max-h-[calc(100svh-2rem)] overflow-y-auto rounded-[14px] border-[3px] border-ink bg-paper text-ink shadow-[6px_6px_0_#000]"
             initial={{ scale: 0.9, y: 20, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
@@ -117,13 +117,13 @@ export function CouponPopup() {
             <button
               onClick={close}
               aria-label="Close"
-              className="absolute top-5 right-4 rounded-full p-1.5 text-ink/75 hover:text-ink hover:bg-ink/10 transition"
+              className="absolute top-5 right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-ink bg-paper text-ink shadow-[3px_3px_0_#000] hover:bg-lime active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition"
             >
-              <X className="w-5 h-5" />
+              <X className="w-6 h-6" strokeWidth={3} aria-hidden="true" />
             </button>
 
             <div className="px-7 pt-7 pb-6 text-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-xl bg-red-600/20 border border-red-500/50">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-xl bg-red-50 border-[3px] border-ink">
                 <Gift className="w-8 h-8 text-red-700" />
               </div>
 
@@ -132,7 +132,7 @@ export function CouponPopup() {
                   <h2 id="coupon-title" className="text-2xl font-black text-ink mb-2">
                     You&apos;re on the list! 🎄
                   </h2>
-                  <p className="text-ink/85 mb-6">
+                  <p className="text-ink mb-6">
                     {autoSent ? "Check your inbox! Your " : "We’ll email your "}
                     <span className="text-lime-deep font-bold">15% off coupon</span>
                     {autoSent ? " is on its way to " : " to "}
@@ -156,7 +156,7 @@ export function CouponPopup() {
                     <br />
                     your next job
                   </h2>
-                  <p className="text-ink/85 mb-6">
+                  <p className="text-ink mb-6">
                     Enter your email and we&apos;ll send you a coupon.
                   </p>
 
@@ -167,7 +167,7 @@ export function CouponPopup() {
                       placeholder="First name (optional)"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-xl border border-ink/40 bg-ink/5 px-4 py-3.5 text-ink placeholder:text-ink/65 focus:border-ink focus:outline-none"
+                      className="w-full rounded-xl border-2 border-ink bg-paper px-4 py-3.5 text-ink placeholder:text-ink/65 focus:border-ink focus:outline-none"
                     />
                     <input
                       type="email"
@@ -176,12 +176,12 @@ export function CouponPopup() {
                       placeholder="Your email address"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full rounded-xl border border-ink/40 bg-ink/5 px-4 py-3.5 text-ink placeholder:text-ink/65 focus:border-ink focus:outline-none"
+                      className="w-full rounded-xl border-2 border-ink bg-paper px-4 py-3.5 text-ink placeholder:text-ink/65 focus:border-ink focus:outline-none"
                     />
                     <button
                       type="submit"
                       disabled={status === "sending"}
-                      className="w-full rounded-xl bg-red-600 py-4 text-lg font-black text-white hover:bg-red-500 disabled:opacity-60 transition"
+                      className="w-full rounded-full border-[3px] border-ink bg-red-600 py-4 text-lg font-black text-white hover:bg-red-500 disabled:opacity-60 transition"
                     >
                       {status === "sending" ? "Sending…" : "Send My Coupon"}
                     </button>
@@ -196,7 +196,7 @@ export function CouponPopup() {
 
                   <button
                     onClick={close}
-                    className="mt-4 text-sm text-ink/65 hover:text-ink/85 transition"
+                    className="mt-4 min-h-11 px-4 text-base font-bold underline underline-offset-4 text-ink hover:text-red-700 transition"
                   >
                     No thanks
                   </button>
@@ -208,7 +208,7 @@ export function CouponPopup() {
                     <Phone className="w-4 h-4" /> {COMPANY.phone}
                   </a>
 
-                  <p className="mt-5 text-[11px] leading-snug text-ink/65">
+                  <p className="mt-5 text-xs leading-snug text-ink/80">
                     *15% discount applies to a maximum of $3,000 of work (up to $450 off).
                     Offer expires February 28, 2027. Coupon is sent by email.
                   </p>

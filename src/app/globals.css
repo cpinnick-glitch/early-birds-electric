@@ -43,6 +43,9 @@
 }
 
 @layer base {
+  /* Scroll scenes are shorter on phones so the story moves faster under a thumb */
+  :root { --pin: 0.55; }
+  @media (min-width: 768px) { :root { --pin: 1; } }
   html { scroll-behavior: smooth; }
   body {
     background: #fff;

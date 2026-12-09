@@ -27,7 +27,7 @@ export function Pinned({
     <section
       ref={ref}
       aria-label={label}
-      style={{ height: reduce ? undefined : `${height}vh` }}
+      style={{ height: reduce ? undefined : `calc(${height}vh * var(--pin, 1))` }}
       className={`relative ${className}`}
     >
       <div className={`${reduce ? "relative min-h-[100svh]" : "sticky top-20 h-[calc(100svh-5rem)]"} overflow-hidden`}>

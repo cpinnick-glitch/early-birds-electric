@@ -6,7 +6,8 @@ import { useReducedMotion } from "framer-motion";
 /**
  * A full-bleed background clip. Loads only when it gets near the screen, plays muted and
  * looping while visible, picks a smaller file on phones, and shows the still poster for
- * people who ask for reduced motion.
+ * people who ask for reduced motion. The still sits behind the video (small and lazy on
+ * phones) so nothing downloads until it is needed.
  */
 export function SceneVideo({
   name,
@@ -47,10 +48,21 @@ export function SceneVideo({
   }, [src]);
 
   return (
+    <>
+    <picture>
+      <source media="(max-width: 767px)" srcSet={`/scenes/${name}-sm.jpg`} />
+      <img
+        src={`/scenes/${name}.jpg`}
+        alt=""
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "auto"}
+        decoding="async"
+        className={`absolute inset-0 w-full h-full object-cover ${className}`}
+      />
+    </picture>
     <video
       ref={ref}
       src={src ?? undefined}
-      poster={`/scenes/${name}.jpg`}
       muted
       loop={loop}
       playsInline
@@ -59,5 +71,6 @@ export function SceneVideo({
       tabIndex={-1}
       className={`absolute inset-0 w-full h-full object-cover ${className}`}
     />
+    </>
   );
 }

@@ -117,7 +117,7 @@ export function Hero() {
   }
 
   return (
-    <section ref={ref} className="relative h-[300vh] bg-ink" aria-label="Early Birds Electric">
+    <section ref={ref} className="relative h-[calc(300vh*var(--pin,1))] bg-ink" aria-label="Early Birds Electric">
       <div className="sticky top-20 h-[calc(100svh-5rem)] overflow-hidden">
         <SceneVideo name="sunrise" eager />
         <motion.div style={{ opacity: shade }} className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/45 to-ink/10" />
