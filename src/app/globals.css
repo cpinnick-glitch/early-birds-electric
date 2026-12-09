@@ -165,3 +165,13 @@
 
 /* Power story: the bulb and windows glow once the power reaches them */
 .story-glow { filter: drop-shadow(0 0 10px rgba(247, 168, 35, 0.85)); }
+
+/* Giant word filled with a photo of wiring */
+.wired-word {
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 3px #000;
+}

@@ -14,6 +14,7 @@ import { SideBySide } from "@/components/scenes/SideBySide";
 import { PullApart } from "@/components/scenes/PullApart";
 import { EvBand } from "@/components/scenes/EvBand";
 import { LightsOn } from "@/components/scenes/LightsOn";
+import { WiredWord } from "@/components/scenes/WiredWord";
 import { HolidaySpecials } from "@/components/home/HolidaySpecials";
 import { JsonLd, faqLd } from "@/components/seo/JsonLd";
 import { FAQS } from "@/lib/data/faqs";
@@ -44,6 +45,7 @@ export default function HomePage() {
       <WhyChooseUs />
       <HolidaySpecials />
       <ReviewsSection />
+      <WiredWord />
       <EmergencyBanner />
       <ServiceAreaMap />
       <FAQSection />
