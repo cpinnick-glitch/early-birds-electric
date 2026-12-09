@@ -4,7 +4,7 @@ import { COMPANY } from "@/lib/data/company";
 const STATS = [
   { value: `${COMPANY.yearsInBusiness}`, label: `years in business, since ${COMPANY.founded}` },
   { value: `${COMPANY.projectsCompleted}+`, label: "jobs finished across the OKC metro" },
-  { value: COMPANY.rating, label: "star rating on Google" },
+  { value: "5★", label: "every Google review is five stars" },
   { value: COMPANY.bbbRating, label: "rating with the Better Business Bureau" },
 ];
 

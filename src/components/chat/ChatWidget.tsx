@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Loader2, MessageCircle, Send, X } from "lucide-react";
+import { useScrolledPast } from "@/lib/useScrolledPast";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -47,6 +48,8 @@ export function ChatWidget() {
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
   }, []);
+  const pastHero = useScrolledPast(640);
+  const shownHere = pathname !== "/" || pastHero;
   const onFormPage = isPhone && ["/quote", "/book", "/contact"].includes(pathname ?? "");
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
   const [input, setInput] = useState("");
@@ -81,7 +84,7 @@ export function ChatWidget() {
 
   return (
     <>
-      {!open && !(onFormPage) && (
+      {!open && !(onFormPage) && shownHere && (
         <button
           onClick={() => setOpen(true)}
           className="fixed bottom-20 left-3 lg:bottom-6 lg:left-6 z-[60] flex items-center gap-2 rounded-full border-[3px] border-ink bg-paper p-3 lg:px-4 lg:py-3 text-sm font-bold text-ink shadow-[4px_4px_0_#000] transition hover:-translate-x-px hover:-translate-y-px active:translate-x-1 active:translate-y-1 active:shadow-none"

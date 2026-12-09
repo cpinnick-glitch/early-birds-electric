@@ -13,7 +13,7 @@ export function ReviewsSection() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 sm:mb-16">
           <h2 id="reviews-heading" className="text-6xl sm:text-7xl lg:text-8xl max-w-3xl">
-            {COMPANY.googleReviewCount} reviews. All five stars.
+            Every review. Five stars.
           </h2>
           <div className="flex flex-wrap gap-3">
             <Link href="/reviews" className="btn btn-ink">Read all reviews</Link>
