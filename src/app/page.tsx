@@ -8,7 +8,12 @@ import { ServiceAreaMap } from "@/components/home/ServiceAreaMap";
 import { EmergencyBanner } from "@/components/home/EmergencyBanner";
 import { FAQSection } from "@/components/home/FAQSection";
 import { ServiceTicker } from "@/components/home/ServiceTicker";
-import { PowerStory } from "@/components/home/PowerStory";
+import { StormScene } from "@/components/scenes/StormScene";
+import { WallsScene } from "@/components/scenes/WallsScene";
+import { SideBySide } from "@/components/scenes/SideBySide";
+import { PullApart } from "@/components/scenes/PullApart";
+import { EvBand } from "@/components/scenes/EvBand";
+import { LightsOn } from "@/components/scenes/LightsOn";
 import { HolidaySpecials } from "@/components/home/HolidaySpecials";
 import { JsonLd, faqLd } from "@/components/seo/JsonLd";
 import { FAQS } from "@/lib/data/faqs";
@@ -29,15 +34,20 @@ export default function HomePage() {
       <JsonLd data={faqLd(FAQS)} />
       <Hero />
       <ServiceTicker />
-      <PowerStory />
+      <StormScene />
       <Stats />
+      <WallsScene />
       <ServiceHighlights />
-      <HolidaySpecials />
+      <SideBySide />
+      <PullApart />
+      <EvBand />
       <WhyChooseUs />
+      <HolidaySpecials />
       <ReviewsSection />
       <EmergencyBanner />
       <ServiceAreaMap />
       <FAQSection />
+      <LightsOn />
     </>
   );
 }

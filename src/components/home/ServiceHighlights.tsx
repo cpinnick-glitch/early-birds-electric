@@ -2,9 +2,8 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from "framer-motion";
-import { ArrowUpRight, Plug, Zap } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 type Card = {
   title: string;
@@ -12,8 +11,6 @@ type Card = {
   href: string;
   linkLabel: string;
   bg: string;
-  image?: { src: string; alt: string; w: number; h: number; position?: string };
-  graphic?: "bolt" | "plug";
 };
 
 const CARDS: Card[] = [
@@ -23,7 +20,6 @@ const CARDS: Card[] = [
     href: "/services/panel-upgrades",
     linkLabel: "Panel upgrades",
     bg: "bg-lime",
-    image: { src: "/jobs/panel-upgrade-labeled.jpg", alt: "A new breaker panel with every circuit labeled", w: 662, h: 888, position: "center 30%" },
   },
   {
     title: "Whole-home surge protection",
@@ -31,7 +27,6 @@ const CARDS: Card[] = [
     href: "/services/surge-protection",
     linkLabel: "Surge protection",
     bg: "bg-paper",
-    graphic: "bolt",
   },
   {
     title: "Generators",
@@ -39,7 +34,6 @@ const CARDS: Card[] = [
     href: "/services/generator-installation",
     linkLabel: "Generator installs",
     bg: "bg-sky",
-    image: { src: "/jobs/generator-install.jpg", alt: "A standby generator and transfer switch installed beside a brick house", w: 800, h: 372 },
   },
   {
     title: "Rewiring older homes",
@@ -47,7 +41,6 @@ const CARDS: Card[] = [
     href: "/services/home-rewiring",
     linkLabel: "Home rewiring",
     bg: "bg-paper",
-    image: { src: "/jobs/home-rewiring-box.jpg", alt: "New wiring run to an outlet box inside an open wall", w: 1200, h: 900 },
   },
   {
     title: "EV chargers",
@@ -55,7 +48,6 @@ const CARDS: Card[] = [
     href: "/services/ev-charger-installation",
     linkLabel: "EV charger installs",
     bg: "bg-lime",
-    graphic: "plug",
   },
   {
     title: "New construction & commercial",
@@ -63,25 +55,8 @@ const CARDS: Card[] = [
     href: "/services/new-construction-wiring",
     linkLabel: "New construction",
     bg: "bg-paper",
-    image: { src: "/jobs/new-construction-rough-in.jpg", alt: "Electrical rough-in on a framed new house", w: 1200, h: 900 },
   },
 ];
-
-function Graphic({ kind }: { kind: "bolt" | "plug" }) {
-  if (kind === "plug") {
-    return (
-      <div className="absolute inset-0 flex flex-col items-center justify-center bg-ink text-lime">
-        <Plug className="w-24 h-24 sm:w-32 sm:h-32" strokeWidth={1.75} aria-hidden="true" />
-        <span className="mt-4 font-display font-extrabold text-6xl sm:text-8xl leading-none">240V</span>
-      </div>
-    );
-  }
-  return (
-    <div className="absolute inset-0 flex items-center justify-center bg-sky">
-      <Zap className="w-40 h-40 sm:w-56 sm:h-56 fill-beak text-ink" strokeWidth={1.25} aria-hidden="true" />
-    </div>
-  );
-}
 
 function StackCard({ card, i, total, progress }: { card: Card; i: number; total: number; progress: MotionValue<number> }) {
   const reduce = useReducedMotion();
@@ -95,25 +70,12 @@ function StackCard({ card, i, total, progress }: { card: Card; i: number; total:
     >
       <motion.article
         style={reduce ? undefined : { scale }}
-        className={`${card.bg} origin-top rounded-[14px] border-[3px] border-ink shadow-[6px_6px_0_#000] overflow-hidden grid md:grid-cols-2 md:min-h-[440px] lg:min-h-[500px]`}
+        className={`${card.bg} origin-top rounded-[14px] border-[3px] border-ink shadow-[6px_6px_0_#000] overflow-hidden`}
       >
-        <div className="relative h-48 sm:h-64 md:h-auto md:order-2 border-b-[3px] md:border-b-0 md:border-l-[3px] border-ink">
-          {card.image ? (
-            <Image
-              src={card.image.src}
-              alt={card.image.alt}
-              fill
-              sizes="(max-width: 768px) 92vw, 600px"
-              className="object-cover"
-              style={{ objectPosition: card.image.position ?? "center" }}
-            />
-          ) : (
-            <Graphic kind={card.graphic!} />
-          )}
-        </div>
-        <div className="flex flex-col p-6 sm:p-8 lg:p-12">
-          <h3 className="font-display uppercase font-extrabold text-[2.6rem] sm:text-6xl lg:text-7xl leading-[0.9]">{card.title}</h3>
-          <p className="mt-4 lg:mt-6 text-lg lg:text-xl leading-relaxed max-w-md">{card.body}</p>
+        <div className="grid md:grid-cols-[1.15fr_1fr] gap-4 md:gap-10 p-6 sm:p-8 lg:p-12 md:min-h-[300px] lg:min-h-[340px]">
+          <h3 className="font-display uppercase font-extrabold text-[2.6rem] sm:text-6xl lg:text-8xl leading-[0.88]">{card.title}</h3>
+          <div className="flex flex-col">
+          <p className="text-lg lg:text-xl leading-relaxed max-w-md">{card.body}</p>
           <Link
             href={card.href}
             className="mt-6 md:mt-auto md:pt-8 inline-flex items-center gap-2 self-start font-bold text-lg underline decoration-2 underline-offset-4 hover:decoration-[3px]"
@@ -121,6 +83,7 @@ function StackCard({ card, i, total, progress }: { card: Card; i: number; total:
             {card.linkLabel}
             <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
           </Link>
+          </div>
         </div>
       </motion.article>
     </div>

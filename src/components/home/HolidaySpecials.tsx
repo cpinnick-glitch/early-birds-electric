@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check, Phone } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
 import { isHolidaySeason } from "@/lib/holidaySeason";
+import { SceneVideo } from "@/components/scenes/SceneVideo";
 
 const SPECIALS = [
   {
@@ -31,11 +32,17 @@ export function HolidaySpecials() {
   if (!isHolidaySeason()) return null;
   const tel = `tel:${COMPANY.phone.replace(/[^\d+]/g, "")}`;
   return (
-    <section id="holiday-services" className="bg-paper border-b-[3px] border-ink py-14 sm:py-20" aria-labelledby="holiday-heading">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <h2 id="holiday-heading" className="text-5xl sm:text-6xl lg:text-7xl max-w-3xl">Get the house ready for the holidays</h2>
+    <section id="holiday-services" className="bg-paper border-b-[3px] border-ink pb-14 sm:pb-20" aria-labelledby="holiday-heading">
+      <div className="relative h-[62vh] min-h-[420px] overflow-hidden border-b-[3px] border-ink">
+        <SceneVideo name="holiday" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-10">
+          <h2 id="holiday-heading" className="text-paper text-6xl sm:text-7xl lg:text-8xl max-w-4xl leading-[0.86]">Get the house ready for the holidays</h2>
+        </div>
+      </div>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14">
 
-        <div className="mt-10 grid md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
           {SPECIALS.map((s) => (
             <div key={s.title} className="relative rounded-[14px] border-[3px] border-ink bg-paper shadow-[6px_6px_0_#000] overflow-hidden">
               <div className="h-3 candy-stripe border-b-[3px] border-ink" aria-hidden="true" />

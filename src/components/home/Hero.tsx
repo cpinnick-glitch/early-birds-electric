@@ -1,133 +1,150 @@
 "use client";
 
+import { useSyncedScroll } from "@/lib/useSyncedScroll";
 import { useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { CalendarCheck, Phone, Star } from "lucide-react";
-import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from "framer-motion";
+import { CalendarCheck, Phone, Star, ChevronDown } from "lucide-react";
+import { motion, useTransform, useReducedMotion } from "framer-motion";
 import { COMPANY } from "@/lib/data/company";
+import { SceneVideo } from "@/components/scenes/SceneVideo";
 
-// Each letter of the wordmark drops in from its own spot, like truck lettering going on,
-// then pulls apart as the hero scrolls away.
-const WORD = [
-  { ch: "E", x: -40, y: -60, r: -14 },
-  { ch: "A", x: 20, y: 70, r: 10 },
-  { ch: "R", x: -10, y: -90, r: 8 },
-  { ch: "L", x: 30, y: 50, r: -12 },
-  { ch: "Y", x: -20, y: -40, r: 16 },
-  { ch: " ", x: 0, y: 0, r: 0 },
-  { ch: "B", x: 10, y: 80, r: -9 },
-  { ch: "I", x: -30, y: -70, r: 14 },
-  { ch: "R", x: 40, y: 60, r: -6 },
-  { ch: "D", x: -15, y: -80, r: 11 },
-  { ch: "S", x: 25, y: 45, r: -15 },
+/*
+ * Opening scene. A sunrise over an Oklahoma street plays inside the giant EARLY BIRDS letters.
+ * Scrolling pushes the camera through the letters until the sunrise fills the screen, and the
+ * real headline and buttons land on top of it. The h1 is always in the page for search engines.
+ */
+
+const LINES = [
+  { word: "EARLY", letters: [[-40, -60, -14], [20, 70, 10], [-10, -90, 8], [30, 50, -12], [-20, -40, 16]] },
+  { word: "BIRDS", letters: [[10, 80, -9], [-30, -70, 14], [40, 60, -6], [-15, -80, 11], [25, 45, -15]] },
 ];
 
-function Letter({ ch, i, progress, reduce }: { ch: string; i: number; progress: MotionValue<number>; reduce: boolean }) {
-  const spec = WORD[i];
-  const y = useTransform(progress, [0, 1], [0, spec.y * 2.2]);
-  const x = useTransform(progress, [0, 1], [0, spec.x * 2]);
-  const rotate = useTransform(progress, [0, 1], [0, spec.r * 1.6]);
-  if (ch === " ") return <span className="inline-block w-[0.22em]" />;
+function Wordmark() {
+  let n = 0;
   return (
-    <motion.span
-      style={reduce ? undefined : { x, y, rotate }}
-      className="inline-block"
+    <p
+      aria-hidden="true"
+      className="font-display font-black uppercase text-ink leading-[0.78] tracking-[-0.02em] text-center select-none text-[34vw] md:text-[18.5vw] md:whitespace-nowrap"
     >
-      <span
-        className="wordmark-letter inline-block"
-        style={{ "--lx": `${spec.x}px`, "--ly": `${spec.y}px`, "--lr": `${spec.r}deg`, animationDelay: `${i * 45}ms` } as React.CSSProperties}
-      >
-        {ch}
-      </span>
-    </motion.span>
+      {LINES.map((line, li) => (
+        <span key={line.word} className="block md:inline">
+          {line.word.split("").map((ch, i) => {
+            const [x, y, r] = line.letters[i];
+            const delay = n++ * 45;
+            return (
+              <span
+                key={i}
+                className="wordmark-letter inline-block"
+                style={{ "--lx": `${x}px`, "--ly": `${y}px`, "--lr": `${r}deg`, animationDelay: `${delay}ms` } as React.CSSProperties}
+              >
+                {ch}
+              </span>
+            );
+          })}
+          {li === 0 && <span className="hidden md:inline-block w-[0.18em]" />}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+function HeroCopy({ onDark }: { onDark: boolean }) {
+  const tel = `tel:${COMPANY.phone.replace(/[^\d+]/g, "")}`;
+  return (
+    <div className={`max-w-2xl ${onDark ? "text-paper" : "text-ink"}`}>
+      <h1 className="font-sans normal-case text-base sm:text-lg font-bold tracking-normal">
+        Licensed electricians for the Oklahoma City metro
+      </h1>
+      <p className="mt-3 font-display font-black uppercase text-[3.4rem] sm:text-7xl lg:text-8xl leading-[0.86]">
+        We say 8 AM.
+        <br />
+        We mean 8 AM.
+      </p>
+      <p className="mt-5 text-lg sm:text-xl leading-relaxed max-w-xl">
+        Chris Pinnick and his crew have wired Oklahoma homes and businesses out of Choctaw since {COMPANY.founded}.
+        Panel upgrades, rewires, generators, EV chargers and new builds, done right and on time.
+      </p>
+      <div className="mt-7 flex flex-col sm:flex-row gap-3">
+        <Link href="/book" className="btn btn-lime btn-lg">
+          <CalendarCheck className="w-5 h-5" aria-hidden="true" /> Book online
+        </Link>
+        <a href={tel} className="btn btn-paper btn-lg">
+          <Phone className="w-5 h-5" aria-hidden="true" /> Call or text {COMPANY.phone}
+        </a>
+      </div>
+      <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+        <li className="flex items-center gap-1.5">
+          <span className="flex" aria-hidden="true">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} className="w-4 h-4 fill-beak text-beak" />
+            ))}
+          </span>
+          Every Google review is 5 stars
+        </li>
+        <li>A+ with the BBB</li>
+        <li>Licensed &amp; insured</li>
+      </ul>
+    </div>
   );
 }
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = !!useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const photoRotate = useTransform(scrollYProgress, [0, 1], [-2, 2]);
-  const photoY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const p = useSyncedScroll(ref, ["start start", "end end"]);
 
-  const tel = `tel:${COMPANY.phone.replace(/[^\d+]/g, "")}`;
+  const scale = useTransform(p, [0, 0.5], [1, 7]);
+  const maskOpacity = useTransform(p, [0.28, 0.48], [1, 0]);
+  const tagOpacity = useTransform(p, [0, 0.12], [1, 0]);
+  const shade = useTransform(p, [0.35, 0.55], [0, 1]);
+  const copyOpacity = useTransform(p, [0.46, 0.6], [0, 1]);
+  const copyY = useTransform(p, [0.46, 0.62], [48, 0]);
 
-  return (
-    <section ref={ref} className="relative bg-lime border-b-[3px] border-ink overflow-hidden">
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-6 sm:pt-10 pb-14 lg:pb-20">
-        {/* The company name, set like the lettering on the truck. Decorative; the logo and h1 carry the words. */}
-        <p
-          aria-hidden="true"
-          className="font-display font-black uppercase leading-[0.8] tracking-[-0.01em] text-[20vw] sm:text-[18vw] lg:text-[13.4rem] xl:text-[15.2rem] whitespace-nowrap select-none text-center lg:text-left"
-        >
-          {WORD.map((l, i) => (
-            <Letter key={i} ch={l.ch} i={i} progress={scrollYProgress} reduce={reduce} />
-          ))}
-        </p>
-
-        <div className="mt-6 sm:mt-10 lg:mt-12 grid lg:grid-cols-12 gap-10 lg:gap-10 items-start">
-          <div className="lg:col-span-7 relative z-10">
-            <h1>
-              <span className="block font-sans normal-case text-base sm:text-lg font-bold tracking-normal mb-3">
-                Licensed electricians for the Oklahoma City metro
-              </span>
-              <span className="block text-[2.9rem] leading-[0.88] min-[400px]:text-[3.3rem] sm:text-6xl lg:text-[4.4rem]">
-                We say 8&nbsp;AM. We mean 8&nbsp;AM.
-              </span>
-            </h1>
-
-            <p className="mt-5 max-w-xl text-lg sm:text-xl leading-relaxed">
-              Chris Pinnick and his crew have wired Oklahoma homes and businesses out of Choctaw since {COMPANY.founded}.
-              Panel upgrades, rewires, generators, EV chargers and new builds, done right and on time.
-            </p>
-
-            <div className="mt-7 flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <Link href="/book" className="btn btn-ink btn-lg">
-                <CalendarCheck className="w-5 h-5" aria-hidden="true" />
-                Book online
-              </Link>
-              <a href={tel} className="btn btn-paper btn-lg">
-                <Phone className="w-5 h-5" aria-hidden="true" />
-                Call or text {COMPANY.phone}
-              </a>
-            </div>
-            <p className="mt-4 text-base">
-              Want a price first? <Link href="/quote" className="link-ink">Get a free virtual estimate</Link>
-            </p>
-
-            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] font-semibold" aria-label="Ratings and credentials">
-              <li className="flex items-center gap-1.5">
-                <span className="flex" aria-hidden="true">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star key={i} className="w-4 h-4 fill-ink text-ink" />
-                  ))}
-                </span>
-                Every Google review is 5 stars
-              </li>
-              <li>A+ with the BBB</li>
-              <li>Licensed &amp; insured</li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-5 relative lg:pt-4">
-            <motion.div
-              style={reduce ? { rotate: -2 } : { rotate: photoRotate, y: photoY }}
-              className="relative rounded-[14px] border-[3px] border-ink bg-ink shadow-[10px_10px_0_#000] overflow-hidden"
-            >
-              <Image
-                src="/team/hero-crew-wide.jpg"
-                alt="The Early Birds Electric crew sitting on the back of their lime green service truck"
-                width={1920}
-                height={1173}
-                priority
-                fetchPriority="high"
-                sizes="(max-width: 1024px) 92vw, 500px"
-                className="block w-full h-auto"
-              />
-            </motion.div>
+  if (reduce) {
+    return (
+      <section className="relative border-b-[3px] border-ink" aria-label="Early Birds Electric">
+        <div className="relative h-[70svh] overflow-hidden">
+          <SceneVideo name="sunrise" eager />
+          <div className="absolute inset-0 bg-paper mix-blend-screen flex items-center justify-center px-2">
+            <Wordmark />
           </div>
         </div>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14">
+          <HeroCopy onDark={false} />
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section ref={ref} className="relative h-[300vh] bg-ink" aria-label="Early Birds Electric">
+      <div className="sticky top-20 h-[calc(100svh-5rem)] overflow-hidden">
+        <SceneVideo name="sunrise" eager />
+        <motion.div style={{ opacity: shade }} className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/45 to-ink/10" />
+
+        {/* White sheet with black letters, blended so the letters show the video underneath */}
+        <motion.div
+          style={{ opacity: maskOpacity }}
+          className="absolute inset-0 bg-paper mix-blend-screen flex items-center justify-center px-2 pointer-events-none"
+        >
+          <motion.div style={{ scale }} className="origin-[50%_46%] will-change-transform">
+            <Wordmark />
+          </motion.div>
+        </motion.div>
+
+        <motion.div
+          style={{ opacity: tagOpacity }}
+          className="absolute inset-x-0 bottom-6 sm:bottom-10 flex flex-col items-center gap-2 text-ink text-center px-5 pointer-events-none"
+        >
+          <p className="font-bold text-base sm:text-lg">Licensed electricians · Oklahoma City metro · Since {COMPANY.founded}</p>
+          <ChevronDown className="w-6 h-6 animate-bounce" aria-hidden="true" />
+        </motion.div>
+
+        <motion.div style={{ opacity: copyOpacity, y: copyY }} className="absolute inset-0 flex items-center">
+          <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <HeroCopy onDark />
+          </div>
+        </motion.div>
       </div>
     </section>
   );

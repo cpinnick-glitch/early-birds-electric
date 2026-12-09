@@ -48,7 +48,7 @@ export function ChatWidget() {
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
   }, []);
-  const pastHero = useScrolledPast(640);
+  const pastHero = useScrolledPast(2800);
   const shownHere = pathname !== "/" || pastHero;
   const onFormPage = isPhone && ["/quote", "/book", "/contact"].includes(pathname ?? "");
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
