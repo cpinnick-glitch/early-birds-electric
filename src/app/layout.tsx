@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "Early Birds Electric | Licensed Electricians in Oklahoma City",
     description:
       "Trusted Oklahoma electricians since 2013. Panel upgrades, rewiring, EV chargers & more. Serving OKC, Choctaw, Edmond, Norman & surrounding areas.",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/og-sunrise.jpg", width: 1200, height: 630 }],
   },
   robots: {
     index: true,
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "@id": "https://earlybirdselectric.com/#business",
               name: COMPANY.legalName,
               alternateName: COMPANY.name,
-              image: "https://earlybirdselectric.com/og-image.jpg",
+              image: "https://earlybirdselectric.com/og-sunrise.jpg",
               logo: "https://earlybirdselectric.com/eb-logo.png",
               sameAs: [COMPANY.social.facebook],
               foundingDate: COMPANY.founded,

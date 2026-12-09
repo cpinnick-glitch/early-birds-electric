@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: g.metaTitle,
       description: g.metaDesc,
       url: `/guides/${g.slug}`,
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+      images: [{ url: "/og-sunrise.jpg", width: 1200, height: 630 }],
     },
   };
 }
@@ -48,7 +48,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     description: g.metaDesc,
     url: `${SITE_URL}/guides/${g.slug}`,
     mainEntityOfPage: `${SITE_URL}/guides/${g.slug}`,
-    image: `${SITE_URL}/og-image.jpg`,
+    image: `${SITE_URL}/og-sunrise.jpg`,
     author: BUSINESS_REF,
     publisher: BUSINESS_REF,
     about: g.searches,
