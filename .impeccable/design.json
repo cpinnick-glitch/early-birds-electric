@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T00:47:10.128551Z",
+  "title": "Design System: Early Birds Electric",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Logo Ink",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#000000",
+          "#111111",
+          "#1c1c1c",
+          "#2a2a2a",
+          "#444444",
+          "#80868f",
+          "#d1d5db",
+          "#f3f4f6"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#444444",
+          "#80868f",
+          "#d1d5db",
+          "#e5e7eb",
+          "#f3f4f6",
+          "#f9fafb",
+          "#ffffff"
+        ]
+      },
+      "concrete": {
+        "role": "neutral",
+        "displayName": "Concrete",
+        "canonical": "#ecefe7",
+        "tonalRamp": [
+          "#262822",
+          "#3f423a",
+          "#5d6157",
+          "#8a8e83",
+          "#b6baae",
+          "#d6d9cf",
+          "#ecefe7",
+          "#f7f8f4"
+        ]
+      },
+      "lime": {
+        "role": "primary",
+        "displayName": "Truck Wrap Lime",
+        "canonical": "#8cd43b",
+        "tonalRamp": [
+          "#1c3306",
+          "#356e0c",
+          "#4f9618",
+          "#6fb92a",
+          "#8cd43b",
+          "#a3e05a",
+          "#b5e77a",
+          "#e3f6cc"
+        ]
+      },
+      "lime-hover": {
+        "role": "primary",
+        "displayName": "Lime Hover",
+        "canonical": "#a3e05a"
+      },
+      "lime-deep": {
+        "role": "primary",
+        "displayName": "Deep Field Green",
+        "canonical": "#356e0c"
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Bird Wing Sky",
+        "canonical": "#47c2f2",
+        "tonalRamp": [
+          "#06304a",
+          "#0b5578",
+          "#137fa8",
+          "#2aa3d6",
+          "#47c2f2",
+          "#79d3f5",
+          "#ade4f9",
+          "#e1f5fd"
+        ]
+      },
+      "beak": {
+        "role": "tertiary",
+        "displayName": "Beak Orange",
+        "canonical": "#f7a823",
+        "tonalRamp": [
+          "#3d2502",
+          "#6e4205",
+          "#a2620a",
+          "#d38612",
+          "#f7a823",
+          "#f9bf5c",
+          "#fbd696",
+          "#fef0d6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Scene words: EARLY BIRDS, Wired., Lights on."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Every h1/h2, uppercase, condensed."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Sentence-case copy, max ~36rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, stickers, phone numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sticker",
+        "value": "6px 6px 0 #000",
+        "purpose": "Cards and photo frames."
+      },
+      {
+        "name": "button-rest",
+        "value": "4px 4px 0 #000",
+        "purpose": "Buttons at rest; 5px on hover, 0 on press."
+      },
+      {
+        "name": "focus",
+        "value": "0 0 0 6px #8cd43b",
+        "purpose": "Lime halo outside a 3px black focus outline."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "120ms ease",
+        "purpose": "Button lift and press."
+      },
+      {
+        "name": "letter-in",
+        "value": "700ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Hero wordmark letters dropping in."
+      },
+      {
+        "name": "scroll-scrub",
+        "value": "scroll-linked",
+        "purpose": "Pinned scenes driven by scroll progress; off under reduced motion."
+      },
+      {
+        "name": "ticker",
+        "value": "60s linear infinite",
+        "purpose": "Service ticker drift at rest."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Book Online Button",
+      "kind": "button",
+      "refersTo": "button-lime",
+      "description": "Primary action; books a job.",
+      "html": "<a class=\"ds-btn ds-btn-lime\" href=\"#\">Book online</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:4rem;padding:0 2rem;border:3px solid #000;border-radius:999px;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:1.15rem;color:#000;text-decoration:none;box-shadow:4px 4px 0 #000;transition:transform 120ms ease,box-shadow 120ms ease,background-color 150ms ease}.ds-btn-lime{background:#8cd43b}.ds-btn-lime:hover{background:#a3e05a;transform:translate(-1px,-1px);box-shadow:5px 5px 0 #000}.ds-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 #000}.ds-btn:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 6px #8cd43b}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Secondary action: call or text.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\">Call or text</a>",
+      "css": ".ds-btn-ink{display:inline-flex;align-items:center;min-height:3.25rem;padding:0 1.5rem;border:3px solid #000;border-radius:999px;background:#000;color:#fff;font-family:Archivo,system-ui,sans-serif;font-weight:800;text-decoration:none;box-shadow:4px 4px 0 #000;transition:transform 120ms ease,box-shadow 120ms ease}.ds-btn-ink:hover{background:#1c1c1c;transform:translate(-1px,-1px);box-shadow:5px 5px 0 #000}.ds-btn-ink:active{transform:translate(4px,4px);box-shadow:none}.ds-btn-ink:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 6px #8cd43b}"
+    },
+    {
+      "name": "Sticker Card",
+      "kind": "card",
+      "refersTo": "card-sticker",
+      "description": "Outlined card with a hard shadow.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Panel upgrades</h3><p>200-amp service, done to code.</p></div>",
+      "css": ".ds-card{background:#8cd43b;color:#000;border:3px solid #000;border-radius:14px;box-shadow:6px 6px 0 #000;padding:2rem;font-family:Archivo,system-ui,sans-serif;max-width:22rem;transition:transform 150ms ease}.ds-card:hover{transform:translate(-2px,-2px)}.ds-card-title{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:850;text-transform:uppercase;font-size:2rem;line-height:.92;margin:0 0 .5rem}"
+    },
+    {
+      "name": "Navbar",
+      "kind": "nav",
+      "description": "Fixed white bar with logo lettering and Book Online.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">Early Birds<small>Electric</small></span><a href=\"#\">Services</a><a href=\"#\">Areas</a><a class=\"ds-nav-cta\" href=\"#\">Book online</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:1.5rem;height:80px;padding:0 1.5rem;background:#fff;border-bottom:3px solid #000;font-family:Archivo,system-ui,sans-serif;font-weight:700}.ds-nav a{color:#000;text-decoration:none}.ds-nav a:hover{text-decoration:underline;text-decoration-color:#8cd43b;text-decoration-thickness:2px}.ds-nav-brand{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:850;text-transform:uppercase;font-size:1.55rem;line-height:.85;margin-right:auto}.ds-nav-brand small{display:block;font-size:1rem;letter-spacing:.08em;color:#356e0c}.ds-nav-cta{background:#8cd43b;border:3px solid #000;border-radius:999px;padding:.6rem 1.2rem;box-shadow:4px 4px 0 #000}"
+    },
+    {
+      "name": "Texture Word",
+      "kind": "custom",
+      "description": "Giant word filled with a wiring image.",
+      "html": "<div class=\"ds-wired\">Wired.</div>",
+      "css": ".ds-wired{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;font-size:8rem;line-height:.85;background:repeating-linear-gradient(115deg,#8cd43b 0 14px,#000 14px 18px,#f7a823 18px 30px,#47c2f2 30px 40px);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #000}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lineman's Reel",
+    "overview": "The homepage plays like a short film about power in an Oklahoma home: sunrise, a storm knocks the grid out, the generator kicks in, the camera moves through the walls, an old fuse box becomes a new panel, the lights come on. Scroll is the playhead. Full-bleed pinned scenes alternate with plain lime, white and black type sections, so moving and still beats take turns.\n\nEverything wears the company's own clothes: the lime truck wrap, the black outlines of the bird logo, and the bird's blue and orange. Type is huge, condensed and uppercase like truck lettering. Imagery is generated electrical scenes, never stock people. The only real photos are the crew, the owner and the truck.",
+    "keyCharacteristics": [
+      "Pinned, scroll-scrubbed scenes (video or canvas frames) between flat color sections",
+      "Giant condensed uppercase headlines; masked and texture-filled words",
+      "Thick 3px black outlines and hard offset shadows on anything you can press",
+      "Lime is the action color; black is the frame; white is the page",
+      "Booking is always one tap away"
+    ],
+    "rules": [
+      {
+        "name": "The Lime Means Go Rule",
+        "body": "Lime marks the primary action. If something is lime and pressable, it books a job.",
+        "section": "colors"
+      },
+      {
+        "name": "The Findable Font Rule",
+        "body": "Expressive words are still real text: the hero h1 and every heading stay in the DOM as readable text for search, even when a masked or textured word carries the visual.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hard Shadow Rule",
+        "body": "Shadows are solid black offsets. Blur is never used.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Book Online (lime pill) visible in the hero, the closing lime panel and the navbar.",
+      "Do alternate a moving scene with a still type section.",
+      "Do keep every scroll effect off under `prefers-reduced-motion`.",
+      "Do keep keyframe offsets within [0, 1]."
+    ],
+    "donts": [
+      "Don't state the number of reviews; say every Google review is 5 stars.",
+      "Don't use real photos beyond the crew, owner and truck; never put text over a face.",
+      "Don't use blurred shadows, gradients on text, or two-tone headlines.",
+      "Don't break `tel:`/`sms:` links, `/book`, `/quote`, the chat widget, coupon popup or holiday section.",
+      "Don't restyle the private `/owner` dashboard; it keeps its dark theme."
+    ]
+  }
+}
