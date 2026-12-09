@@ -12,13 +12,28 @@ const LABELS: Record<"lead" | "call", string | undefined> = {
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    AhrefsAnalytics?: { sendEvent: (name: string) => void };
   }
 }
 
-export function trackConversion(kind: "lead" | "call") {
-  const label = LABELS[kind];
-  if (typeof window === "undefined" || !GADS_ID || !label || !window.gtag) return;
-  window.gtag("event", "conversion", { send_to: `${GADS_ID}/${label}` });
+/**
+ * Records a lead or a call/text tap everywhere we measure:
+ * Google Ads (conversion), Google Analytics 4 (event) and Ahrefs Web Analytics (custom event).
+ * `detail` is "call" or "text" for phone taps.
+ */
+export function trackConversion(kind: "lead" | "call", detail?: "call" | "text") {
+  if (typeof window === "undefined") return;
+  const eventName = kind === "lead" ? "generate_lead" : detail === "text" ? "text_click" : "phone_call_click";
+  try {
+    if (window.gtag) {
+      const label = LABELS[kind];
+      if (GADS_ID && label) window.gtag("event", "conversion", { send_to: `${GADS_ID}/${label}` });
+      if (GA4_ID) window.gtag("event", eventName, { send_to: GA4_ID });
+    }
+    window.AhrefsAnalytics?.sendEvent(eventName);
+  } catch {
+    /* tracking must never break the page */
+  }
 }
 
 // Remembers that this visitor arrived from a Google Ads click (gclid/gbraid/wbraid in the URL)

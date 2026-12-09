@@ -10,7 +10,7 @@ export function GoogleAds() {
     const onClick = (e: MouseEvent) => {
       // Taps on "Call" and "Text" links both count as a Website Call Click (we advertise "text or call us").
       const link = (e.target as HTMLElement | null)?.closest?.('a[href^="tel:"], a[href^="sms:"]');
-      if (link) trackConversion("call");
+      if (link) trackConversion("call", link.getAttribute("href")?.startsWith("sms:") ? "text" : "call");
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
