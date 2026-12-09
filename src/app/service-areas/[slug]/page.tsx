@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: `${title} | Early Birds Electric`,
       description,
       url: `/service-areas/${area.slug}`,
-      images: [{ url: "/og-sunrise.jpg", width: 1200, height: 630 }],
+      images: [{ url: "/og-early-birds.jpg", width: 1200, height: 630 }],
     },
   };
 }
