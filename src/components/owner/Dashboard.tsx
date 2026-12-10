@@ -149,7 +149,7 @@ export function Dashboard({ name }: { name: string }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex items-center justify-between gap-3 py-3">
             <div className="flex items-center gap-3 min-w-0">
-              <Image src="/eb-logo-white.png" alt="" width={340} height={369} className="h-11 w-auto" />
+              <Image src="/eb-logo-white.png" alt="Early Birds Electric logo" width={340} height={369} className="h-11 w-auto" />
               <div className="min-w-0">
                 <h1 className="truncate text-base sm:text-lg font-bold text-white">Early Birds Dashboard</h1>
                 <p className="truncate text-xs text-slate-400">

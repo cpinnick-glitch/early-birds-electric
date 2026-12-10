@@ -47,7 +47,7 @@ export function Navbar() {
             >
               <Image
                 src="/eb-logo-sticker.png"
-                alt=""
+                alt="Early Birds Electric logo"
                 width={673}
                 height={728}
                 priority
