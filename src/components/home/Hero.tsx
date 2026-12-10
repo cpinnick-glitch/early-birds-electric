@@ -79,7 +79,7 @@ function HeroCopy({ onDark }: { onDark: boolean }) {
               <Star key={i} className="w-4 h-4 fill-beak text-beak" />
             ))}
           </span>
-          Every Google review is 5 stars
+          5-star rated on Google
         </li>
         <li>A+ with the BBB</li>
         <li>Licensed &amp; insured</li>

@@ -125,7 +125,7 @@ export function QuoteForm() {
         {step === 0 && (
           <motion.div key="step0" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
             <h2 className="text-2xl font-black text-ink mb-2">Your Contact Info</h2>
-            <p className="text-ink/65 text-xs mb-6">Address is optional; everything else is required</p>
+            <p className="text-ink/65 text-xs mb-6">Address and city are optional; everything else is required</p>
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>

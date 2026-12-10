@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Phone, MessageSquare } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
+import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
 
 const APPLY_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSd3Uu5nVYmqx9lcQKTGAj8Uw5DcB0jvHZJBr9EqEhUC0G6auA/viewform?usp=header";
@@ -24,17 +25,6 @@ const SERVICES_LINKS = [
   { href: "/services/emergency-electrician", label: "Emergency Electrician" },
 ];
 
-const AREA_LINKS = [
-  { name: "Oklahoma City", slug: "oklahoma-city" },
-  { name: "Choctaw", slug: "choctaw" },
-  { name: "Edmond", slug: "edmond" },
-  { name: "Norman", slug: "norman" },
-  { name: "Midwest City", slug: "midwest-city" },
-  { name: "Yukon", slug: "yukon" },
-  { name: "Moore", slug: "moore" },
-  { name: "Jones", slug: "jones" },
-  { name: "Harrah", slug: "harrah" },
-];
 
 export function Footer() {
   const digits = COMPANY.phone.replace(/[^\d+]/g, "");
@@ -87,8 +77,8 @@ export function Footer() {
           </div>
           <div>
             <h2 className={colHead}>Service areas</h2>
-            <ul className="space-y-2">
-              {AREA_LINKS.map((a) => (
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
+              {SERVICE_AREAS.map((a) => (
                 <li key={a.slug}><Link href={`/service-areas/${a.slug}`} className={linkCls}>{a.name}, OK</Link></li>
               ))}
             </ul>
