@@ -22,7 +22,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What areas do you serve?",
-    a: "We're based in Choctaw, OK and serve the entire OKC metro including Oklahoma City, Edmond, Norman, Midwest City, Yukon, Moore, Jones, Del City, Nichols Hills, Harrah, Mustang, Spencer, Nicoma Park, Goldsby, Kingfisher, and surrounding communities.",
+    a: "We're based in Choctaw, OK and serve the entire OKC metro including Oklahoma City, Edmond, Norman, Midwest City, Yukon, Moore, Jones, Del City, Nichols Hills, Harrah, Mustang, Spencer, Nicoma Park, Goldsby, Kingfisher, Chickasha, and surrounding communities.",
   },
   {
     q: "Do you offer virtual estimates?",

@@ -105,13 +105,14 @@ export const SERVICE_SEO: ServiceSEO[] = [
     id: "panel-upgrades",
     slug: "panel-upgrades",
     keyword: "panel upgrade",
-    metaTitle: "Electrical Panel Upgrade in Oklahoma City",
+    metaTitle: "Electrical Panel Upgrade & Replacement in Oklahoma City",
     metaDesc:
-      "Electrical panel upgrades and 200-amp service upgrades in Oklahoma City. Permitted, inspected work by a licensed electrician. Call or text (405) 615-8414.",
+      "Electrical panel upgrades, breaker box replacement and 200-amp service upgrades in Oklahoma City. Permitted, inspected work by a licensed electrician. Call or text (405) 615-8414.",
     h1: "Electrical Panel Upgrades in Oklahoma City",
     intro: [
-      "Your electrical panel is the heart of your home's power. Older panels, and panels that are simply too small for today's appliances, EV chargers and HVAC systems, can overheat, trip constantly or become a fire risk.",
-      "Early Birds Electric replaces outdated panels and upgrades homes to 200-amp service across the Oklahoma City metro. We pull the permit, coordinate with the utility when needed, and leave you with a clean, labeled panel that's ready for the future.",
+      "Your electrical panel (the breaker box) is the heart of your home's power. Older panels, and panels that are simply too small for today's appliances, EV chargers and HVAC systems, can overheat, trip constantly or become a fire risk.",
+      "Early Birds Electric replaces outdated panels and upgrades homes to 200-amp service across the Oklahoma City metro, from Edmond and Yukon to Norman, Moore, Midwest City and Del City. We pull the permit, coordinate with the utility when needed, and leave you with a clean, labeled panel that's ready for the future.",
+      "Some older homes still have panel brands that home inspectors and insurance companies commonly flag, like Federal Pacific (Stab-Lok) and Zinsco. If yours is one of them, or you're not sure, send us a photo of the panel and we'll tell you honestly whether it needs to be replaced.",
     ],
     signsTitle: "Signs you may need a panel upgrade",
     signs: [
@@ -121,8 +122,13 @@ export const SERVICE_SEO: ServiceSEO[] = [
       "The panel is warm, buzzing, rusty or shows scorch marks",
       "You're adding an EV charger, hot tub, shop or addition",
       "Your insurance company or home inspector flagged the panel",
+      "You have an older Federal Pacific or Zinsco panel, or still have fuses",
     ],
     faqs: [
+      {
+        q: "What's the difference between a panel replacement and a panel upgrade?",
+        a: "A panel replacement swaps an old or unsafe breaker box for a new one, usually at the same size. A panel upgrade also increases how much power your home can use, most often from 100 amps to 200 amps. Many jobs are both.",
+      },
       {
         q: "How long does a panel upgrade take?",
         a: "Most panel replacements are done in one day. Your power will be off for part of that day while we swap the panel.",
@@ -134,6 +140,14 @@ export const SERVICE_SEO: ServiceSEO[] = [
       {
         q: "Do I need 200-amp service?",
         a: "Many homes do, especially if you're adding an EV charger, electric HVAC or a shop. We'll look at your current load and tell you honestly what you need.",
+      },
+      {
+        q: "Should I replace a Federal Pacific or Zinsco panel?",
+        a: "These panels are often flagged by home inspectors and insurance companies. Send us a photo of your panel and its label, and we'll tell you what you have and whether we recommend replacing it.",
+      },
+      {
+        q: "How much does a panel upgrade cost in Oklahoma City?",
+        a: "It depends on your panel size, where the meter and panel are, and whether the service from the utility needs to change. Text us a photo of your panel and meter and we can usually give you an upfront price before we come out.",
       },
     ],
     related: ["ev-charger-installation", "home-rewiring", "generator-installation"],
@@ -806,7 +820,7 @@ export const CITY_SEO: CitySEO[] = [
     slug: "mustang",
     intro:
       "Mustang keeps growing, and we're growing with it. We wire new construction and additions and handle repairs, EV chargers and panel upgrades for existing homes.",
-    nearby: ["yukon", "oklahoma-city"],
+    nearby: ["yukon", "oklahoma-city", "chickasha"],
     local: {
       heading: "Electrical work in Mustang homes",
       paras: [
@@ -875,7 +889,7 @@ export const CITY_SEO: CitySEO[] = [
     slug: "goldsby",
     intro:
       "Goldsby is growing fast, and new homes need wiring done right. We handle new construction rough-in and finish, plus panel upgrades, EV chargers and generator hookups for existing homes.",
-    nearby: ["norman", "moore"],
+    nearby: ["norman", "moore", "chickasha"],
     local: {
       heading: "Electrical work in Goldsby homes",
       paras: [
@@ -897,23 +911,60 @@ export const CITY_SEO: CitySEO[] = [
   {
     slug: "kingfisher",
     intro:
-      "We serve Kingfisher homeowners and builders with new construction wiring, panel upgrades, generator hookups and repairs, including acreage homes and shops.",
-    nearby: ["oklahoma-city", "edmond"],
+      "Early Birds Electric serves Kingfisher businesses, homeowners and builders: commercial electrical repairs and upgrades, new construction wiring, panel upgrades, generator hookups and shop wiring for acreage properties.",
+    nearby: ["oklahoma-city", "edmond", "yukon"],
     local: {
-      heading: "Electrical work in Kingfisher homes",
+      heading: "Commercial and residential electrical work in Kingfisher",
       paras: [
-        "Kingfisher is about 45 minutes northwest of Oklahoma City and is the county seat of Kingfisher County. Many properties are farms and acreage with shops, barns, well pumps and long runs from the main service.",
-        "We serve Kingfisher-area homeowners and builders with new construction wiring, panel upgrades, sub-panels for outbuildings and generator hookups. Text or call to schedule, since we plan trips out this way.",
+        "Kingfisher is about 45 minutes northwest of Oklahoma City and is the county seat of Kingfisher County. A lot of the work out here is on farms and acreage, with shops, barns, well pumps and long runs from the main service.",
+        "We also work for Kingfisher businesses: offices, shops, storefronts and warehouses. That includes troubleshooting and repairs, adding circuits for new equipment, lighting upgrades, service and panel upgrades, and wiring for new builds and remodels. Tell us what's going on and we'll give you an upfront price before work starts.",
+        "Because we plan our trips out this way, text or call to get on the schedule. If you can send a few photos first, we can often price the job before we drive out.",
       ],
     },
     localFaqs: [
+      {
+        q: "Do you do commercial electrical work in Kingfisher?",
+        a: "Yes. We're a licensed commercial and residential electrical contractor. In Kingfisher we handle repairs, new circuits for equipment, lighting, panel and service upgrades, and new construction wiring for businesses.",
+      },
       {
         q: "Do you travel to Kingfisher?",
         a: "Yes. We schedule work in the Kingfisher area. Text or call and we'll set a time and give you an upfront price.",
       },
       {
+        q: "Can you upgrade the electrical service for my shop or business?",
+        a: "Yes. If you're adding equipment or keep tripping breakers, we'll look at your load and upgrade the panel or service so it can handle it, with the permit and inspection handled for you.",
+      },
+      {
         q: "Can you wire a new shop or barn on my property?",
         a: "Yes. We run the feeder, install a sub-panel, and wire lights and outlets for the building.",
+      },
+    ],
+  },
+  {
+    slug: "chickasha",
+    intro:
+      "Early Birds Electric serves Chickasha and Grady County homes and businesses: emergency electrical calls, panel upgrades, generator installs, repairs and new construction wiring, all by a licensed electrician with an upfront price.",
+    nearby: ["mustang", "yukon", "norman", "goldsby"],
+    local: {
+      heading: "Electrical work in Chickasha homes and businesses",
+      paras: [
+        "Chickasha is the county seat of Grady County, about 45 minutes southwest of Oklahoma City off the H.E. Bailey Turnpike. Homes here range from older houses near downtown to newer builds and acreage outside of town, and a lot of them are working with panels and wiring that weren't built for today's loads.",
+        "Most of our Chickasha calls are panel upgrades, standby generators and problems that can't wait: a breaker that won't reset, part of the house without power, or an outlet that's hot or smells like it's burning. If it's an emergency, text or call us and we'll tell you how fast we can get there.",
+        "Ice storms and spring storms knock out power across Grady County. A standby generator with a proper transfer switch, plus whole-home surge protection, keeps your house running and protects your electronics when the power comes back.",
+      ],
+    },
+    localFaqs: [
+      {
+        q: "Do you offer emergency electrical service in Chickasha?",
+        a: "Yes. Text or call us at (405) 615-8414. Our regular hours are Monday through Friday, 7 AM to 6 PM, and we take emergency calls on weekends.",
+      },
+      {
+        q: "Do you do panel upgrades in Chickasha?",
+        a: "Yes. We replace outdated panels and upgrade Chickasha homes to 200-amp service. We pull the permit, coordinate with the utility and schedule the inspection.",
+      },
+      {
+        q: "Can you install a standby generator in Chickasha?",
+        a: "Yes. We size the generator for your home, install the transfer switch and handle the permit, so your house switches over on its own when the power goes out.",
       },
     ],
   },

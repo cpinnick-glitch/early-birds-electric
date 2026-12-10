@@ -99,7 +99,13 @@ export const SERVICE_AREAS: ServiceArea[] = [
   {
     name: "Kingfisher",
     county: "Kingfisher County",
-    description: "Residential and new construction wiring in Kingfisher.",
+    description: "Commercial, residential and new construction electrical work in Kingfisher.",
     slug: "kingfisher",
+  },
+  {
+    name: "Chickasha",
+    county: "Grady County",
+    description: "Emergency calls, panel upgrades, generators and repairs in Chickasha.",
+    slug: "chickasha",
   },
 ];
