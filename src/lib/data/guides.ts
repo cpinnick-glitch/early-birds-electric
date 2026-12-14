@@ -28,9 +28,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "breaker-keeps-tripping",
     title: "Why Does My Breaker Keep Tripping?",
-    metaTitle: "Why Does My Breaker Keep Tripping? | OKC Electrician",
+    metaTitle: "Breaker Keeps Tripping? 5 Causes + When to Call | OKC",
     metaDesc:
-      "Breaker keeps tripping or won't reset? Learn the common causes, what you can safely check yourself, and when to call a licensed Oklahoma City electrician. Text or call (405) 615-8414.",
+      "Breaker keeps tripping or won't reset? See the 5 most common causes, the 2-minute checks you can do safely, and when it's time for an electrician. Local OKC help: (405) 615-8414.",
     searches: ["breaker keeps tripping", "breaker keeps tripping after reset", "can't reset tripped breaker", "why does my circuit breaker trip", "furnace trips breaker"],
     intro: [
       "A breaker that trips is doing its job: it shuts off power before a wire can overheat. But a breaker that trips again and again is telling you something is wrong on that circuit, and it's not something to keep ignoring.",
@@ -85,9 +85,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "outlet-not-working",
     title: "Outlet Not Working? Common Causes and Fixes",
-    metaTitle: "Outlet Not Working? Causes & Fixes | OKC Electrician",
+    metaTitle: "Outlet Not Working? Check These 4 Things First | OKC",
     metaDesc:
-      "Outlet stopped working, bathroom outlets dead, or an outlet with power that won't run anything? Simple checks to try first and when to call a licensed OKC electrician. (405) 615-8414.",
+      "Outlet dead but the breaker isn't tripped? Check these 4 things first (most take 2 minutes). If it's still out, a licensed OKC electrician can fix it fast. Call or text (405) 615-8414.",
     searches: ["outlet not working", "bathroom outlet stopped working", "outlet has power but nothing works when plugged in", "no power to outlets", "some outlets in house not working"],
     intro: [
       "A dead outlet is one of the most common calls we get. Sometimes it's a two-second fix like a tripped GFCI. Other times it's a loose wire inside the wall that needs a licensed electrician.",
@@ -136,9 +136,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "gfci-outlet-keeps-tripping",
     title: "GFCI Outlet Keeps Tripping or Won't Reset",
-    metaTitle: "GFCI Outlet Keeps Tripping or Won't Reset? | OKC Electrician",
+    metaTitle: "GFCI Keeps Tripping or Won't Reset? Try This First | OKC",
     metaDesc:
-      "GFCI outlet keeps tripping, trips when it rains, or won't reset? Here's what causes it, what you can check, and when to call a licensed electrician in Oklahoma City.",
+      "GFCI outlet won't reset or keeps tripping, even after rain? Here's what's usually causing it, what to try first, and when it needs an electrician. OKC help: (405) 615-8414.",
     searches: ["gfci outlet keeps tripping", "gfci won't reset", "electric outlet keeps tripping", "gfci trips when it rains", "outdoor outlet keeps tripping"],
     intro: [
       "GFCI outlets protect you from shock in kitchens, bathrooms, garages and outdoors. When one keeps tripping, it's usually sensing moisture, a failing appliance or a wiring problem somewhere on the line.",
@@ -181,9 +181,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "lights-flickering",
     title: "Why Are My Lights Flickering?",
-    metaTitle: "Why Are My Lights Flickering? | OKC Electrician",
+    metaTitle: "Lights Flickering? Harmless vs. Dangerous Signs | OKC",
     metaDesc:
-      "Lights flickering, dimming when the AC kicks on, or LED can lights flickering? Learn which causes are harmless and which are warning signs. Text or call (405) 615-8414.",
+      "Flickering lights can be a loose bulb or a loose connection that's a fire risk. Learn how to tell the difference in a few minutes, and when to call an OKC electrician.",
     searches: ["lights flickering in house", "led can lights flickering", "light flickering on and off", "lights dim when ac turns on", "whole house lights flickering"],
     intro: [
       "Flickering lights can be as simple as a loose bulb or a dimmer that doesn't match your LED bulbs. But flickering across the whole house, or lights that dim and brighten, can point to a loose connection that needs attention.",
@@ -224,9 +224,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "power-out-in-part-of-house",
     title: "Power Out in Half the House? Here's What to Check",
-    metaTitle: "Half the House Has No Power? What to Check | OKC Electrician",
+    metaTitle: "Half the House Has No Power, No Breaker Tripped? Do This",
     metaDesc:
-      "Power out in part of the house but not all of it? Learn the common causes, the safe checks to try, and when to call a licensed Oklahoma City electrician right away.",
+      "Power out in part of the house but no breakers tripped? Here's what's going on, what to check in 5 minutes, and when to call. Local OKC electrician: (405) 615-8414.",
     searches: ["half my house has no power", "power out in part of house", "power out in half of house", "some rooms have no power", "electrical problem in house"],
     intro: [
       "When some rooms lose power but others still work, it's usually one of three things: a tripped breaker, a tripped GFCI, or a problem with one of the two \"legs\" of power coming into your home. That last one needs a professional or your utility.",
@@ -267,9 +267,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "what-size-generator-do-i-need",
     title: "What Size Generator Do I Need for My House?",
-    metaTitle: "What Size Generator Do I Need for My House? | OKC",
+    metaTitle: "What Size Generator for a 2,000 Sq Ft House? (Chart) | OKC",
     metaDesc:
-      "How big a generator does your home need? A simple guide to sizing a whole-house or portable generator for Oklahoma homes, from essentials-only to whole home. Free quote: (405) 615-8414.",
+      "Quick sizing chart for whole-house and portable generators by house size and what you want to run, plus the mistakes that leave you short on power. Free quote in OKC.",
     searches: ["what size generator do i need for my house", "how big of a generator do i need", "generator for 2000 sq ft house", "how big of a generator for 200 amp service", "what size generator will run a house"],
     intro: [
       "The right generator size depends less on square footage and more on what you want running when the power goes out. Covering the essentials takes a much smaller generator than running the whole house, AC included.",
@@ -315,9 +315,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "whole-house-generator-cost",
     title: "What Goes Into the Cost of a Whole-House Generator?",
-    metaTitle: "Whole-House Generator Cost With Installation | Oklahoma City",
+    metaTitle: "Whole-House Generator Cost Installed (2026) | Oklahoma City",
     metaDesc:
-      "Wondering what a whole-house generator costs installed? See what changes the price: generator size, transfer switch, gas line, permits and placement. Get an upfront quote in OKC.",
+      "What a whole-house generator really costs installed in Oklahoma City: unit, transfer switch, gas line, pad and permit, and what changes the price. Free on-site quote.",
     searches: ["whole house generator cost with installation", "generac generator cost", "how much does a whole home generac generator cost", "generac 22kw installed price", "cost of a whole house generator"],
     intro: [
       "The price of a whole-house generator depends on a lot more than the sticker price of the unit. Installation can vary a lot from home to home, so the honest answer is: it depends on your house. Here's what affects the total, so you know what to ask about.",
@@ -679,9 +679,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "home-ev-charger-installation",
     title: "What It Takes to Install a Home EV Charger",
-    metaTitle: "Home EV Charger Installation: Level 2, Tesla & 240V | OKC",
+    metaTitle: "Home EV Charger Installation Cost & Steps (Level 2) | OKC",
     metaDesc:
-      "Installing a Level 2 or Tesla charger at home? What you need, whether your panel can handle it, NEMA 14-50 vs. hardwired, and what affects the cost. Oklahoma City installs.",
+      "What it takes to install a Level 2 or Tesla charger at home in OKC: panel capacity, 240V circuit, permit and typical install steps. Free quote: (405) 615-8414.",
     searches: ["cost to install tesla charger at home", "level 2 charger installation", "240v outlet for car charger", "nema 14-50 outlet installation", "hard wired ev charger", "what is a home level 2 charger"],
     intro: [
       "A Level 2 charger runs on 240 volts and can charge most EVs overnight, much faster than a regular wall outlet. Installing one usually means a new dedicated circuit from your panel to the garage or driveway.",

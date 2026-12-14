@@ -28,9 +28,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // The home page already uses "Electrician in Oklahoma City, OK", so give this page its own title.
   const title =
     area.slug === "oklahoma-city"
-      ? "Oklahoma City Service Area | Local Licensed Electricians"
+      ? "OKC Electrician Near You | Licensed & Local Since 2013"
       : `Electrician in ${area.name}, OK`;
-  const description = `Licensed electrician serving ${area.name}, OK: repairs, panel upgrades, rewiring, EV chargers and generators. Upfront pricing. Call ${COMPANY.phone}.`;
+  const description =
+    area.slug === "oklahoma-city"
+      ? `Need an electrician in OKC? Early Birds Electric is a licensed, local OKC electrician for repairs, panel upgrades, rewiring, generators and EV chargers. Upfront pricing. Call or text ${COMPANY.phone}.`
+      : `Licensed electrician serving ${area.name}, OK: repairs, panel upgrades, rewiring, EV chargers and generators. Upfront pricing. Call ${COMPANY.phone}.`;
   return {
     title,
     description,

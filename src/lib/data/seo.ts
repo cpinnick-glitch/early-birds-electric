@@ -566,7 +566,7 @@ export const CITY_SEO: CitySEO[] = [
   {
     slug: "oklahoma-city",
     intro:
-      "From older neighborhoods near downtown to newer subdivisions on the edges of town, Oklahoma City homes need everything from panel upgrades to full rewires. Our crews work across OKC every week, so help is never far away.",
+      "Looking for an OKC electrician near you? From older neighborhoods near downtown to newer subdivisions on the edges of town, Oklahoma City homes need everything from panel upgrades to full rewires. Our licensed electricians work across OKC every week, so help is never far away.",
     nearby: ["midwest-city", "del-city", "nichols-hills", "edmond"],
     local: {
       heading: "Electrical work in Oklahoma City homes",
