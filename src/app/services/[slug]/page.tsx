@@ -9,6 +9,8 @@ import { SERVICE_SEO, serviceBySlug } from "@/lib/data/seo";
 import { guidesForService } from "@/lib/data/guides";
 import { COMPANY } from "@/lib/data/company";
 import { QuickQuoteForm } from "@/components/ui/QuickQuoteForm";
+import { HolidayDealBanner } from "@/components/service/HolidayDealBanner";
+import { reviewsForService } from "@/lib/data/serviceReviews";
 import { JsonLd, breadcrumbLd, faqLd, BUSINESS_REF, SITE_URL } from "@/components/seo/JsonLd";
 
 export const dynamicParams = false;
@@ -71,24 +73,29 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       <JsonLd data={faqLd(seo.faqs)} />
 
       {/* Hero */}
-      <section className="relative pt-24 pb-16 bg-gradient-to-b from-concrete to-paper overflow-hidden electric-grid">
+      <section className="relative pt-4 sm:pt-24 pb-16 bg-gradient-to-b from-concrete to-paper overflow-hidden electric-grid">
         <div className="absolute top-0 right-0 w-96 h-96 bg-electric-500/5 rounded-full blur-[80px]" />
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-1.5 text-sm text-ink/65 mb-6">
+          <nav aria-label="Breadcrumb" className="hidden sm:flex items-center justify-center gap-1.5 text-sm text-ink/65 mb-6">
             <Link href="/" className="hover:text-lime-deep">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <Link href="/services" className="hover:text-lime-deep">Services</Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-ink/85">{service.title}</span>
           </nav>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-ink mb-6 leading-tight">{seo.h1}</h1>
-          {seo.intro.map((p) => (
-            <p key={p.slice(0, 20)} className="text-ink/85 text-lg lg:text-xl max-w-3xl mx-auto mb-4 leading-relaxed">{p}</p>
-          ))}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8 mb-8">
+          <HolidayDealBanner />
+          <h1 className="text-[2.1rem] sm:text-5xl lg:text-6xl font-black text-ink mb-3 leading-tight">{seo.h1}</h1>
+          <p className="text-ink/85 text-lg lg:text-xl max-w-2xl mx-auto mb-2 leading-relaxed">
+            Licensed, local and upfront on price. Text or call and we&apos;ll tell you when we can be there.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mt-6 mb-4">
             <a href={`tel:${COMPANY.phone}`} className="inline-flex items-center justify-center gap-3 bg-electric-500 hover:bg-electric-400 text-black font-black text-lg h-14 px-8 rounded-full transition-all border-[3px] border-ink shadow-[4px_4px_0_#000] active:translate-x-1 active:translate-y-1 active:shadow-none">
               <Phone className="w-5 h-5" />
               {COMPANY.phone}
+            </a>
+            <a href={`sms:${COMPANY.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center justify-center gap-3 bg-paper hover:bg-concrete text-ink font-black text-lg h-14 px-8 rounded-full transition-all border-[3px] border-ink shadow-[4px_4px_0_#000] active:translate-x-1 active:translate-y-1 active:shadow-none">
+              <MessageSquare className="w-5 h-5" />
+              Text Us
             </a>
             <a href="#quote" className="inline-flex items-center justify-center gap-3 bg-ink/5 hover:bg-ink/10 border border-ink/40 text-ink font-bold text-lg h-14 px-8 rounded-xl transition-all">
               Get a Quote
@@ -99,6 +106,24 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-lime-deep" />Licensed & Insured</span>
             <span className="flex items-center gap-2"><Star className="w-4 h-4 text-lime-deep" />5-Star Rated on Google</span>
             <span className="flex items-center gap-2"><MessageSquare className="w-4 h-4 text-lime-deep" />Text or Call Us</span>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-3 max-w-5xl mx-auto mt-8 text-left" aria-label="Google reviews">
+            {reviewsForService(seo.slug).map((r) => (
+              <li key={r.author} className="bg-paper border-[2px] border-ink rounded-[12px] p-4">
+                <div className="flex gap-0.5 mb-2" aria-label="5 out of 5 stars">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Star key={i} className="w-4 h-4 fill-lime-deep text-lime-deep" aria-hidden />
+                  ))}
+                </div>
+                <p className="text-ink/85 text-sm leading-relaxed">&ldquo;{r.text}&rdquo;</p>
+                <p className="text-ink/65 text-xs font-bold mt-2">{r.author}, Google review</p>
+              </li>
+            ))}
+          </ul>
+          <div className="max-w-3xl mx-auto mt-10">
+            {seo.intro.map((p) => (
+              <p key={p.slice(0, 20)} className="text-ink/85 text-lg mb-4 leading-relaxed">{p}</p>
+            ))}
           </div>
         </div>
       </section>

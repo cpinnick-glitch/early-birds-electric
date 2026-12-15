@@ -29,13 +29,16 @@ export function CouponPopup() {
 
   useEffect(() => {
     if (Date.now() >= EXPIRES_AT) return;
+    // The holiday-deal banner on service pages can open the popup on demand.
+    const openNow = () => setOpen(true);
+    window.addEventListener("eb:open-coupon", openNow);
     let seen = false;
     try {
       seen = window.localStorage.getItem(STORAGE_KEY) === "1";
     } catch {
       seen = false;
     }
-    if (seen) return;
+    if (seen) return () => window.removeEventListener("eb:open-coupon", openNow);
     // Wait until the visitor starts using the page (scroll, tap or key), then show it shortly after.
     // Popping up on its own over a phone screen hurts Google's mobile ranking and page-speed score.
     let t: number | undefined;
@@ -46,6 +49,7 @@ export function CouponPopup() {
     };
     events.forEach((ev) => window.addEventListener(ev, start, { once: true, passive: true }));
     return () => {
+      window.removeEventListener("eb:open-coupon", openNow);
       events.forEach((ev) => window.removeEventListener(ev, start));
       if (t !== undefined) window.clearTimeout(t);
     };
