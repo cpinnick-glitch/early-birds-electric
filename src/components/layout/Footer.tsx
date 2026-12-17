@@ -96,6 +96,9 @@ export function Footer() {
               <li>
                 <a href={COMPANY.social.facebook} target="_blank" rel="noopener noreferrer" className={linkCls}>Facebook</a>
               </li>
+              <li>
+                <Link href="/privacy" className={linkCls}>Privacy Policy</Link>
+              </li>
             </ul>
           </div>
         </div>

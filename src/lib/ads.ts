@@ -4,6 +4,8 @@ export const GADS_ID = process.env.NEXT_PUBLIC_GADS_ID || "AW-18594925342";
 // Google Analytics 4 property "Early Birds Electric" (web stream measurement ID).
 export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || "G-4H11L56ZCD";
 export const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "GTM-KQ2VVF46";
+// Meta Pixel (Facebook/Instagram ads). Empty = pixel not loaded.
+export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
 const LABELS: Record<"lead" | "call", string | undefined> = {
   lead: process.env.NEXT_PUBLIC_GADS_LEAD_LABEL || "9pDvCJ_hjr8dEJ6W4KJF", // "Website Lead": booking / quote / contact form sent
   call: process.env.NEXT_PUBLIC_GADS_CALL_LABEL || "Zv6NCOe_p8AdEJ6W4KJF", // "Website Call Click": tap on the phone number
@@ -13,6 +15,7 @@ declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
     AhrefsAnalytics?: { sendEvent: (name: string) => void };
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -31,6 +34,7 @@ export function trackConversion(kind: "lead" | "call", detail?: "call" | "text")
       if (GA4_ID) window.gtag("event", eventName, { send_to: GA4_ID });
     }
     window.AhrefsAnalytics?.sendEvent(eventName);
+    window.fbq?.("track", kind === "lead" ? "Lead" : "Contact");
   } catch {
     /* tracking must never break the page */
   }

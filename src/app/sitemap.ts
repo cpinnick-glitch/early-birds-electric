@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/quote`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
     { url: `${BASE}/book`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
     { url: `${BASE}/guides`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ];
   const services = SERVICE_SEO.map((s) => ({
     url: `${BASE}/services/${s.slug}`,

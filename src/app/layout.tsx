@@ -9,6 +9,7 @@ import { COMPANY } from "@/lib/data/company";
 import { PublicChrome, SiteAnalytics } from "@/components/layout/PublicChrome";
 import { GoogleAds } from "@/components/analytics/GoogleAds";
 import { AhrefsAnalytics } from "@/components/analytics/AhrefsAnalytics";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
 import { SERVICE_SEO } from "@/lib/data/seo";
 
@@ -142,6 +143,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <StickyMobileCTA />
           <GoogleAds />
           <AhrefsAnalytics />
+          <MetaPixel />
         </PublicChrome>
         <SiteAnalytics />
       </body>
