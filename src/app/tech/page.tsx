@@ -7,5 +7,5 @@ export const dynamic = "force-dynamic";
 export default async function TechHome() {
   const session = await getTechSession();
   if (session) return <TechJobs name={session.name} />;
-  return <TechLogin roster={techRoster()} configured={isTechAuthConfigured()} />;
+  return <TechLogin roster={await techRoster()} configured={isTechAuthConfigured()} />;
 }

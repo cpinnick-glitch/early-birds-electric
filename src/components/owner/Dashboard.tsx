@@ -9,6 +9,7 @@ import type { PeriodKey } from "@/lib/owner/snapshot";
 import type { CampaignRow } from "@/lib/owner/reports";
 import { BarChart } from "./BarChart";
 import { PriceFlagsCard } from "./PriceFlagsCard";
+import { TechLoginsCard } from "./TechLoginsCard";
 import { Badge, Card, Empty, SectionError, Table, Td, Tile } from "./ui";
 import { ago, change, dateOnly, dateTime, dayHeading, duration, int, money, pct, phone, telHref, timeOnly } from "./format";
 
@@ -461,6 +462,9 @@ export function Dashboard({ name }: { name: string }) {
 
             {/* ---------- Tech price changes ---------- */}
             <PriceFlagsCard />
+
+            {/* ---------- Tech logins for the invoice tool ---------- */}
+            <TechLoginsCard />
 
             {/* ---------- Lead sources ---------- */}
             <Card id="sources" title="Where the work comes from" subtitle="By ServiceTitan campaign. Make sure every call and job gets the right campaign so this stays accurate.">

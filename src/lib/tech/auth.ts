@@ -1,14 +1,13 @@
 // PIN login for technicians at /tech (separate from the owner dashboard login).
 //
-// Env vars (Vercel, "sensitive"):
-//   TECH_USERS            JSON list. PINs are stored only as scrypt hashes:
-//                         [{"username":"russ","name":"Russ Brownfield","stTechId":2439,"hash":"scrypt$<salt>$<hash>"}]
-//                         Add, remove or re-PIN a tech by editing this list (Claude can do it).
-//   OWNER_SESSION_SECRET  signs the cookie (shared with the owner login; changing it logs everyone out)
+// Tech accounts live in the private Blob store (see ./store.ts): name, ServiceTitan tech id, email,
+// scrypt PIN hash and the owner-recoverable encrypted PIN. Techs set their own PIN from an emailed link.
+// OWNER_SESSION_SECRET signs the cookie (shared with the owner login; changing it logs everyone out).
 //
 // Cookie: "tech.username.version.expires.signature". Changing a tech's PIN or removing them logs them out.
 import { createHmac, scryptSync, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { isStoreConfigured, listTechs } from "./store";
 
 export const TECH_COOKIE = "eb_tech_session";
 export type TechAccount = { username: string; name: string; stTechId: number; hash: string };
@@ -20,41 +19,22 @@ function env(name: string): string {
   return (process.env[name] ?? "").trim();
 }
 
-let cachedRaw = "";
-let cachedAccounts: TechAccount[] = [];
-
-export function getTechAccounts(): TechAccount[] {
-  const raw = env("TECH_USERS");
-  if (raw === cachedRaw) return cachedAccounts;
-  let list: TechAccount[] = [];
-  try {
-    const parsed = JSON.parse(raw || "[]") as unknown;
-    if (Array.isArray(parsed)) {
-      list = parsed
-        .filter((a): a is Record<string, unknown> => !!a && typeof a === "object")
-        .map((a) => ({
-          username: String(a.username ?? "").trim().toLowerCase(),
-          name: String(a.name ?? a.username ?? "").trim(),
-          stTechId: Number(a.stTechId ?? 0),
-          hash: String(a.hash ?? ""),
-        }))
-        .filter((a) => /^[a-z0-9._-]{2,40}$/.test(a.username) && a.stTechId > 0 && a.hash.startsWith("scrypt$"));
-    }
-  } catch {
-    console.error("[tech-auth] TECH_USERS is not valid JSON");
-  }
-  cachedRaw = raw;
-  cachedAccounts = list;
-  return list;
+/** Techs who have set a PIN and can sign in. */
+export async function getTechAccounts(): Promise<TechAccount[]> {
+  const techs = await listTechs();
+  return techs
+    .filter((t) => t.stTechId > 0 && (t.pinHash ?? "").startsWith("scrypt$"))
+    .map((t) => ({ username: t.username, name: t.name, stTechId: t.stTechId, hash: t.pinHash as string }));
 }
 
 export function isTechAuthConfigured(): boolean {
-  return env("OWNER_SESSION_SECRET").length >= 32 && getTechAccounts().length > 0;
+  return env("OWNER_SESSION_SECRET").length >= 32 && isStoreConfigured();
 }
 
 /** Names for the "Who are you?" buttons. No PIN data leaves the server. */
-export function techRoster(): { username: string; name: string }[] {
-  return getTechAccounts()
+export async function techRoster(): Promise<{ username: string; name: string }[]> {
+  if (!isTechAuthConfigured()) return [];
+  return (await getTechAccounts())
     .map((a) => ({ username: a.username, name: a.name }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -83,10 +63,10 @@ function verifyHash(pin: string, stored: string): boolean {
 
 const DUMMY_HASH = "scrypt$ZWFybHliaXJkc3RlY2g$" + Buffer.alloc(32, 9).toString("base64url");
 
-export function checkTechLogin(username: string, pin: string): TechAccount | null {
+export async function checkTechLogin(username: string, pin: string): Promise<TechAccount | null> {
   const u = username.trim().toLowerCase();
   if (!u || !/^\d{4,8}$/.test(pin) || !isTechAuthConfigured()) return null;
-  const account = getTechAccounts().find((a) => a.username === u);
+  const account = (await getTechAccounts()).find((a) => a.username === u);
   const ok = verifyHash(pin, account?.hash ?? DUMMY_HASH);
   return ok && account ? account : null;
 }
@@ -101,7 +81,7 @@ export function createTechSessionValue(a: TechAccount): { value: string; expires
   return { value: `${data}.${sign(data)}`, expires };
 }
 
-export function verifyTechSessionValue(value: string | undefined | null): TechSession | null {
+export async function verifyTechSessionValue(value: string | undefined | null): Promise<TechSession | null> {
   if (!value || !isTechAuthConfigured()) return null;
   const parts = value.split(".");
   if (parts.length !== 5 || parts[0] !== "tech") return null;
@@ -115,7 +95,7 @@ export function verifyTechSessionValue(value: string | undefined | null): TechSe
   } catch {
     return null;
   }
-  const a = getTechAccounts().find((x) => x.username === username);
+  const a = (await getTechAccounts()).find((x) => x.username === username);
   if (!a || versionOf(a) !== version) return null;
   return { username: a.username, name: a.name || a.username, stTechId: a.stTechId };
 }

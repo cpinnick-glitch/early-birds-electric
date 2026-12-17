@@ -132,7 +132,7 @@ export function TechLogin({ roster, configured }: { roster: { username: string; 
   );
 }
 
-function PinKey({ children, onClick, disabled, label }: { children: React.ReactNode; onClick: () => void; disabled?: boolean; label?: string }) {
+export function PinKey({ children, onClick, disabled, label }: { children: React.ReactNode; onClick: () => void; disabled?: boolean; label?: string }) {
   return (
     <button
       type="button"

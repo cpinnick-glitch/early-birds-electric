@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
   if (locked > 0) {
     return NextResponse.json({ error: `Too many wrong PINs. Wait ${locked} minute${locked === 1 ? "" : "s"} or call the office.` }, { status: 429 });
   }
-  const account = checkTechLogin(username, pin);
+  const account = await checkTechLogin(username, pin);
   if (!account) {
     recordFailedTechLogin(ipKey);
     recordFailedTechLogin(userKey);
