@@ -66,7 +66,8 @@ export async function listTechs(fresh = false): Promise<TechRecord[]> {
 /** Apply a change to the tech list and save it. Retries if someone else saved in between. */
 export async function updateTechs<T>(change: (techs: TechRecord[]) => T): Promise<T> {
   if (!isStoreConfigured()) throw new Error("Tech login storage isn't set up.");
-  for (let attempt = 0; attempt < 4; attempt++) {
+  const waits = [300, 800, 1500, 2500, 4000]; // the store can take a moment to show the last save
+  for (let attempt = 0; attempt <= waits.length; attempt++) {
     const { techs, etag } = await readFile();
     const result = change(techs);
     const body = JSON.stringify({ version: 1, techs } satisfies FileShape, null, 2);
@@ -82,7 +83,8 @@ export async function updateTechs<T>(change: (techs: TechRecord[]) => T): Promis
       return result;
     } catch (err) {
       const conflict = err instanceof BlobPreconditionFailedError || /already exists/i.test((err as Error).message);
-      if (!conflict || attempt === 3) throw err;
+      if (!conflict || attempt === waits.length) throw err;
+      await new Promise((r) => setTimeout(r, waits[attempt]));
     }
   }
   throw new Error("Couldn't save. Try again.");
