@@ -2,6 +2,9 @@
 import { stFetch } from "@/lib/servicetitan";
 import { pricebookIndex } from "./pricebook";
 import type { InvoiceLine, SaveRequest, TechInvoice, TechJob } from "./types";
+import { ST_TECHNICIANS } from "./roster";
+
+const TECH_NAMES = new Map(ST_TECHNICIANS.map((t) => [t.id, t.name]));
 
 type Page<T> = { data?: T[]; hasMore?: boolean };
 type StAppt = { id: number; jobId: number; start: string; end?: string | null; status?: string };
@@ -177,6 +180,7 @@ export async function getTechInvoice(jobId: number): Promise<TechInvoice | null>
       quantity: num(it.quantity),
       price: round2(num(it.price)),
       pricebookPrice: sku ? sku.price : null,
+      addedBy: it.technicianId ? (TECH_NAMES.get(it.technicianId) ?? "Another tech") : null,
     };
   });
   const exported = Boolean(inv.exportId);
@@ -202,7 +206,7 @@ export class SaveError extends Error {}
 export async function saveTechInvoice(
   req: SaveRequest,
   tech: { stTechId: number; name: string },
-): Promise<{ priceChanges: { name: string; from: number; to: number; qty: number; reason: string }[] }> {
+): Promise<{ priceChanges: { name: string; from: number; to: number; qty: number; reason: string }[]; activity: string[] }> {
   const inv = await findInvoice(req.jobId);
   if (!inv) throw new SaveError("This job doesn't have an invoice yet in ServiceTitan.");
   if (inv.exportId) throw new SaveError("This invoice was already sent to QuickBooks, so it can't be changed here. Call the office.");
@@ -220,6 +224,8 @@ export async function saveTechInvoice(
 
   const priceChanges: { name: string; from: number; to: number; qty: number; reason: string }[] = [];
   const items: Record<string, unknown>[] = [];
+  const activity: string[] = [];
+  const itemName = (sku: { name: string } | undefined, ex?: StInvoiceItem) => strip(sku?.name || ex?.skuName || ex?.description || "Item");
   for (const l of merged.values()) {
     const qty = Math.round(Number(l.quantity) * 100) / 100;
     if (!(qty > 0) || qty > 10000) throw new SaveError("Every quantity has to be at least 1.");
@@ -239,20 +245,38 @@ export async function saveTechInvoice(
     }
     if (ex) {
       if (round2(num(ex.quantity)) === qty && round2(num(ex.price)) === price) continue; // unchanged
+      const was = round2(num(ex.quantity));
+      activity.push(`Changed ${itemName(sku, ex)}: qty ${was} -> ${qty}${round2(num(ex.price)) !== price ? `, $${round2(num(ex.price)).toFixed(2)} -> $${price.toFixed(2)} each` : ""}`);
       items.push({ id: ex.id, quantity: qty, unitPrice: price, description: ex.description ?? sku?.desc ?? sku?.name ?? "" });
     } else {
       items.push({ skuId: l.skuId, quantity: qty, unitPrice: price, description: sku!.desc || sku!.name, technicianId: tech.stTechId });
+      activity.push(`Added ${itemName(sku)} x${qty} @ $${price.toFixed(2)}`);
     }
   }
 
   for (const id of req.removeItemIds) {
-    if (!existing.has(id)) continue;
+    const ex = existing.get(id);
+    if (!ex) continue;
+    activity.push(`Removed ${itemName(ex.skuId ? pb.get(ex.skuId) : undefined, ex)} x${round2(num(ex.quantity))}`);
     await stFetch(`/accounting/v2/tenant/{tenant}/invoices/${inv.id}/items/${id}`, { method: "DELETE" });
   }
   if (items.length) {
     await stFetch(`/accounting/v2/tenant/{tenant}/invoices/${inv.id}`, { method: "PATCH", body: JSON.stringify({ items }) });
   }
-  return { priceChanges };
+  return { priceChanges, activity };
+}
+
+/** Leaves an office-only note on the job saying which tech changed the invoice and what they did. */
+export async function noteInvoiceActivity(jobId: number, techName: string, activity: string[]): Promise<boolean> {
+  if (!activity.length) return true;
+  const text = `INVOICE UPDATED by ${techName} (tech invoice tool):\n` + activity.map((a) => `- ${a}`).join("\n");
+  try {
+    await stFetch(`/jpm/v2/tenant/{tenant}/jobs/${jobId}/notes`, { method: "POST", body: JSON.stringify({ text: text.slice(0, 3900), pinToTop: false }) });
+    return true;
+  } catch (err) {
+    console.error("[tech] couldn't add invoice activity note:", (err as Error).message);
+    return false;
+  }
 }
 
 /** Leaves an internal note on the job (office only, not the customer) for every price change. */

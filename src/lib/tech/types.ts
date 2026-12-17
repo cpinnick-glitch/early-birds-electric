@@ -42,6 +42,7 @@ export type InvoiceLine = {
   quantity: number;
   price: number; // unit price charged
   pricebookPrice: number | null;
+  addedBy: string | null; // tech who added the line (from the invoice item's technician in ServiceTitan)
 };
 
 export type TechInvoice = {

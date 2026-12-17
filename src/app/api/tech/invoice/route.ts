@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getTechSession } from "@/lib/tech/auth";
-import { SaveError, getTechInvoice, notePriceChanges, saveTechInvoice, techOwnsJob } from "@/lib/tech/servicetitan";
+import { SaveError, getTechInvoice, noteInvoiceActivity, notePriceChanges, saveTechInvoice, techOwnsJob } from "@/lib/tech/servicetitan";
 import type { SaveRequest } from "@/lib/tech/types";
 
 export const dynamic = "force-dynamic";
@@ -57,8 +57,8 @@ export async function POST(req: NextRequest) {
     if (!(await techOwnsJob(s.stTechId, body.jobId))) {
       return NextResponse.json({ error: "This job isn't assigned to you." }, { status: 403, headers: NO_STORE });
     }
-    const { priceChanges } = await saveTechInvoice(body, { stTechId: s.stTechId, name: s.name });
-    const noted = await notePriceChanges(body.jobId, s.name, priceChanges);
+    const { priceChanges, activity } = await saveTechInvoice(body, { stTechId: s.stTechId, name: s.name });
+    const [noted] = await Promise.all([notePriceChanges(body.jobId, s.name, priceChanges), noteInvoiceActivity(body.jobId, s.name, activity)]);
     const invoice = await getTechInvoice(body.jobId);
     return NextResponse.json({ ok: true, invoice, priceChangesNoted: noted }, { headers: NO_STORE });
   } catch (err) {

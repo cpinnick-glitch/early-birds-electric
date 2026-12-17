@@ -17,6 +17,7 @@ type Line = {
   pbPrice: number | null;
   reason: string;
   orig: { qty: number; price: number } | null; // as saved in ServiceTitan
+  addedBy?: string | null;
 };
 
 const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -33,6 +34,7 @@ function toLines(inv: TechInvoice): Line[] {
     qty: l.quantity,
     price: l.price,
     pbPrice: l.pricebookPrice,
+    addedBy: l.addedBy,
     reason: "",
     orig: { qty: l.quantity, price: l.price },
   }));
@@ -248,6 +250,7 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
                   <div className="text-xl font-bold leading-tight">{l.name}</div>
                   {l.desc && l.desc.toLowerCase() !== l.name.toLowerCase() && <div className="mt-1 text-base text-neutral-700">{l.desc}</div>}
                   {!l.orig && <span className="mt-2 inline-block rounded-full bg-black px-3 py-0.5 text-sm font-bold text-white">NEW, NOT SAVED</span>}
+                  {l.orig && l.addedBy && <div className="mt-1 text-base text-neutral-600">Added by {l.addedBy}</div>}
                   {l.skuId === null && <div className="mt-1 text-base font-semibold text-neutral-600">Added in ServiceTitan. Change it there.</div>}
                 </div>
                 {editable(l) && (
