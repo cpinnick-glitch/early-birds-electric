@@ -99,6 +99,9 @@ export function Footer() {
               <li>
                 <Link href="/privacy" className={linkCls}>Privacy Policy</Link>
               </li>
+              <li>
+                <Link href="/tech" prefetch={false} className={linkCls}>Tech Login</Link>
+              </li>
             </ul>
           </div>
         </div>
