@@ -47,13 +47,6 @@ export async function POST(req: NextRequest) {
       const tech = await upsertTech({ name: String(body.name ?? ""), email: String(body.email ?? ""), stTechId: Number(body.stTechId) });
       return NextResponse.json({ ok: true, tech }, { headers: NO_STORE });
     }
-    if (action === "diag") {
-      const { head, get } = await import("@vercel/blob");
-      const h = await head("tech/accounts.json").catch((e: Error) => ({ error: e.message }));
-      const g = await get("tech/accounts.json", { access: "private", useCache: false });
-      const text = g?.stream ? await new Response(g.stream).text() : "";
-      return NextResponse.json({ head: h, getEtag: g?.blob.etag, getStatus: g?.statusCode, techCount: (text.match(/"username"/g) ?? []).length, cacheHeaders: { age: g?.headers.get("age"), cache: g?.headers.get("x-vercel-cache"), cc: g?.headers.get("cache-control") } }, { headers: NO_STORE });
-    }
     if (action === "send") return NextResponse.json({ ok: true, tech: await sendSetupEmail(username) }, { headers: NO_STORE });
     if (action === "remove") {
       if (role !== "owner") return NextResponse.json({ error: "Only the owner can remove a tech." }, { status: 403, headers: NO_STORE });

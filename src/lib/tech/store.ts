@@ -46,7 +46,9 @@ async function readFile(): Promise<{ techs: TechRecord[]; etag: string | null }>
   if (!res || res.statusCode !== 200) return { techs: [], etag: null };
   const text = await new Response(res.stream).text();
   const parsed = JSON.parse(text) as FileShape;
-  return { techs: Array.isArray(parsed.techs) ? parsed.techs : [], etag: res.blob.etag };
+  // Reads can come back compressed with a "weak" tag (W/"..."); saves need the plain tag.
+  const etag = res.blob.etag ? res.blob.etag.replace(/^W\//, "") : null;
+  return { techs: Array.isArray(parsed.techs) ? parsed.techs : [], etag };
 }
 
 export async function listTechs(fresh = false): Promise<TechRecord[]> {
