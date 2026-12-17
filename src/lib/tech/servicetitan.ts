@@ -175,7 +175,7 @@ export async function getTechInvoice(jobId: number): Promise<TechInvoice | null>
     return {
       itemId: it.id,
       skuId: it.skuId ?? null,
-      name: strip(it.skuName || it.displayName || sku?.name || it.description || "Item"),
+      name: strip(sku?.name || it.skuName || it.displayName || it.description || "Item"), // live pricebook name first
       description: strip(it.description || sku?.desc || ""),
       quantity: num(it.quantity),
       price: round2(num(it.price)),
@@ -206,7 +206,11 @@ export class SaveError extends Error {}
 export async function saveTechInvoice(
   req: SaveRequest,
   tech: { stTechId: number; name: string },
-): Promise<{ priceChanges: { name: string; from: number; to: number; qty: number; reason: string }[]; activity: string[] }> {
+): Promise<{
+  priceChanges: { name: string; from: number; to: number; qty: number; reason: string }[];
+  activity: string[];
+  expect: { prevItemIds: number[]; addedSkuIds: number[]; removedIds: number[] };
+}> {
   const inv = await findInvoice(req.jobId);
   if (!inv) throw new SaveError("This job doesn't have an invoice yet in ServiceTitan.");
   if (inv.exportId) throw new SaveError("This invoice was already sent to QuickBooks, so it can't be changed here. Call the office.");
@@ -263,7 +267,38 @@ export async function saveTechInvoice(
   if (items.length) {
     await stFetch(`/accounting/v2/tenant/{tenant}/invoices/${inv.id}`, { method: "PATCH", body: JSON.stringify({ items }) });
   }
-  return { priceChanges, activity };
+  return {
+    priceChanges,
+    activity,
+    expect: {
+      prevItemIds: [...existing.keys()],
+      addedSkuIds: items.filter((i) => !("id" in i)).map((i) => Number(i.skuId)),
+      removedIds: req.removeItemIds.filter((id) => existing.has(id)),
+    },
+  };
+}
+
+/**
+ * ServiceTitan can take a few seconds to show a save. Re-read until the invoice shows it (up to ~6 s),
+ * so the tech never sees an item they just added "disappear".
+ */
+export async function readInvoiceAfterSave(
+  jobId: number,
+  expect: { prevItemIds: number[]; addedSkuIds: number[]; removedIds: number[] },
+): Promise<TechInvoice | null> {
+  const prev = new Set(expect.prevItemIds);
+  let inv: TechInvoice | null = null;
+  for (const wait of [0, 800, 1200, 1600, 2400]) {
+    if (wait) await new Promise((r) => setTimeout(r, wait));
+    inv = await getTechInvoice(jobId);
+    if (!inv) return inv;
+    const ids = new Set(inv.lines.map((l) => l.itemId));
+    const removedGone = expect.removedIds.every((id) => !ids.has(id));
+    const fresh = inv.lines.filter((l) => l.itemId !== null && !prev.has(l.itemId)).map((l) => l.skuId);
+    const addedThere = expect.addedSkuIds.every((sku) => fresh.includes(sku));
+    if (removedGone && addedThere) return inv;
+  }
+  return inv;
 }
 
 /** Leaves an office-only note on the job saying which tech changed the invoice and what they did. */

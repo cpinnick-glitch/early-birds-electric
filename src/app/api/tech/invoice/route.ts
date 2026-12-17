@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getTechSession } from "@/lib/tech/auth";
-import { SaveError, getTechInvoice, noteInvoiceActivity, notePriceChanges, saveTechInvoice, techOwnsJob } from "@/lib/tech/servicetitan";
+import { SaveError, getTechInvoice, noteInvoiceActivity, notePriceChanges, readInvoiceAfterSave, saveTechInvoice, techOwnsJob } from "@/lib/tech/servicetitan";
 import type { SaveRequest } from "@/lib/tech/types";
 
 export const dynamic = "force-dynamic";
@@ -57,9 +57,12 @@ export async function POST(req: NextRequest) {
     if (!(await techOwnsJob(s.stTechId, body.jobId))) {
       return NextResponse.json({ error: "This job isn't assigned to you." }, { status: 403, headers: NO_STORE });
     }
-    const { priceChanges, activity } = await saveTechInvoice(body, { stTechId: s.stTechId, name: s.name });
-    const [noted] = await Promise.all([notePriceChanges(body.jobId, s.name, priceChanges), noteInvoiceActivity(body.jobId, s.name, activity)]);
-    const invoice = await getTechInvoice(body.jobId);
+    const { priceChanges, activity, expect } = await saveTechInvoice(body, { stTechId: s.stTechId, name: s.name });
+    const [noted, , invoice] = await Promise.all([
+      notePriceChanges(body.jobId, s.name, priceChanges),
+      noteInvoiceActivity(body.jobId, s.name, activity),
+      readInvoiceAfterSave(body.jobId, expect),
+    ]);
     return NextResponse.json({ ok: true, invoice, priceChangesNoted: noted }, { headers: NO_STORE });
   } catch (err) {
     if (err instanceof SaveError) return NextResponse.json({ error: err.message }, { status: 400, headers: NO_STORE });
