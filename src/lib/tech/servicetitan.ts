@@ -1,0 +1,276 @@
+// ServiceTitan reads/writes for the tech invoicing tool. A tech only ever sees jobs they are assigned to.
+import { stFetch } from "@/lib/servicetitan";
+import { pricebookIndex } from "./pricebook";
+import type { InvoiceLine, SaveRequest, TechInvoice, TechJob } from "./types";
+
+type Page<T> = { data?: T[]; hasMore?: boolean };
+type StAppt = { id: number; jobId: number; start: string; end?: string | null; status?: string };
+type StAssign = { appointmentId: number; technicianId: number; jobId?: number; active?: boolean };
+type StJob = { id: number; jobNumber?: string; customerId: number; locationId?: number; jobTypeId?: number; jobStatus?: string; summary?: string };
+type StInvoiceItem = {
+  id: number;
+  skuId?: number | null;
+  skuName?: string;
+  displayName?: string;
+  description?: string;
+  quantity?: number | string;
+  price?: number | string;
+  technicianId?: number | null;
+};
+type StInvoice = {
+  id: number;
+  job?: { id: number; number?: string } | null;
+  customer?: { id: number; name?: string } | null;
+  items?: StInvoiceItem[];
+  exportId?: string | null;
+  batch?: { id?: number; number?: string } | null;
+  active?: boolean;
+};
+
+const num = (v: unknown) => {
+  const n = typeof v === "number" ? v : Number(String(v ?? "").replace(/[$,]/g, ""));
+  return Number.isFinite(n) ? n : 0;
+};
+const round2 = (n: number) => Math.round(n * 100) / 100;
+const strip = (s: unknown) => String(s ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+
+const DAY = 24 * 60 * 60 * 1000;
+
+let jobTypeCache: { at: number; map: Map<number, string> } | null = null;
+async function jobTypeNames(): Promise<Map<number, string>> {
+  if (jobTypeCache && Date.now() - jobTypeCache.at < 60 * 60 * 1000) return jobTypeCache.map;
+  const map = new Map<number, string>();
+  try {
+    const res = await stFetch<Page<{ id: number; name: string }>>(`/jpm/v2/tenant/{tenant}/job-types?active=Any&pageSize=500`);
+    for (const t of res.data ?? []) map.set(t.id, t.name);
+  } catch {
+    /* names are nice-to-have */
+  }
+  jobTypeCache = { at: Date.now(), map };
+  return map;
+}
+
+/** Visits assigned to this tech from 7 days ago through tomorrow, newest-relevant first. */
+export async function getTechJobs(stTechId: number): Promise<TechJob[]> {
+  const now = Date.now();
+  const from = new Date(now - 7 * DAY).toISOString();
+  const to = new Date(now + 2 * DAY).toISOString();
+  const appts: StAppt[] = [];
+  for (let page = 1; page <= 5; page++) {
+    const res = await stFetch<Page<StAppt>>(
+      `/jpm/v2/tenant/{tenant}/appointments?startsOnOrAfter=${from}&startsBefore=${to}&pageSize=200&page=${page}`,
+    );
+    appts.push(...(res.data ?? []));
+    if (!res.hasMore) break;
+  }
+  const live = appts.filter((a) => a.status !== "Canceled");
+  const mine = new Set<number>();
+  for (let i = 0; i < live.length; i += 50) {
+    const ids = live.slice(i, i + 50).map((a) => a.id);
+    const res = await stFetch<Page<StAssign>>(
+      `/dispatch/v2/tenant/{tenant}/appointment-assignments?appointmentIds=${ids.join(",")}&pageSize=200`,
+    );
+    for (const a of res.data ?? []) if (a.active !== false && a.technicianId === stTechId) mine.add(a.appointmentId);
+  }
+  const myAppts = live.filter((a) => mine.has(a.id));
+  if (!myAppts.length) return [];
+
+  // One row per job: keep the visit closest to now.
+  const byJob = new Map<number, StAppt>();
+  for (const a of myAppts) {
+    const prev = byJob.get(a.jobId);
+    if (!prev || Math.abs(Date.parse(a.start) - now) < Math.abs(Date.parse(prev.start) - now)) byJob.set(a.jobId, a);
+  }
+  const jobIds = [...byJob.keys()];
+  const jobs = new Map<number, StJob>();
+  for (let i = 0; i < jobIds.length; i += 50) {
+    const res = await stFetch<Page<StJob>>(`/jpm/v2/tenant/{tenant}/jobs?ids=${jobIds.slice(i, i + 50).join(",")}&pageSize=50`);
+    for (const j of res.data ?? []) jobs.set(j.id, j);
+  }
+  const custIds = [...new Set([...jobs.values()].map((j) => j.customerId))];
+  const locIds = [...new Set([...jobs.values()].map((j) => j.locationId ?? 0).filter(Boolean))];
+  const [customers, locations, types] = await Promise.all([
+    (async () => {
+      const m = new Map<number, string>();
+      for (let i = 0; i < custIds.length; i += 50) {
+        try {
+          const r = await stFetch<Page<{ id: number; name: string }>>(`/crm/v2/tenant/{tenant}/customers?ids=${custIds.slice(i, i + 50).join(",")}&active=Any&pageSize=50`);
+          for (const c of r.data ?? []) m.set(c.id, c.name);
+        } catch {
+          /* optional */
+        }
+      }
+      return m;
+    })(),
+    (async () => {
+      const m = new Map<number, { street: string; city: string }>();
+      for (let i = 0; i < locIds.length; i += 50) {
+        try {
+          const r = await stFetch<Page<{ id: number; address?: { street?: string; city?: string } }>>(
+            `/crm/v2/tenant/{tenant}/locations?ids=${locIds.slice(i, i + 50).join(",")}&active=Any&pageSize=50`,
+          );
+          for (const l of r.data ?? []) m.set(l.id, { street: l.address?.street ?? "", city: l.address?.city ?? "" });
+        } catch {
+          /* optional */
+        }
+      }
+      return m;
+    })(),
+    jobTypeNames(),
+  ]);
+
+  const out: TechJob[] = [];
+  for (const [jobId, a] of byJob) {
+    const j = jobs.get(jobId);
+    if (!j || j.jobStatus === "Canceled") continue;
+    const loc = locations.get(j.locationId ?? 0);
+    out.push({
+      jobId,
+      jobNumber: j.jobNumber ?? String(jobId),
+      start: a.start,
+      end: a.end ?? null,
+      customer: customers.get(j.customerId) ?? "Customer",
+      address: loc?.street ?? "",
+      city: loc?.city ?? "",
+      jobType: types.get(j.jobTypeId ?? 0) ?? "",
+      summary: strip(j.summary).slice(0, 160),
+      status: j.jobStatus ?? "",
+    });
+  }
+  // Today's visits first (in time order), then the rest newest first.
+  const dayKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date(iso));
+  const today = dayKey(new Date().toISOString());
+  return out.sort((x, y) => {
+    const xt = dayKey(x.start) === today ? 0 : 1;
+    const yt = dayKey(y.start) === today ? 0 : 1;
+    if (xt !== yt) return xt - yt;
+    return xt === 0 ? x.start.localeCompare(y.start) : y.start.localeCompare(x.start);
+  });
+}
+
+/** True if this tech is assigned to any visit on the job (checked before every read/write). */
+export async function techOwnsJob(stTechId: number, jobId: number): Promise<boolean> {
+  const appts = await stFetch<Page<StAppt>>(`/jpm/v2/tenant/{tenant}/appointments?jobId=${jobId}&pageSize=50`);
+  const ids = (appts.data ?? []).map((a) => a.id);
+  if (!ids.length) return false;
+  const res = await stFetch<Page<StAssign>>(`/dispatch/v2/tenant/{tenant}/appointment-assignments?appointmentIds=${ids.join(",")}&pageSize=200`);
+  return (res.data ?? []).some((a) => a.active !== false && a.technicianId === stTechId);
+}
+
+async function findInvoice(jobId: number): Promise<StInvoice | null> {
+  const res = await stFetch<Page<StInvoice>>(`/accounting/v2/tenant/{tenant}/invoices?jobId=${jobId}&pageSize=10`);
+  const list = (res.data ?? []).filter((i) => i.active !== false);
+  return list[0] ?? null;
+}
+
+export async function getTechInvoice(jobId: number): Promise<TechInvoice | null> {
+  const inv = await findInvoice(jobId);
+  if (!inv) return null;
+  const pb = await pricebookIndex();
+  const lines: InvoiceLine[] = (inv.items ?? []).map((it) => {
+    const sku = it.skuId ? pb.get(it.skuId) : undefined;
+    return {
+      itemId: it.id,
+      skuId: it.skuId ?? null,
+      name: strip(it.skuName || it.displayName || sku?.name || it.description || "Item"),
+      description: strip(it.description || sku?.desc || ""),
+      quantity: num(it.quantity),
+      price: round2(num(it.price)),
+      pricebookPrice: sku ? sku.price : null,
+    };
+  });
+  const exported = Boolean(inv.exportId);
+  return {
+    invoiceId: inv.id,
+    jobId,
+    jobNumber: inv.job?.number ?? String(jobId),
+    customer: inv.customer?.name ?? "",
+    locked: exported,
+    lockedReason: exported ? "This invoice was already sent to QuickBooks, so it can't be changed here. Call the office to fix it." : null,
+    lines,
+    total: round2(lines.reduce((s, l) => s + l.quantity * l.price, 0)),
+  };
+}
+
+export class SaveError extends Error {}
+
+/**
+ * Applies a tech's edits to the job's invoice: updates changed lines, adds new ones (one line per item,
+ * duplicates merged), removes deleted ones. Prices come from the pricebook unless the tech gave a reason.
+ * Returns the price changes so they can be noted on the job for the office.
+ */
+export async function saveTechInvoice(
+  req: SaveRequest,
+  tech: { stTechId: number; name: string },
+): Promise<{ priceChanges: { name: string; from: number; to: number; qty: number; reason: string }[] }> {
+  const inv = await findInvoice(req.jobId);
+  if (!inv) throw new SaveError("This job doesn't have an invoice yet in ServiceTitan.");
+  if (inv.exportId) throw new SaveError("This invoice was already sent to QuickBooks, so it can't be changed here. Call the office.");
+  const pb = await pricebookIndex();
+  const existing = new Map((inv.items ?? []).map((i) => [i.id, i]));
+
+  // Merge duplicate new lines for the same item into one line.
+  const merged = new Map<string, (typeof req.lines)[number]>();
+  for (const l of req.lines) {
+    const key = l.itemId ? `item:${l.itemId}` : `sku:${l.skuId}:${round2(l.price)}`;
+    const prev = merged.get(key);
+    if (prev && !l.itemId) prev.quantity += l.quantity;
+    else merged.set(key, { ...l });
+  }
+
+  const priceChanges: { name: string; from: number; to: number; qty: number; reason: string }[] = [];
+  const items: Record<string, unknown>[] = [];
+  for (const l of merged.values()) {
+    const qty = Math.round(Number(l.quantity) * 100) / 100;
+    if (!(qty > 0) || qty > 10000) throw new SaveError("Every quantity has to be at least 1.");
+    const sku = pb.get(l.skuId);
+    const ex = l.itemId ? existing.get(l.itemId) : undefined;
+    if (l.itemId && !ex) continue; // removed in ServiceTitan meanwhile
+    if (!sku && !ex) throw new SaveError("One of the items isn't in the pricebook anymore. Remove it and add it again.");
+    const pbPrice = sku ? sku.price : num(ex?.price);
+    const price = round2(Number(l.price));
+    if (!(price >= 0) || price > 1_000_000) throw new SaveError("A price isn't valid.");
+    const oldPrice = ex ? round2(num(ex.price)) : pbPrice;
+    const changed = Math.abs(price - pbPrice) > 0.009 && Math.abs(price - oldPrice) > 0.009;
+    if (changed) {
+      const reason = String(l.priceReason ?? "").trim();
+      if (reason.length < 3) throw new SaveError(`Type a reason for the price change on "${sku?.name ?? "an item"}".`);
+      priceChanges.push({ name: sku?.name ?? strip(ex?.skuName), from: pbPrice, to: price, qty, reason: reason.slice(0, 300) });
+    }
+    if (ex) {
+      if (round2(num(ex.quantity)) === qty && round2(num(ex.price)) === price) continue; // unchanged
+      items.push({ id: ex.id, quantity: qty, unitPrice: price, description: ex.description ?? sku?.desc ?? sku?.name ?? "" });
+    } else {
+      items.push({ skuId: l.skuId, quantity: qty, unitPrice: price, description: sku!.desc || sku!.name, technicianId: tech.stTechId });
+    }
+  }
+
+  for (const id of req.removeItemIds) {
+    if (!existing.has(id)) continue;
+    await stFetch(`/accounting/v2/tenant/{tenant}/invoices/${inv.id}/items/${id}`, { method: "DELETE" });
+  }
+  if (items.length) {
+    await stFetch(`/accounting/v2/tenant/{tenant}/invoices/${inv.id}`, { method: "PATCH", body: JSON.stringify({ items }) });
+  }
+  return { priceChanges };
+}
+
+/** Leaves an internal note on the job (office only, not the customer) for every price change. */
+export async function notePriceChanges(
+  jobId: number,
+  techName: string,
+  changes: { name: string; from: number; to: number; qty: number; reason: string }[],
+): Promise<boolean> {
+  if (!changes.length) return true;
+  const money = (n: number) => `$${n.toFixed(2)}`;
+  const text =
+    `PRICE CHANGED by ${techName} (tech invoice tool):\n` +
+    changes.map((c) => `- ${c.name} x${c.qty}: ${money(c.from)} -> ${money(c.to)}. Reason: ${c.reason}`).join("\n");
+  try {
+    await stFetch(`/jpm/v2/tenant/{tenant}/jobs/${jobId}/notes`, { method: "POST", body: JSON.stringify({ text, pinToTop: true }) });
+    return true;
+  } catch (err) {
+    console.error("[tech] couldn't add price-change note:", (err as Error).message);
+    return false;
+  }
+}

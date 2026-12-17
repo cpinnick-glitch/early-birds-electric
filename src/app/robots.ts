@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 // AI assistants (ChatGPT, Claude, Perplexity, Google AI) are named explicitly so they can
 // read and recommend the site. Private pages stay blocked for everyone.
-const PRIVATE = ["/api/", "/owner"];
+const PRIVATE = ["/api/", "/owner", "/tech"];
 const AI_BOTS = [
   "GPTBot",
   "OAI-SearchBot",

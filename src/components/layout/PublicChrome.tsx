@@ -4,10 +4,10 @@ import { usePathname } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 
 export function isOwnerPath(pathname: string | null): boolean {
-  return !!pathname && (pathname === "/owner" || pathname.startsWith("/owner/"));
+  return !!pathname && ["/owner", "/tech"].some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
-/** Renders the public site's navbar, footer, popups and ad tags everywhere except the private /owner pages. */
+/** Renders the public site's navbar, footer, popups and ad tags everywhere except the private /owner and /tech pages. */
 export function PublicChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   if (isOwnerPath(pathname)) return null;
