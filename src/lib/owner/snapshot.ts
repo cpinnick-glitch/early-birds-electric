@@ -4,6 +4,7 @@
 
 export type AdsPeriod = { spend: number; clicks: number; impr: number; conv: number };
 export type TrafficPeriod = { views: number; visitors: number };
+export type MetaPeriod = { spend: number; impr: number; reach: number; clicks: number; calls: number };
 export type PeriodKey = "today" | "d7" | "d30" | "mtd" | "lastMonth";
 
 export type Snapshot = {
@@ -14,6 +15,12 @@ export type Snapshot = {
     campaigns?: { name: string; status: string; budget: number; spend: number; clicks: number; impr: number; conv: number }[];
     daily?: [string, number, number, number, number][]; // day, spend, clicks, impressions, conversions
     terms?: [string, number, number, number][]; // search term, clicks, spend, conversions
+    error?: string | null;
+  };
+  meta?: {
+    periods?: Partial<Record<PeriodKey, MetaPeriod>>;
+    ads?: { name: string; spend: number; impr: number; clicks: number; calls: number }[];
+    daily?: [string, number, number][]; // day, spend, calls
     error?: string | null;
   };
   traffic?: {

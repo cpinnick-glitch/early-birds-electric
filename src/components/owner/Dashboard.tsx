@@ -6,6 +6,7 @@ import { CalendarDays, ExternalLink, LogOut, Phone, RefreshCw, ShieldCheck } fro
 import type { DashboardPayload } from "@/app/api/owner/data/route";
 import type { RangeKey } from "@/lib/owner/dates";
 import type { PeriodKey } from "@/lib/owner/snapshot";
+import type { CampaignRow } from "@/lib/owner/reports";
 import { BarChart } from "./BarChart";
 import { Badge, Card, Empty, SectionError, Table, Td, Tile } from "./ui";
 import { ago, change, dateOnly, dateTime, dayHeading, duration, int, money, pct, phone, telHref, timeOnly } from "./format";
@@ -28,6 +29,7 @@ const NAV = [
   { id: "sources", label: "Lead sources" },
   { id: "services", label: "Services" },
   { id: "ads", label: "Google Ads" },
+  { id: "facebook", label: "Facebook Ads" },
   { id: "website", label: "Website" },
   { id: "schedule", label: "Schedule" },
   { id: "money", label: "Money owed" },
@@ -37,6 +39,8 @@ const NAV = [
 const PERIOD_FOR_RANGE: Partial<Record<RangeKey, PeriodKey>> = { today: "today", d7: "d7", d30: "d30", mtd: "mtd", lastMonth: "lastMonth" };
 const PERIOD_LABELS: Record<PeriodKey, string> = { today: "Today", d7: "Last 7 days", d30: "Last 30 days", mtd: "This month", lastMonth: "Last month" };
 const GOOGLE_ADS_CAMPAIGN = "Google Ads";
+// ServiceTitan campaign the office picks for calls/jobs that came from the Facebook ads (id 36715829).
+const FACEBOOK_ADS_CAMPAIGN = "Facebook Ads - Generators";
 const SHEET_URL = "https://docs.google.com/spreadsheets/d/1WvVFqFHJIdmgTtEEVY1CDn9StnWkAjCuCtXpOlcvPWY/edit";
 const AUTO_REFRESH_MS = 2 * 60 * 1000;
 
@@ -132,6 +136,8 @@ export function Dashboard({ name }: { name: string }) {
   const trafficForRange = adsPeriod ? snap?.traffic?.periods?.[adsPeriod] : undefined;
 
   const googleAdsRow = r?.sources.ok ? r.sources.data.find((s) => s.name === GOOGLE_ADS_CAMPAIGN) : undefined;
+  const metaForRange = adsPeriod ? snap?.meta?.periods?.[adsPeriod] : undefined;
+  const facebookRow = r?.sources.ok ? r.sources.data.find((s) => s.name === FACEBOOK_ADS_CAMPAIGN) : undefined;
 
   const chartPoints = useMemo(() => {
     if (!r?.chart.ok) return [];
@@ -286,6 +292,17 @@ export function Dashboard({ name }: { name: string }) {
                     label="Ad cost per booked job"
                     value={adsForRange && googleAdsRow?.jobsBooked ? money(adsForRange.spend / googleAdsRow.jobsBooked) : "—"}
                     sub={googleAdsRow ? <>{int(googleAdsRow.jobsBooked)} jobs from ads</> : <>no jobs tagged Google Ads yet</>}
+                  />
+                  <Tile
+                    label="Facebook ads spend"
+                    value={metaForRange ? money(metaForRange.spend) : "—"}
+                    sub={
+                      metaForRange ? (
+                        <>{int(metaForRange.calls)} calls from ads · {facebookRow ? int(facebookRow.jobsBooked) : 0} jobs booked</>
+                      ) : (
+                        <>pick Today, 7 days, 30 days or a month</>
+                      )
+                    }
                   />
                   {r.estimates.ok && <Tile label="Open estimates" value={money(r.estimates.data.openValue)} sub={<>{int(r.estimates.data.openCount)} from the last 120 days</>} />}
                   {r.receivables.ok && <Tile label="Unpaid invoices" value={money(r.receivables.data.balance)} sub={<>{int(r.receivables.data.count)} invoices · {money(r.receivables.data.over30)} over 30 days</>} />}
@@ -447,7 +464,12 @@ export function Dashboard({ name }: { name: string }) {
                 r.sources.data.length ? (
                   <Table head={["Source", "Calls", "Booked calls", "Online bookings", "Jobs booked", "Jobs done", "Revenue", "Ad spend", "Return"]} minWidth={820}>
                     {r.sources.data.map((s) => {
-                      const spend = s.name === GOOGLE_ADS_CAMPAIGN && adsForRange ? adsForRange.spend : null;
+                      const spend =
+                        s.name === GOOGLE_ADS_CAMPAIGN && adsForRange
+                          ? adsForRange.spend
+                          : s.name === FACEBOOK_ADS_CAMPAIGN && metaForRange
+                            ? metaForRange.spend
+                            : null;
                       return (
                         <tr key={s.name}>
                           <Td first className="font-semibold text-white">{s.name}</Td>
@@ -515,6 +537,9 @@ export function Dashboard({ name }: { name: string }) {
 
             {/* ---------- Google Ads ---------- */}
             <AdsSection data={data} />
+
+            {/* ---------- Facebook Ads ---------- */}
+            <FacebookAdsSection data={data} facebookRow={facebookRow} rangeLabel={r.range.label} />
 
             {/* ---------- Website ---------- */}
             <WebsiteSection data={data} trafficForRange={trafficForRange} rangeLabel={r.range.label} />
@@ -822,6 +847,110 @@ function AdsSection({ data }: { data: DashboardPayload | null }) {
                   <Td className="tabular-nums">{int(clicks)}</Td>
                   <Td className="tabular-nums">{money(spend, true)}</Td>
                   <Td className="tabular-nums">{conv ? conv.toFixed(conv % 1 ? 1 : 0) : "0"}</Td>
+                </tr>
+              ))}
+            </Table>
+          </div>
+        )}
+      </div>
+    </Card>
+  );
+}
+
+function FacebookAdsSection({ data, facebookRow, rangeLabel }: { data: DashboardPayload | null; facebookRow?: CampaignRow; rangeLabel: string }) {
+  const snap = data?.snapshot;
+  const meta = snap?.meta;
+  const periods: PeriodKey[] = ["today", "d7", "d30", "mtd", "lastMonth"];
+  return (
+    <Card
+      id="facebook"
+      title="Facebook & Instagram Ads"
+      subtitle={
+        snap?.syncedAt ? (
+          <>
+            Generator ads (install + tune-up), Call Now button. Synced {ago(snap.syncedAt)}. &quot;Calls&quot; are taps on Call Now that Meta counted; jobs
+            come from ServiceTitan campaign &quot;{FACEBOOK_ADS_CAMPAIGN}&quot;.
+          </>
+        ) : (
+          "Waiting for the first sync."
+        )
+      }
+      right={
+        <a
+          href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=257869994837759"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 text-sm text-electric-400 hover:underline"
+        >
+          Open Ads Manager <ExternalLink className="w-3.5 h-3.5" />
+        </a>
+      }
+    >
+      {!meta ? (
+        <SectionError message={data?.snapshotError ?? "No Facebook ads data yet. It shows up after the next sync."} />
+      ) : meta.error ? (
+        <SectionError message={`Last Facebook ads sync had a problem: ${meta.error}`} />
+      ) : null}
+
+      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Tile label={`Jobs booked (${rangeLabel.toLowerCase()})`} value={facebookRow ? int(facebookRow.jobsBooked) : "0"} sub="tagged Facebook Ads in ServiceTitan" />
+        <Tile label="Jobs done" value={facebookRow ? int(facebookRow.jobsCompleted) : "0"} sub={facebookRow ? <>{money(facebookRow.revenue)} revenue</> : <>no revenue yet</>} />
+        <Tile label="Calls logged in ServiceTitan" value={facebookRow ? int(facebookRow.calls) : "0"} sub={facebookRow ? <>{int(facebookRow.bookedCalls)} booked</> : <>none tagged yet</>} />
+        <Tile
+          label="Cost per booked job (30 days)"
+          value={meta?.periods?.d30 && facebookRow?.jobsBooked ? money(meta.periods.d30.spend / facebookRow.jobsBooked) : "—"}
+          sub="ad spend ÷ jobs booked"
+        />
+      </div>
+
+      {meta?.periods && (
+        <div className="overflow-x-auto">
+          <Table head={["Period", "Spend", "People reached", "Impressions", "Clicks", "Calls", "Cost / call"]} minWidth={720}>
+            {periods.map((p) => {
+              const x = meta.periods?.[p];
+              if (!x) return null;
+              return (
+                <tr key={p}>
+                  <Td first className="font-semibold text-white">{PERIOD_LABELS[p]}</Td>
+                  <Td className="tabular-nums font-semibold text-white">{money(x.spend, true)}</Td>
+                  <Td className="tabular-nums">{int(x.reach)}</Td>
+                  <Td className="tabular-nums">{int(x.impr)}</Td>
+                  <Td className="tabular-nums">{int(x.clicks)}</Td>
+                  <Td className="tabular-nums">{int(x.calls)}</Td>
+                  <Td className="tabular-nums">{x.calls ? money(x.spend / x.calls, true) : "—"}</Td>
+                </tr>
+              );
+            })}
+          </Table>
+        </div>
+      )}
+
+      <div className="mt-6 grid gap-6 xl:grid-cols-2 [&>*]:min-w-0">
+        {meta?.daily && meta.daily.length > 0 && (
+          <div>
+            <h3 className="mb-3 font-semibold text-white">Facebook spend by day</h3>
+            <BarChart
+              points={meta.daily.map(([d, spend]) => {
+                const [, m, dd] = d.split("-").map(Number);
+                return { label: `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]} ${dd}`, value: spend };
+              })}
+              format={(n) => money(n, true)}
+              ariaLabel="Facebook ads spend by day"
+              height={160}
+            />
+          </div>
+        )}
+        {meta?.ads && meta.ads.length > 0 && (
+          <div>
+            <h3 className="mb-2 font-semibold text-white">Each ad (last 30 days)</h3>
+            <Table head={["Ad", "Spend", "Impressions", "Clicks", "Calls"]} minWidth={480}>
+              {meta.ads.map((a) => (
+                <tr key={a.name}>
+                  <Td first className="text-white">{a.name}</Td>
+                  <Td className="tabular-nums font-semibold text-white">{money(a.spend, true)}</Td>
+                  <Td className="tabular-nums">{int(a.impr)}</Td>
+                  <Td className="tabular-nums">{int(a.clicks)}</Td>
+                  <Td className="tabular-nums">{int(a.calls)}</Td>
                 </tr>
               ))}
             </Table>

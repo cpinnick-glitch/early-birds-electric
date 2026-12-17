@@ -1,4 +1,4 @@
-# Owner dashboard sync: builds the Google Ads + website traffic snapshot for Edge Config "owner-dashboard" (key: owner_snapshot).
+# Owner dashboard sync: builds the Google Ads + Facebook ads + website traffic snapshot for Edge Config "owner-dashboard" (key: owner_snapshot).
 #
 # Runs inside the Composio remote workbench (it uses the preloaded helpers run_composio_tool and
 # proxy_execute, with the user's Google Ads and Vercel connections).
@@ -160,6 +160,92 @@ def ads_snapshot():
     return out
 
 
+META_ACCOUNT = "act_257869994837759"  # Meta (Facebook/Instagram) ad account "Chris Pinnick"
+
+
+def _meta_insights(args):
+    rows, after = [], None
+    for _ in range(20):
+        a = dict(args)
+        if after:
+            a["after"] = after
+        res, err = run_composio_tool("METAADS_GET_INSIGHTS", a)  # noqa: F821
+        if err:
+            raise RuntimeError(str(err)[:300])
+        page = (res or {}).get("data", res or {})
+        if isinstance(page, dict) and isinstance(page.get("data"), dict):
+            page = page["data"]
+        rows += list((page or {}).get("data") or [])
+        paging = (page or {}).get("paging") or {}
+        nxt = (paging.get("cursors") or {}).get("after")
+        if not paging.get("next") or not nxt or nxt == after:
+            break
+        after = nxt
+    return rows
+
+
+def _meta_calls(row):
+    """Phone calls placed from Call ads (Meta reports them as click_to_call actions)."""
+    best = 0
+    for a in row.get("actions") or []:
+        t = str(a.get("action_type") or "")
+        if "call" in t:
+            try:
+                best = max(best, int(float(a.get("value") or 0)))
+            except ValueError:
+                pass
+    return best
+
+
+def _meta_m(row):
+    return (
+        round(float(row.get("spend") or 0), 2),
+        int(float(row.get("impressions") or 0)),
+        int(float(row.get("reach") or 0)),
+        int(float(row.get("clicks") or 0)),
+        _meta_calls(row),
+    )
+
+
+def meta_snapshot():
+    p = periods()
+    fields = ["spend", "impressions", "reach", "clicks", "actions"]
+    out = {"periods": {}, "ads": [], "daily": [], "error": None}
+    for k, v in p.items():
+        rows = _meta_insights({"object_id": META_ACCOUNT, "level": "account", "fields": fields,
+                               "time_range": {"since": v["first"], "until": v["last"]}})
+        tot = [0.0, 0, 0, 0, 0]
+        for r in rows:
+            s, i, re, c, ca = _meta_m(r)
+            tot[0] += s; tot[1] += i; tot[2] += re; tot[3] += c; tot[4] += ca
+        out["periods"][k] = {"spend": round(tot[0], 2), "impr": tot[1], "reach": tot[2], "clicks": tot[3], "calls": tot[4]}
+
+    d30 = p["d30"]
+    rows = _meta_insights({"object_id": META_ACCOUNT, "level": "ad", "fields": ["ad_name", "ad_id"] + fields,
+                           "time_range": {"since": d30["first"], "until": d30["last"]}})
+    ads = {}
+    for r in rows:
+        name = (r.get("ad_name") or "Ad")[:60]
+        s, i, re, c, ca = _meta_m(r)
+        e = ads.setdefault(name, {"name": name, "spend": 0, "impr": 0, "clicks": 0, "calls": 0})
+        e["spend"] = round(e["spend"] + s, 2); e["impr"] += i; e["clicks"] += c; e["calls"] += ca
+    out["ads"] = sorted(ads.values(), key=lambda x: -x["spend"])[:8]
+
+    rows = _meta_insights({"object_id": META_ACCOUNT, "level": "account", "fields": ["spend", "actions"],
+                           "time_increment": 1, "time_range": {"since": d30["first"], "until": d30["last"]}})
+    by_day = {}
+    for r in rows:
+        day = r.get("date_start")
+        if day:
+            by_day[day] = [round(float(r.get("spend") or 0), 2), _meta_calls(r)]
+    first = datetime.date.fromisoformat(d30["first"])
+    for n in range(30):
+        day = (first + datetime.timedelta(days=n)).isoformat()
+        a = by_day.get(day, [0, 0])
+        out["daily"].append([day, a[0], a[1]])
+    return out
+
+
 def _clean_traffic(traffic):
     if not traffic or traffic.get("error"):
         return {"error": (traffic or {}).get("error") or "Traffic numbers weren't available this time."}
@@ -180,6 +266,10 @@ def build_snapshot(traffic):
         snap["ads"] = ads_snapshot()
     except Exception as ex:
         snap["ads"] = {"error": f"Google Ads couldn't be read: {str(ex)[:200]}"}
+    try:
+        snap["meta"] = meta_snapshot()
+    except Exception as ex:
+        snap["meta"] = {"error": f"Facebook ads couldn't be read: {str(ex)[:200]}"}
     snap["traffic"] = _clean_traffic(traffic)
 
     def size():
@@ -191,6 +281,7 @@ def build_snapshot(traffic):
         lambda: snap["traffic"].get("pages") and snap["traffic"].__setitem__("pages", snap["traffic"]["pages"][:6]),
         lambda: snap["traffic"].get("referrers") and snap["traffic"].__setitem__("referrers", snap["traffic"]["referrers"][:5]),
         lambda: snap["ads"].__setitem__("terms", []),
+        lambda: snap["meta"].get("daily") and snap["meta"].__setitem__("daily", snap["meta"]["daily"][-14:]),
     ):
         if size() <= MAX_BYTES:
             break
