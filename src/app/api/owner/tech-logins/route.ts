@@ -3,6 +3,11 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSession } from "@/lib/owner/auth";
 import { AdminError, listSummaries, removeTech, sendSetupEmail, upsertTech } from "@/lib/tech/admin";
 import { ST_TECHNICIANS } from "@/lib/tech/roster";
+import { getPricebook } from "@/lib/tech/pricebook";
+import { getTechInvoice, noteInvoiceActivity, saveTechInvoice } from "@/lib/tech/servicetitan";
+
+// TEMPORARY: lets Claude test a real save, but only on the test job. Remove after testing.
+const TEST_JOB_ID = 36721206;
 
 export const dynamic = "force-dynamic";
 const NO_STORE = { "Cache-Control": "no-store" };
@@ -46,6 +51,21 @@ export async function POST(req: NextRequest) {
     if (action === "add") {
       const tech = await upsertTech({ name: String(body.name ?? ""), email: String(body.email ?? ""), stTechId: Number(body.stTechId) });
       return NextResponse.json({ ok: true, tech }, { headers: NO_STORE });
+    }
+    if (action === "test-save" && role === "admin") {
+      const step = String(body.step ?? "read");
+      const pb = await getPricebook();
+      if (step === "read") {
+        return NextResponse.json({ pricebook: { source: pb.source, items: pb.items.length, romex: pb.items.find((i) => i.id === 8511865)?.name }, invoice: await getTechInvoice(TEST_JOB_ID) }, { headers: NO_STORE });
+      }
+      const tech = { stTechId: 2450, name: "Micah Pinnick" };
+      const req =
+        step === "add"
+          ? { jobId: TEST_JOB_ID, lines: [{ itemId: null, skuId: 8511865, quantity: 25, price: pb.items.find((i) => i.id === 8511865)!.price }], removeItemIds: [] }
+          : { jobId: TEST_JOB_ID, lines: [], removeItemIds: (await getTechInvoice(TEST_JOB_ID))!.lines.filter((l) => l.skuId === 8511865).map((l) => l.itemId as number) };
+      const { activity } = await saveTechInvoice(req, tech);
+      const noted = await noteInvoiceActivity(TEST_JOB_ID, tech.name, activity);
+      return NextResponse.json({ activity, noted, invoice: await getTechInvoice(TEST_JOB_ID) }, { headers: NO_STORE });
     }
     if (action === "send") return NextResponse.json({ ok: true, tech: await sendSetupEmail(username) }, { headers: NO_STORE });
     if (action === "remove") {
