@@ -32,10 +32,12 @@ export function isTechAuthConfigured(): boolean {
 }
 
 /** Names for the "Who are you?" buttons. No PIN data leaves the server. */
-export async function techRoster(): Promise<{ username: string; name: string }[]> {
+/** Everyone on the tech list, PIN or not, for the "Who are you?" screen. */
+export async function techRoster(): Promise<{ username: string; name: string; hasPin: boolean }[]> {
   if (!isTechAuthConfigured()) return [];
-  return (await getTechAccounts())
-    .map((a) => ({ username: a.username, name: a.name }))
+  return (await listTechs())
+    .filter((t) => t.stTechId > 0)
+    .map((t) => ({ username: t.username, name: t.name, hasPin: (t.pinHash ?? "").startsWith("scrypt$") }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 

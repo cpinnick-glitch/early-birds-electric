@@ -6,8 +6,29 @@ import { Delete } from "lucide-react";
 
 const PIN_LENGTH = 4;
 
-export function TechLogin({ roster, configured }: { roster: { username: string; name: string }[]; configured: boolean }) {
-  const [who, setWho] = useState<{ username: string; name: string } | null>(null);
+type RosterTech = { username: string; name: string; hasPin: boolean };
+
+export function TechLogin({ roster, configured }: { roster: RosterTech[]; configured: boolean }) {
+  const [who, setWho] = useState<RosterTech | null>(null);
+  const [linkMsg, setLinkMsg] = useState("");
+  const [linkBusy, setLinkBusy] = useState(false);
+
+  async function emailNewLink(t: RosterTech) {
+    setLinkBusy(true);
+    setLinkMsg("");
+    try {
+      const res = await fetch("/api/tech/request-setup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: t.username }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { message?: string; error?: string };
+      setLinkMsg(data.message ?? data.error ?? "Something went wrong. Call the office.");
+    } catch {
+      setLinkMsg("No signal? Check your connection and try again.");
+    }
+    setLinkBusy(false);
+  }
   const [pin, setPin] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -55,7 +76,7 @@ export function TechLogin({ roster, configured }: { roster: { username: string; 
 
   // Hardware keyboard support (tablets, testing on a computer).
   useEffect(() => {
-    if (!who) return;
+    if (!who || !who.hasPin) return;
     const onKey = (e: KeyboardEvent) => {
       if (/^\d$/.test(e.key)) press(e.key);
       else if (e.key === "Backspace") setPin((p) => p.slice(0, -1));
@@ -90,6 +111,7 @@ export function TechLogin({ roster, configured }: { roster: { username: string; 
                   setWho(t);
                   setPin("");
                   setError("");
+                  setLinkMsg("");
                 }}
                 className="min-h-16 rounded-xl border-[3px] border-black bg-white px-5 text-left text-2xl font-bold active:bg-lime"
               >
@@ -97,6 +119,29 @@ export function TechLogin({ roster, configured }: { roster: { username: string; 
               </button>
             ))}
           </div>
+        </>
+      ) : !who.hasPin ? (
+        <>
+          <button type="button" onClick={() => setWho(null)} className="mt-8 self-start text-lg font-semibold underline underline-offset-4">
+            ← Not {who.name.split(" ")[0]}?
+          </button>
+          <h1 className="mt-4 text-3xl font-bold">Hi {who.name.split(" ")[0]}. Pick your PIN first</h1>
+          <p className="mt-3 text-xl">
+            Check your email for <b>&quot;Set up your Early Birds invoice login&quot;</b> and tap <b>Pick my PIN</b>. Check your junk folder too.
+          </p>
+          <button
+            type="button"
+            disabled={linkBusy}
+            onClick={() => void emailNewLink(who)}
+            className="mt-6 min-h-16 rounded-xl border-[3px] border-black bg-lime px-5 text-2xl font-bold disabled:opacity-60"
+          >
+            {linkBusy ? "Sending…" : "Email me a new link"}
+          </button>
+          {linkMsg && (
+            <p className="mt-4 text-xl font-semibold" role="status">
+              {linkMsg}
+            </p>
+          )}
         </>
       ) : (
         <>
