@@ -36,7 +36,7 @@ export function faqLd(faqs: { q: string; a: string }[]) {
 }
 
 export const BUSINESS_REF = {
-  "@type": "ElectricalContractor",
+  "@type": "Electrician",
   "@id": `${SITE_URL}/#business`,
   name: "Early Birds Electric, LLC",
   url: SITE_URL,

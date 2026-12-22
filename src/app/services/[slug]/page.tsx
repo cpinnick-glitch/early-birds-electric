@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -27,12 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: seo.metaTitle,
     description: seo.metaDesc,
     alternates: { canonical: `/services/${seo.slug}` },
-    openGraph: {
-      title: `${seo.metaTitle} | Early Birds Electric`,
-      description: seo.metaDesc,
-      url: `/services/${seo.slug}`,
-      images: [{ url: "/og-early-birds.jpg", width: 1200, height: 630 }],
-    },
+    openGraph: pageOg(`${seo.metaTitle} | Early Birds Electric`, seo.metaDesc, `/services/${seo.slug}`),
   };
 }
 

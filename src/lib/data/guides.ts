@@ -10,6 +10,8 @@ export interface GuideSection {
 
 export interface Guide {
   slug: string; // URL: /guides/<slug>
+  published: string; // YYYY-MM-DD, first day the guide was live
+  updated: string; // YYYY-MM-DD, change this whenever the guide's content changes
   title: string; // H1
   metaTitle: string;
   metaDesc: string;
@@ -27,10 +29,12 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: "breaker-keeps-tripping",
+    published: "2026-12-03",
+    updated: "2026-12-22",
     title: "Why Does My Breaker Keep Tripping?",
     metaTitle: "Breaker Keeps Tripping? 5 Causes + When to Call | OKC",
     metaDesc:
-      "Breaker keeps tripping or won't reset? See the 5 most common causes, the 2-minute checks you can do safely, and when it's time for an electrician. Local OKC help: (405) 615-8414.",
+      "Breaker keeps tripping or won't reset? See the 5 most common causes, safe 2-minute checks, and when to call an OKC electrician. (405) 615-8414.",
     searches: ["breaker keeps tripping", "breaker keeps tripping after reset", "can't reset tripped breaker", "why does my circuit breaker trip", "furnace trips breaker"],
     intro: [
       "A breaker that trips is doing its job: it shuts off power before a wire can overheat. But a breaker that trips again and again is telling you something is wrong on that circuit, and it's not something to keep ignoring.",
@@ -84,10 +88,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "outlet-not-working",
+    published: "2026-12-03",
+    updated: "2026-12-22",
     title: "Outlet Not Working? Common Causes and Fixes",
     metaTitle: "Outlet Not Working? Check These 4 Things First | OKC",
     metaDesc:
-      "Outlet dead but the breaker isn't tripped? Check these 4 things first (most take 2 minutes). If it's still out, a licensed OKC electrician can fix it fast. Call or text (405) 615-8414.",
+      "Outlet dead but the breaker isn't tripped? Check these 4 things first. Still out? A licensed OKC electrician can fix it. Call or text (405) 615-8414.",
     searches: ["outlet not working", "bathroom outlet stopped working", "outlet has power but nothing works when plugged in", "no power to outlets", "some outlets in house not working"],
     intro: [
       "A dead outlet is one of the most common calls we get. Sometimes it's a two-second fix like a tripped GFCI. Other times it's a loose wire inside the wall that needs a licensed electrician.",
@@ -135,10 +141,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "gfci-outlet-keeps-tripping",
+    published: "2026-12-03",
+    updated: "2026-12-22",
     title: "GFCI Outlet Keeps Tripping or Won't Reset",
     metaTitle: "GFCI Keeps Tripping or Won't Reset? Try This First | OKC",
     metaDesc:
-      "GFCI outlet won't reset or keeps tripping, even after rain? Here's what's usually causing it, what to try first, and when it needs an electrician. OKC help: (405) 615-8414.",
+      "GFCI outlet won't reset or keeps tripping, even after rain? See the usual causes, what to try first, and when to call an electrician. (405) 615-8414.",
     searches: ["gfci outlet keeps tripping", "gfci won't reset", "electric outlet keeps tripping", "gfci trips when it rains", "outdoor outlet keeps tripping"],
     intro: [
       "GFCI outlets protect you from shock in kitchens, bathrooms, garages and outdoors. When one keeps tripping, it's usually sensing moisture, a failing appliance or a wiring problem somewhere on the line.",
@@ -180,10 +188,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "lights-flickering",
+    published: "2026-12-03",
+    updated: "2026-12-22",
     title: "Why Are My Lights Flickering?",
     metaTitle: "Lights Flickering? Harmless vs. Dangerous Signs | OKC",
     metaDesc:
-      "Flickering lights can be a loose bulb or a loose connection that's a fire risk. Learn how to tell the difference in a few minutes, and when to call an OKC electrician.",
+      "Flickering lights can be a loose bulb or a loose connection that's a fire risk. Learn how to tell the difference and when to call an OKC electrician.",
     searches: ["lights flickering in house", "led can lights flickering", "light flickering on and off", "lights dim when ac turns on", "whole house lights flickering"],
     intro: [
       "Flickering lights can be as simple as a loose bulb or a dimmer that doesn't match your LED bulbs. But flickering across the whole house, or lights that dim and brighten, can point to a loose connection that needs attention.",
@@ -223,10 +233,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "power-out-in-part-of-house",
+    published: "2026-12-03",
+    updated: "2026-12-22",
     title: "Power Out in Half the House? Here's What to Check",
     metaTitle: "Half the House Has No Power, No Breaker Tripped? Do This",
     metaDesc:
-      "Power out in part of the house but no breakers tripped? Here's what's going on, what to check in 5 minutes, and when to call. Local OKC electrician: (405) 615-8414.",
+      "Power out in part of the house but no breakers tripped? Here's what's going on, what to check in 5 minutes, and when to call. OKC: (405) 615-8414.",
     searches: ["half my house has no power", "power out in part of house", "power out in half of house", "some rooms have no power", "electrical problem in house"],
     intro: [
       "When some rooms lose power but others still work, it's usually one of three things: a tripped breaker, a tripped GFCI, or a problem with one of the two \"legs\" of power coming into your home. That last one needs a professional or your utility.",
@@ -266,10 +278,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "what-size-generator-do-i-need",
+    published: "2026-12-03",
+    updated: "2026-12-22",
     title: "What Size Generator Do I Need for My House?",
     metaTitle: "What Size Generator for a 2,000 Sq Ft House? (Chart) | OKC",
     metaDesc:
-      "Quick sizing chart for whole-house and portable generators by house size and what you want to run, plus the mistakes that leave you short on power. Free quote in OKC.",
+      "Quick sizing chart for whole-house and portable generators by house size and what you want to run, plus the mistakes that leave you short on power.",
     searches: ["what size generator do i need for my house", "how big of a generator do i need", "generator for 2000 sq ft house", "how big of a generator for 200 amp service", "what size generator will run a house"],
     intro: [
       "The right generator size depends less on square footage and more on what you want running when the power goes out. Covering the essentials takes a much smaller generator than running the whole house, AC included.",
@@ -314,10 +328,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "whole-house-generator-cost",
+    published: "2026-12-03",
+    updated: "2026-12-22",
     title: "What Goes Into the Cost of a Whole-House Generator?",
     metaTitle: "Whole-House Generator Cost Installed (2026) | Oklahoma City",
     metaDesc:
-      "What a whole-house generator really costs installed in Oklahoma City: unit, transfer switch, gas line, pad and permit, and what changes the price. Free on-site quote.",
+      "What goes into whole-house generator cost in Oklahoma City: unit, transfer switch, gas line, pad and permit, and what changes the price. Free quote.",
     searches: ["whole house generator cost with installation", "generac generator cost", "how much does a whole home generac generator cost", "generac 22kw installed price", "cost of a whole house generator"],
     intro: [
       "The price of a whole-house generator depends on a lot more than the sticker price of the unit. Installation can vary a lot from home to home, so the honest answer is: it depends on your house. Here's what affects the total, so you know what to ask about.",
@@ -365,10 +381,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "portable-generator-hookup",
+    published: "2026-12-03",
+    updated: "2026-12-22",
     title: "How to Safely Connect a Portable Generator to Your House",
     metaTitle: "Portable Generator Hookup: Interlock & Transfer Switch | OKC",
     metaDesc:
-      "Want to run your house on a portable generator during an outage? Learn the safe way with a generator interlock or transfer switch, and why backfeeding is dangerous. OKC installs.",
+      "Run your house on a portable generator the safe way, with an interlock or transfer switch, and learn why backfeeding is dangerous. OKC installs.",
     searches: ["generator interlock", "portable generator hookup to house", "transfer switch installation", "generator inlet box", "how to hook generator to house"],
     intro: [
       "A portable generator can keep your fridge, furnace and lights running during an Oklahoma ice storm, if it's connected the right way. The safe way is an interlock kit or transfer switch with a generator inlet on the outside of your house.",
@@ -413,10 +431,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "generator-wont-start",
+    published: "2026-12-03",
+    updated: "2026-12-22",
     title: "Standby Generator Won't Start? What to Check",
     metaTitle: "Generator Won't Start or Transfer? | OKC Generator Repair",
     metaDesc:
-      "Standby generator not starting, showing an error, or not switching over in an outage? Common causes, simple checks and when to schedule generator repair or a tune-up in OKC.",
+      "Standby generator not starting, showing an error or not switching over? Common causes, simple checks and when to schedule a repair or tune-up in OKC.",
     searches: ["generator not starting", "generac won't start", "generator repair", "generator not transferring", "generac error code"],
     intro: [
       "A standby generator that sits all year can fail the one night you need it. Most no-start problems come down to the battery, fuel, maintenance or a transfer switch issue.",
@@ -459,10 +479,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "winter-generator-checklist",
+    published: "2026-12-07",
+    updated: "2026-12-22",
     title: "Winter Generator Checklist for Oklahoma Homeowners",
     metaTitle: "Winter Generator Checklist: Get Ready for Ice Storms | OKC",
     metaDesc:
-      "Get your standby or portable generator ready before the next Oklahoma ice storm. Simple homeowner checks, what a tune-up covers, and when to call. Text or call (405) 615-8414.",
+      "Get your generator ready before the next Oklahoma ice storm: simple homeowner checks, what a tune-up covers, and when to call. (405) 615-8414.",
     searches: ["generator winter maintenance", "prepare generator for winter", "generator tune up", "generac maintenance", "standby generator service"],
     intro: [
       "Oklahoma ice storms can knock the power out for days, and a generator that has sat since last winter is the one most likely to let you down. A few checks now, plus a yearly tune-up, are the best way to make sure yours starts when it matters.",
@@ -515,10 +537,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "electrical-damage-after-storm",
+    published: "2026-12-07",
+    updated: "2026-12-22",
     title: "Electrical Damage After an Oklahoma Storm: What to Check",
     metaTitle: "Electrical Damage After a Storm? What to Check | OKC",
     metaDesc:
-      "Power back on but something's not right after a storm? Safe checks for homeowners, signs of storm damage to your meter, panel and outlets, and when to call an OKC electrician. Text or call (405) 615-8414.",
+      "Something not right after a storm? Safe checks for homeowners, signs of damage to your meter, panel and outlets, and when to call. (405) 615-8414.",
     searches: ["storm damaged meter base", "power surge damage after storm", "lightning strike house electrical", "power came back on but outlets not working", "service mast damaged"],
     intro: [
       "Oklahoma storms bring lightning, high winds, hail and ice, and any of them can damage the electrical equipment on and inside your home. Some damage is obvious, like a pulled-down service line. Some isn't, like a surge that quietly took out your HVAC board or a few outlets.",
@@ -579,10 +603,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "panels-to-replace-federal-pacific-zinsco",
+    published: "2026-12-07",
+    updated: "2026-12-22",
     title: "Federal Pacific, Zinsco and Other Panels Worth Replacing",
     metaTitle: "Federal Pacific & Zinsco Panels: Should You Replace? | OKC",
     metaDesc:
-      "Does your home have a Federal Pacific Stab-Lok, Zinsco or other older electrical panel? How to tell, why these panels have a poor safety reputation, and what replacing one involves in Oklahoma City.",
+      "Have a Federal Pacific Stab-Lok or Zinsco panel? How to tell, why these panels have a poor safety reputation, and what replacing one involves in OKC.",
     searches: ["federal pacific panel", "stab-lok breaker", "zinsco panel", "are federal pacific panels dangerous", "old electrical panel replacement"],
     intro: [
       "Many Oklahoma City homes built from the 1950s through the 1980s still have their original electrical panel. Most older panels just need a check-up, but a few brands have a well-known reputation for breakers that may not trip when they should, which is the whole job of a breaker.",
@@ -632,10 +658,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "do-whole-house-surge-protectors-work",
+    published: "2026-12-03",
+    updated: "2026-12-22",
     title: "Do Whole-House Surge Protectors Work?",
     metaTitle: "Do Whole-House Surge Protectors Work? | Oklahoma City",
     metaDesc:
-      "How does a whole-house surge protector work, and is it worth it in Oklahoma? What it protects, what it doesn't, and why it pairs with plug-in strips. Text or call (405) 615-8414.",
+      "Is a whole-house surge protector worth it in Oklahoma? What it protects, what it doesn't, and why it pairs with plug-in strips. (405) 615-8414.",
     searches: ["how does a whole house surge protector work", "whole house surge protector worth it", "surge protector for breaker box", "panel surge protector", "whole home surge protection"],
     intro: [
       "Yes. A whole-house surge protector installed at your electrical panel limits voltage spikes before they reach the circuits in your home. It's one of the most affordable ways to protect HVAC equipment, appliances and electronics, especially in Oklahoma where storms and outages are common.",
@@ -678,6 +706,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "home-ev-charger-installation",
+    published: "2026-12-03",
+    updated: "2026-12-14",
     title: "What It Takes to Install a Home EV Charger",
     metaTitle: "Home EV Charger Installation Cost & Steps (Level 2) | OKC",
     metaDesc:
@@ -725,10 +755,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "signs-you-need-a-new-electrical-panel",
+    published: "2026-12-03",
+    updated: "2026-12-22",
     title: "Signs You Need a New Electrical Panel",
     metaTitle: "Signs You Need a New Electrical Panel | OKC Panel Replacement",
     metaDesc:
-      "Old panel, Federal Pacific or Zinsco breakers, frequent trips or no room for new circuits? Warning signs you need a panel upgrade and what affects the cost. Oklahoma City.",
+      "Old panel, frequent trips or no room for new circuits? Warning signs you need a panel upgrade and what affects the cost in Oklahoma City.",
     searches: ["cost to replace main breaker panel", "electrical panel replacement", "federal pacific panel", "zinsco panel replacement", "fuse box replacement", "200 amp service upgrade"],
     intro: [
       "Your electrical panel is the heart of your home's wiring. Panels don't last forever, and some older brands are known to have breakers that may not trip when they should. Here are the signs it's time to have yours looked at.",
@@ -778,10 +810,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "burning-smell-from-outlet",
+    published: "2026-12-03",
+    updated: "2026-12-22",
     title: "Burning Smell From an Outlet or Panel: What to Do",
     metaTitle: "Burning Smell From an Outlet? What to Do | OKC",
     metaDesc:
-      "Smell burning plastic near an outlet, switch or breaker box? What to do right away, what causes it, and how to reach a licensed Oklahoma City electrician fast. (405) 615-8414.",
+      "Smell burning plastic near an outlet, switch or breaker box? What to do right away, what causes it, and how to reach an OKC electrician. (405) 615-8414.",
     searches: ["burning smell from outlet", "electrical burning smell no smoke", "breaker box smells like burning", "outlet hot to the touch", "fishy smell electrical"],
     intro: [
       "A burning plastic or fishy smell near an outlet, switch, light or panel is a warning sign of overheating wiring or a failing device. Treat it seriously.",

@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Phone } from "lucide-react";
 import { GUIDES } from "@/lib/data/guides";
 import { COMPANY } from "@/lib/data/company";
 import { JsonLd, breadcrumbLd, SITE_URL } from "@/components/seo/JsonLd";
 
+const DESCRIPTION =
+  "Plain-English help for tripping breakers, dead outlets, flickering lights, generators, surge protection and panel upgrades from OKC electricians.";
+
 export const metadata: Metadata = {
-  title: "Electrical Help & Guides for Oklahoma Homeowners",
-  description:
-    "Plain-English answers to common home electrical problems: breakers tripping, dead outlets, flickering lights, generator sizing, surge protection, EV chargers and panel upgrades. From Early Birds Electric, OKC.",
+  title: "Home Electrical Help & Guides",
+  description: DESCRIPTION,
+  openGraph: pageOg("Home Electrical Help & Guides | Early Birds Electric", DESCRIPTION, "/guides"),
   alternates: { canonical: "/guides" },
 };
 

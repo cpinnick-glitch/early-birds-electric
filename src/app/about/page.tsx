@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import Link from "next/link";
 import Image from "next/image";
 import { Phone, ArrowRight, Shield, Award, CheckCircle2, MapPin, Zap } from "lucide-react";
 import { COMPANY } from "@/lib/data/company";
 
+const DESCRIPTION =
+  "Early Birds Electric — founded in Choctaw, Oklahoma in 2013 by Chris Pinnick. Licensed, insured electrical contractor serving the OKC metro area.";
+
 export const metadata: Metadata = {
   title: "About Our Oklahoma City Electricians",
-  description:
-    "Early Birds Electric — founded in Choctaw, Oklahoma in 2013 by Chris Pinnick. Licensed, insured electrical contractor serving the OKC metro area.",
+  description: DESCRIPTION,
+  openGraph: pageOg("About Our Oklahoma City Electricians | Early Birds Electric", DESCRIPTION, "/about"),
   alternates: { canonical: "/about" },
 };
 

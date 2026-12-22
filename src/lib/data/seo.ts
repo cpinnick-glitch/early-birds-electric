@@ -105,9 +105,9 @@ export const SERVICE_SEO: ServiceSEO[] = [
     id: "panel-upgrades",
     slug: "panel-upgrades",
     keyword: "panel upgrade",
-    metaTitle: "Electrical Panel Upgrade & Replacement in Oklahoma City",
+    metaTitle: "Electrical Panel Upgrade & Replacement OKC",
     metaDesc:
-      "Electrical panel upgrades, breaker box replacement and 200-amp service upgrades in Oklahoma City. Permitted, inspected work by a licensed electrician. Call or text (405) 615-8414.",
+      "Panel upgrades, breaker box replacement and 200-amp service in Oklahoma City. Permitted, inspected work by licensed electricians. Call (405) 615-8414.",
     h1: "Electrical Panel Upgrades in Oklahoma City",
     intro: [
       "Your electrical panel (the breaker box) is the heart of your home's power. Older panels, and panels that are simply too small for today's appliances, EV chargers and HVAC systems, can overheat, trip constantly or become a fire risk.",

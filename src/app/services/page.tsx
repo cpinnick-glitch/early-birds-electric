@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import Link from "next/link";
 import { Phone, ArrowRight, CheckCircle2 } from "lucide-react";
 import {
@@ -10,10 +11,13 @@ import { COMPANY } from "@/lib/data/company";
 import { serviceById } from "@/lib/data/seo";
 import { GUIDES } from "@/lib/data/guides";
 
+const DESCRIPTION =
+  "Oklahoma City electricians for panel upgrades, rewiring, EV chargers, generators, repairs and emergencies. Residential and commercial. Call (405) 615-8414.";
+
 export const metadata: Metadata = {
   title: "Electrical Services in Oklahoma City",
-  description:
-    "Oklahoma City electricians for panel upgrades, rewiring, EV chargers, generators, repairs and emergencies. Residential and commercial. Call (405) 615-8414.",
+  description: DESCRIPTION,
+  openGraph: pageOg("Electrical Services in Oklahoma City | Early Birds Electric", DESCRIPTION, "/services"),
   alternates: { canonical: "/services" },
 };
 

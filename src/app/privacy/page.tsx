@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import { COMPANY } from "@/lib/data/company";
+
+const DESCRIPTION =
+  "How Early Birds Electric, LLC collects, uses and protects the information you share through our website, forms, calls, texts and online ads.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `How ${COMPANY.legalName} collects, uses and protects the information you share with us.`,
+  description: DESCRIPTION,
+  openGraph: pageOg("Privacy Policy | Early Birds Electric", DESCRIPTION, "/privacy"),
   alternates: { canonical: "/privacy" },
 };
 

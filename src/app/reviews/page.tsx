@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import { Star, Quote, Phone, ArrowRight } from "lucide-react";
 import { REVIEWS } from "@/lib/data/reviews";
 import { COMPANY } from "@/lib/data/company";
 
+const DESCRIPTION =
+  "Early Birds Electric reviews: 5-star rated on Google and 100% recommended on Facebook by Oklahoma homeowners and businesses. See what customers say.";
+
 export const metadata: Metadata = {
   title: "Customer Reviews",
-  description:
-    "Read customer reviews for Early Birds Electric — 5.0 stars on Google and 100% recommended on Facebook by Oklahoma homeowners and businesses. See why we're the OKC metro's most trusted electricians.",
+  description: DESCRIPTION,
+  openGraph: pageOg("Customer Reviews | Early Birds Electric", DESCRIPTION, "/reviews"),
   alternates: { canonical: "/reviews" },
 };
 

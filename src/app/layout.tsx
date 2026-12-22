@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: "%s | Early Birds Electric",
   },
   description:
-    "Oklahoma's trusted electricians since 2013. Early Birds Electric provides residential & commercial electrical services in OKC, Choctaw, Edmond, Norman & surrounding areas. Call (405) 615-8414.",
+    "Oklahoma's trusted electricians since 2013. Residential and commercial electrical service in OKC, Choctaw, Edmond, Norman and nearby. Call (405) 615-8414.",
   authors: [{ name: COMPANY.legalName }],
   creator: COMPANY.legalName,
   openGraph: {
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "ElectricalContractor",
+              "@type": ["Organization", "Electrician"],
               "@id": "https://earlybirdselectric.com/#business",
               name: COMPANY.legalName,
               alternateName: [COMPANY.name, "Early Bird Electric", "Early Birds Electric OKC"],
@@ -96,7 +96,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               ],
               priceRange: "$$",
               areaServed: SERVICE_AREAS.map((a) => ({ "@type": "City", name: `${a.name}, OK` })),
-              hasCredential: COMPANY.license,
+              hasCredential: {
+                "@type": "EducationalOccupationalCredential",
+                name: "Oklahoma electrical contractor license",
+                credentialCategory: "license",
+                identifier: COMPANY.license,
+              },
               description:
                 "Licensed, locally owned electrical contractor in Choctaw, Oklahoma, serving homes and businesses across the Oklahoma City metro since 2013. Panel upgrades, whole-home surge protection, generator installs and tune-ups, EV chargers, rewiring, repairs and new construction.",
               slogan: COMPANY.tagline,

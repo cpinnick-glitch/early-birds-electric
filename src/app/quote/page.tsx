@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import { QuoteForm } from "@/components/ui/QuoteForm";
 import { Shield, Clock, Star } from "lucide-react";
 
+const DESCRIPTION =
+  "Get a virtual electrical estimate from Early Birds Electric. Send photos, get an upfront price. Serving the OKC metro. Call (405) 615-8414.";
+
 export const metadata: Metadata = {
   title: "Virtual Electrical Estimate",
-  description:
-    "Get a virtual electrical estimate from Early Birds Electric. Send photos, get an upfront price. Serving the OKC metro. Call (405) 615-8414.",
+  description: DESCRIPTION,
+  openGraph: pageOg("Virtual Electrical Estimate | Early Birds Electric", DESCRIPTION, "/quote"),
   alternates: { canonical: "/quote" },
 };
 

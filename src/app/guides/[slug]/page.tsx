@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Phone, ArrowRight, CheckCircle2, ChevronRight, AlertTriangle, MessageSquare, ShieldCheck, Star, Search } from "lucide-react";
@@ -24,11 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: g.metaDesc,
     alternates: { canonical: `/guides/${g.slug}` },
     openGraph: {
+      ...pageOg(g.metaTitle, g.metaDesc, `/guides/${g.slug}`),
       type: "article",
-      title: g.metaTitle,
-      description: g.metaDesc,
-      url: `/guides/${g.slug}`,
-      images: [{ url: "/og-early-birds.jpg", width: 1200, height: 630 }],
+      publishedTime: g.published,
+      modifiedTime: g.updated,
     },
   };
 }
@@ -51,7 +51,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     image: `${SITE_URL}/og-early-birds.jpg`,
     author: BUSINESS_REF,
     publisher: BUSINESS_REF,
-    about: g.searches,
+    datePublished: g.published,
+    dateModified: g.updated,
+    about: g.searches.map((name) => ({ "@type": "Thing", name })),
   };
 
   return (

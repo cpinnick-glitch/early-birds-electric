@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import { Hero } from "@/components/home/Hero";
 import { Stats } from "@/components/home/Stats";
 import { ServiceHighlights } from "@/components/home/ServiceHighlights";
@@ -22,10 +23,14 @@ import { FAQS } from "@/lib/data/faqs";
 // Re-render at most every 6 hours so the holiday section drops off on its own after Jan 2.
 export const revalidate = 21600;
 
+const TITLE = "Electrician in Oklahoma City, OK | Early Birds Electric";
+const DESCRIPTION =
+  "Licensed Oklahoma City electricians since 2013. Repairs, panel upgrades, rewiring, EV chargers and emergency service across the OKC metro. Call (405) 615-8414.";
+
 export const metadata: Metadata = {
-  title: { absolute: "Electrician in Oklahoma City, OK | Early Birds Electric" },
-  description:
-    "Licensed Oklahoma City electricians since 2013. Repairs, panel upgrades, rewiring, EV chargers and emergency service across the OKC metro. Call (405) 615-8414.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  openGraph: pageOg(TITLE, DESCRIPTION, "/"),
   alternates: { canonical: "/" },
 };
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Phone, ArrowRight, CheckCircle2, MapPin, ChevronRight, ShieldCheck, Star, MessageSquare } from "lucide-react";
@@ -28,22 +29,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // The home page already uses "Electrician in Oklahoma City, OK", so give this page its own title.
   const title =
     area.slug === "oklahoma-city"
-      ? "OKC Electrician Near You | Licensed & Local Since 2013"
+      ? "OKC Electrician Near You | Early Birds Electric"
       : `Electrician in ${area.name}, OK`;
   const description =
     area.slug === "oklahoma-city"
-      ? `Need an electrician in OKC? Early Birds Electric is a licensed, local OKC electrician for repairs, panel upgrades, rewiring, generators and EV chargers. Upfront pricing. Call or text ${COMPANY.phone}.`
+      ? `Need an electrician in OKC? Early Birds Electric is licensed and local: repairs, panel upgrades, rewiring and generators. Call or text ${COMPANY.phone}.`
       : `Licensed electrician serving ${area.name}, OK: repairs, panel upgrades, rewiring, EV chargers and generators. Upfront pricing. Call ${COMPANY.phone}.`;
   return {
-    title,
+    title: area.slug === "oklahoma-city" ? { absolute: title } : title,
     description,
     alternates: { canonical: `/service-areas/${area.slug}` },
-    openGraph: {
-      title: `${title} | Early Birds Electric`,
+    openGraph: pageOg(
+      area.slug === "oklahoma-city" ? title : `${title} | Early Birds Electric`,
       description,
-      url: `/service-areas/${area.slug}`,
-      images: [{ url: "/og-early-birds.jpg", width: 1200, height: 630 }],
-    },
+      `/service-areas/${area.slug}`,
+    ),
   };
 }
 

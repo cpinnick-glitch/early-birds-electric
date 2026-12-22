@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import Link from "next/link";
 import { Phone, MapPin, ArrowRight } from "lucide-react";
 import { SERVICE_AREAS } from "@/lib/data/serviceAreas";
 import { COMPANY } from "@/lib/data/company";
 
+const DESCRIPTION =
+  "Early Birds Electric serves Oklahoma City, Choctaw, Edmond, Norman, Midwest City, Yukon, Moore, Jones and the OKC metro. Call (405) 615-8414.";
+
 export const metadata: Metadata = {
   title: "Electrician Service Areas in the OKC Metro",
-  description:
-    "Early Birds Electric serves Oklahoma City, Choctaw, Edmond, Norman, Midwest City, Yukon, Moore, Jones and surrounding OKC metro communities. Call (405) 615-8414.",
+  description: DESCRIPTION,
+  openGraph: pageOg("Electrician Service Areas in the OKC Metro | Early Birds Electric", DESCRIPTION, "/service-areas"),
   alternates: { canonical: "/service-areas" },
 };
 

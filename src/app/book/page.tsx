@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import { Clock, Phone, ShieldCheck } from "lucide-react";
 import { BookingForm } from "@/components/booking/BookingForm";
 
+const DESCRIPTION =
+  "Book an electrician online with Early Birds Electric. Pick a day and time window and we'll confirm fast. Serving OKC, Choctaw, Edmond, Norman and the metro.";
+
 export const metadata: Metadata = {
   title: "Book an Electrician Online in OKC",
-  description:
-    "Book an electrician online with Early Birds Electric. Pick a day and time window and we'll confirm fast. Serving OKC, Choctaw, Edmond, Norman and the metro.",
+  description: DESCRIPTION,
+  openGraph: pageOg("Book an Electrician Online in OKC | Early Birds Electric", DESCRIPTION, "/book"),
   alternates: { canonical: "/book" },
 };
 

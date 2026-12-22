@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/pageMeta";
 import { Phone, Mail, MapPin, Clock, Zap } from "lucide-react";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { COMPANY } from "@/lib/data/company";
 
+const DESCRIPTION =
+  "Contact Early Birds Electric, Oklahoma City's trusted electricians. Call or text (405) 615-8414, email us, or use our contact form.";
+
 export const metadata: Metadata = {
   title: "Contact Our Oklahoma City Electricians",
-  description:
-    "Contact Early Birds Electric, Oklahoma City's trusted electricians. Call or text (405) 615-8414, email us, or use our contact form.",
+  description: DESCRIPTION,
+  openGraph: pageOg("Contact Our Oklahoma City Electricians | Early Birds Electric", DESCRIPTION, "/contact"),
   alternates: { canonical: "/contact" },
 };
 
