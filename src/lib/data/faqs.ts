@@ -2,7 +2,7 @@
 export const FAQS: { q: string; a: string }[] = [
   {
     q: "How much does a panel upgrade cost in Oklahoma?",
-    a: "A 200-amp panel upgrade in the Oklahoma City area typically runs $1,200–$2,500 depending on the home size, current panel condition, and whether a permit and inspection are required. We provide free, upfront estimates with no hidden fees.",
+    a: "It depends on your panel size, the condition of what's there now, and whether a permit and inspection are required. Text us a photo of your panel and meter and we can usually give you a free, upfront price before we come out.",
   },
   {
     q: "Are you licensed and insured in Oklahoma?",
