@@ -1,5 +1,11 @@
 // Shapes shared by the /tech pages and the /api/tech routes.
 
+/** What a flat rate already includes (techs only, never shown to customers). */
+export type Coverage = { code: string; parts: string[]; hours: number | null; note: string };
+
+/** An item on one of the job's estimates. */
+export type EstimateItem = { skuId: number; quantity: number; estimate: string; sold: boolean };
+
 export type PbItem = {
   id: number; // ServiceTitan SKU id
   t: "S" | "M" | "E"; // service, material, equipment
@@ -9,6 +15,7 @@ export type PbItem = {
   price: number;
   cats: number[];
   unit: string;
+  covers?: Coverage; // flat rates only
 };
 
 export type PbCategory = { name: string; parent: number | null; active?: boolean };

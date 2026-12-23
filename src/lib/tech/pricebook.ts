@@ -2,6 +2,7 @@
 // cached for 30 minutes. Prices are never stored in this (public) repo; only the "most used" SKU ids are.
 import mostUsedFile from "@/data/pricebook-most-used.json";
 import { stFetch } from "@/lib/servicetitan";
+import { buildCoverage } from "./coverage";
 import type { PbCategory, PbItem, Pricebook } from "./types";
 
 const TTL_MS = 30 * 60 * 1000;
@@ -16,6 +17,8 @@ type StSku = {
   active?: boolean;
   categories?: (number | { id: number })[];
   unitOfMeasure?: string;
+  hours?: number;
+  serviceMaterials?: { skuId: number; quantity?: number }[];
 };
 type StCat = { id: number; name: string; active?: boolean; subcategories?: StCat[] };
 type Page<T> = { data?: T[]; hasMore?: boolean };
@@ -45,6 +48,13 @@ async function loadLive(): Promise<Pricebook> {
     all<StSku>("/pricebook/v2/tenant/{tenant}/equipment?active=True"),
     all<StCat>("/pricebook/v2/tenant/{tenant}/categories?active=True"),
   ]);
+  const materialNames = new Map(
+    materials.map((m) => {
+      const name = clean(m.displayName || m.code, 120);
+      // A few per-foot items only say so in their code.
+      return [m.id, /PER F(OO)?T/i.test(m.code ?? "") && !/PER F(OO)?T/i.test(name) ? `${name} - PER FT` : name];
+    }),
+  );
   const items: PbItem[] = [];
   const push = (t: PbItem["t"], list: StSku[]) => {
     for (const s of list) {
@@ -58,6 +68,18 @@ async function loadLive(): Promise<Pricebook> {
         price: Math.round(Number(s.price ?? 0) * 100) / 100,
         cats: (s.categories ?? []).map((c) => (typeof c === "number" ? c : c.id)).filter(Boolean),
         unit: clean(s.unitOfMeasure, 12),
+        covers:
+          t === "S"
+            ? buildCoverage(
+                {
+                  code: clean(s.code, 40),
+                  description: clean(s.description, 1500),
+                  hours: Number(s.hours ?? 0),
+                  materials: (s.serviceMaterials ?? []).map((m) => ({ skuId: m.skuId, quantity: Number(m.quantity ?? 0) })),
+                },
+                (id) => materialNames.get(id),
+              )
+            : undefined,
       });
     }
   };

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, ChevronRight, Lock, Minus, Plus, Search, Trash2, X } from "lucide-react";
-import type { InvoiceLine, PbItem, Pricebook, SaveLine, TechInvoice } from "@/lib/tech/types";
+import { ArrowLeft, Check, ChevronRight, ClipboardList, Lock, Minus, Plus, Search, Trash2, X } from "lucide-react";
+import type { Coverage, EstimateItem, InvoiceLine, PbItem, Pricebook, SaveLine, TechInvoice } from "@/lib/tech/types";
 import { indexItems, search, type Indexed } from "./search";
 
 type Line = {
@@ -44,6 +44,7 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
   const [invoice, setInvoice] = useState<TechInvoice | null>(null);
   const [lines, setLines] = useState<Line[]>([]);
   const [removed, setRemoved] = useState<Line[]>([]);
+  const [estimateItems, setEstimateItems] = useState<EstimateItem[]>([]);
   const [pb, setPb] = useState<Pricebook | null>(null);
   const [pbError, setPbError] = useState(false);
   const [loadError, setLoadError] = useState("");
@@ -67,10 +68,11 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
         window.location.href = "/tech";
         return;
       }
-      const invData = (await invRes.json()) as { invoice?: TechInvoice; error?: string };
+      const invData = (await invRes.json()) as { invoice?: TechInvoice; estimateItems?: EstimateItem[]; error?: string };
       if (!invRes.ok || !invData.invoice) throw new Error(invData.error ?? "Couldn't load the invoice.");
       setInvoice(invData.invoice);
       setLines(toLines(invData.invoice));
+      setEstimateItems(invData.estimateItems ?? []);
       setRemoved([]);
       if (pbRes) {
         if (pbRes.ok) {
@@ -210,6 +212,7 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
   }
   if (!invoice) return <main className="mx-auto max-w-xl px-4 pt-10 text-2xl">Loading the invoice…</main>;
 
+  const covered = pb ? coveredWork(pb, lines, estimateItems) : [];
   const priceLine = lines.find((l) => l.key === priceFor) ?? null;
 
   return (
@@ -230,6 +233,8 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
           <Check className="h-7 w-7 shrink-0" strokeWidth={3} /> Saved to ServiceTitan. You can still add or change things.
         </p>
       )}
+
+      {covered.length > 0 && <JobCovers items={covered} />}
 
       <div className="mt-6 flex items-end justify-between">
         <h2 className="text-2xl font-bold">On this invoice</h2>
@@ -374,6 +379,71 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
         />
       )}
     </main>
+  );
+}
+
+type CoveredItem = { skuId: number; name: string; qty: number; from: string; covers: Coverage };
+
+/** Flat rates on this job's invoice (saved or not) plus its open and sold estimates, each listed once. */
+function coveredWork(pb: Pricebook, lines: Line[], estimateItems: EstimateItem[]): CoveredItem[] {
+  const byId = new Map(pb.items.map((i) => [i.id, i]));
+  const out = new Map<number, CoveredItem>();
+  for (const l of lines) {
+    const item = l.skuId ? byId.get(l.skuId) : undefined;
+    if (!item?.covers) continue;
+    const prev = out.get(item.id);
+    if (prev) prev.qty += l.qty;
+    else out.set(item.id, { skuId: item.id, name: item.name, qty: l.qty, from: "On the invoice", covers: item.covers });
+  }
+  for (const e of [...estimateItems].sort((a, b) => Number(b.sold) - Number(a.sold))) {
+    const item = byId.get(e.skuId);
+    if (!item?.covers || out.has(item.id)) continue;
+    out.set(item.id, { skuId: item.id, name: item.name, qty: e.quantity, from: `${e.sold ? "Sold estimate" : "Estimate, not sold yet"}: ${e.estimate}`, covers: item.covers });
+  }
+  return [...out.values()];
+}
+
+function JobCovers({ items }: { items: CoveredItem[] }) {
+  return (
+    <section aria-label="What this job covers" className="mt-6 rounded-2xl border-[3px] border-black bg-lime/25 p-4">
+      <h2 className="flex items-center gap-2 text-2xl font-bold">
+        <ClipboardList className="h-7 w-7 shrink-0" /> What this job covers
+      </h2>
+      <p className="mt-1 text-base text-neutral-700">For techs only. These parts are already in the price, so don&apos;t add them again.</p>
+      <ul className="mt-3 grid gap-3">
+        {items.map((i) => (
+          <li key={i.skuId} className="rounded-xl border-[3px] border-black bg-white p-4">
+            <div className="text-xl font-bold leading-tight">
+              {i.covers.code}: {i.name}
+            </div>
+            <div className="mt-1 text-base text-neutral-700">{i.from}</div>
+            {i.qty > 1 && <div className="mt-1 text-base font-bold">{i.qty} of these. The list below is for each one.</div>}
+            <CoverageDetails covers={i.covers} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function CoverageDetails({ covers }: { covers: Coverage }) {
+  return (
+    <div className="mt-3 text-lg">
+      <div className="font-bold">Already included</div>
+      <ul className="mt-1 list-disc pl-6">
+        <li>All labor{covers.hours ? ` (planned for ${covers.hours} hour${covers.hours === 1 ? "" : "s"} for the whole crew)` : ""}</li>
+        {covers.parts.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
+      {covers.parts.length === 0 && covers.code !== "FR-00" && <p className="mt-1 text-base text-neutral-700">No parts are linked to this one in ServiceTitan. Ask the office if you&apos;re not sure.</p>}
+      {covers.note && (
+        <>
+          <div className="mt-3 font-bold">Good to know</div>
+          <p className="mt-1">{covers.note}</p>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -665,6 +735,12 @@ function ItemRow({ item, qty, onAdd, onDec }: { item: PbItem; qty: number; onAdd
         </div>
         <div className="shrink-0 text-xl font-extrabold tabular-nums">{money(item.price)}</div>
       </div>
+      {item.covers && (
+        <details className="mt-2">
+          <summary className="min-h-12 cursor-pointer py-2 text-lg font-semibold underline underline-offset-4">What&apos;s included</summary>
+          <CoverageDetails covers={item.covers} />
+        </details>
+      )}
       <div className="mt-3 flex items-center justify-end gap-2">
         {qty > 0 ? (
           <>

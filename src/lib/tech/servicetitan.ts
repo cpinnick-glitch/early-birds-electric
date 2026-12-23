@@ -1,7 +1,7 @@
 // ServiceTitan reads/writes for the tech invoicing tool. A tech only ever sees jobs they are assigned to.
 import { stFetch } from "@/lib/servicetitan";
 import { pricebookIndex } from "./pricebook";
-import type { InvoiceLine, SaveRequest, TechInvoice, TechJob } from "./types";
+import type { EstimateItem, InvoiceLine, SaveRequest, TechInvoice, TechJob } from "./types";
 import { ST_TECHNICIANS } from "./roster";
 
 const TECH_NAMES = new Map(ST_TECHNICIANS.map((t) => [t.id, t.name]));
@@ -194,6 +194,32 @@ export async function getTechInvoice(jobId: number): Promise<TechInvoice | null>
     lines,
     total: round2(lines.reduce((s, l) => s + l.quantity * l.price, 0)),
   };
+}
+
+type StEstimate = {
+  name?: string;
+  active?: boolean;
+  status?: { name?: string } | string | null;
+  items?: { sku?: { id?: number } | null; qty?: number | string }[];
+};
+
+/** Items on the job's open and sold estimates. Never throws: the invoice still loads if estimates can't be read. */
+export async function getEstimateItems(jobId: number): Promise<EstimateItem[]> {
+  try {
+    const res = await stFetch<Page<StEstimate>>(`/sales/v2/tenant/{tenant}/estimates?jobId=${jobId}&active=True&pageSize=50`);
+    const out: EstimateItem[] = [];
+    for (const e of res.data ?? []) {
+      const status = (typeof e.status === "string" ? e.status : e.status?.name) ?? "";
+      if (e.active === false || /dismiss/i.test(status)) continue;
+      for (const it of e.items ?? []) {
+        if (it.sku?.id) out.push({ skuId: it.sku.id, quantity: num(it.qty), estimate: strip(e.name) || "Estimate", sold: /sold/i.test(status) });
+      }
+    }
+    return out;
+  } catch (err) {
+    console.error("[tech] estimates read failed:", (err as Error).message);
+    return [];
+  }
 }
 
 export class SaveError extends Error {}

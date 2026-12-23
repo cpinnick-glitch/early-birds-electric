@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getTechSession } from "@/lib/tech/auth";
-import { SaveError, getTechInvoice, noteInvoiceActivity, notePriceChanges, readInvoiceAfterSave, saveTechInvoice, techOwnsJob } from "@/lib/tech/servicetitan";
+import { SaveError, getEstimateItems, getTechInvoice, noteInvoiceActivity, notePriceChanges, readInvoiceAfterSave, saveTechInvoice, techOwnsJob } from "@/lib/tech/servicetitan";
 import type { SaveRequest } from "@/lib/tech/types";
 
 export const dynamic = "force-dynamic";
@@ -21,9 +21,9 @@ export async function GET(req: NextRequest) {
     if (!(await techOwnsJob(s.stTechId, jobId))) {
       return NextResponse.json({ error: "This job isn't assigned to you." }, { status: 403, headers: NO_STORE });
     }
-    const invoice = await getTechInvoice(jobId);
+    const [invoice, estimateItems] = await Promise.all([getTechInvoice(jobId), getEstimateItems(jobId)]);
     if (!invoice) return NextResponse.json({ error: "This job doesn't have an invoice yet in ServiceTitan." }, { status: 404, headers: NO_STORE });
-    return NextResponse.json({ invoice }, { headers: NO_STORE });
+    return NextResponse.json({ invoice, estimateItems }, { headers: NO_STORE });
   } catch (err) {
     console.error("[tech] invoice read failed:", (err as Error).message);
     return NextResponse.json({ error: "Couldn't load the invoice from ServiceTitan. Try again in a minute." }, { status: 502, headers: NO_STORE });
