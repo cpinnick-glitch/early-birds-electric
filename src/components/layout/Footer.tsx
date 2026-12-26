@@ -102,6 +102,9 @@ export function Footer() {
               <li>
                 <Link href="/tech" prefetch={false} className={linkCls}>Tech Login</Link>
               </li>
+              <li>
+                <Link href="/owner" prefetch={false} className={linkCls}>Owner Login</Link>
+              </li>
             </ul>
           </div>
         </div>
