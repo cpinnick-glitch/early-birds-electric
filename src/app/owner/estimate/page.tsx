@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/owner/auth";
-import { blankEstimate, presets } from "@/lib/owner/estimateDefaults";
+import { CATALOG, blankEstimate, presets } from "@/lib/owner/estimateDefaults";
 import { EstimateCalculator } from "@/components/owner/EstimateCalculator";
 
 export const dynamic = "force-dynamic";
@@ -15,5 +15,5 @@ export default async function OwnerEstimatePage() {
   const session = await getSession();
   if (!session) redirect("/owner");
   // Rates and saved bids are sent only after the login check, so they never sit in a public script.
-  return <EstimateCalculator name={session.name} blank={blankEstimate()} presets={presets()} />;
+  return <EstimateCalculator name={session.name} blank={blankEstimate()} presets={presets()} catalog={CATALOG} />;
 }
