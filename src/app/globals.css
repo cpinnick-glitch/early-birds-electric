@@ -43,9 +43,10 @@
 }
 
 @layer base {
-  /* Scroll scenes are shorter on phones so the story moves faster under a thumb */
-  :root { --pin: 0.55; }
-  @media (min-width: 768px) { :root { --pin: 1; } }
+  /* How long the pinned scroll scenes hold the page. Kept short so the page never feels stuck:
+     phones 0.45 (just enough that every scene is still taller than the screen), desktop 0.6. */
+  :root { --pin: 0.45; }
+  @media (min-width: 768px) { :root { --pin: 0.6; } }
   html { scroll-behavior: smooth; }
   body {
     background: #fff;
