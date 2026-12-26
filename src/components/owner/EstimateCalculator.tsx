@@ -3,14 +3,18 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Copy, Plus, Save, Trash2 } from "lucide-react";
+import { ArrowLeft, Copy, Plus, Save, Search, Trash2 } from "lucide-react";
 import {
-  JURISDICTIONS,
+  EDITIONS,
+  JURIS_CHOICES,
   calculate,
+  editionNote,
+  legacyJuris,
   num,
+  resolveJurisdiction,
+  type CatalogItem,
   type Edition,
   type EstimateInput,
-  type JurisKey,
   type UnitKey,
 } from "@/lib/owner/estimate";
 
@@ -80,8 +84,22 @@ const grid = "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3";
 
 type Saved = { s: EstimateInput; quote: number; at: number };
 
-export function EstimateCalculator({ name, blank, presets }: { name: string; blank: EstimateInput; presets: EstimateInput[] }) {
+/** Bring an older saved estimate up to date (new fields, new options, old city keys). */
+function upgrade(x: Partial<EstimateInput>, blank: EstimateInput): EstimateInput {
+  const b = JSON.parse(JSON.stringify(blank)) as EstimateInput;
+  const out = { ...b, ...x } as EstimateInput;
+  out.juris = legacyJuris(String(out.juris ?? ""));
+  out.units = { ...b.units, ...(x.units ?? {}) };
+  out.opts = { ...b.opts, ...(x.opts ?? {}) };
+  return out;
+}
+
+const GROUP_ORDER = (catalog: CatalogItem[]) => Array.from(new Set(catalog.map((c) => c.group)));
+
+export function EstimateCalculator({ name, blank, presets, catalog }: { name: string; blank: EstimateInput; presets: EstimateInput[]; catalog: CatalogItem[] }) {
   const fresh = () => JSON.parse(JSON.stringify(blank)) as EstimateInput;
+  const [optQuery, setOptQuery] = useState("");
+  const [cityText, setCityText] = useState<string | null>(null);
   const [s, setS] = useState<EstimateInput>(() => JSON.parse(JSON.stringify(presets[0] ?? blank)));
   const [loadKey, setLoadKey] = useState(0);
   const [msg, setMsg] = useState("");
@@ -93,7 +111,7 @@ export function EstimateCalculator({ name, blank, presets }: { name: string; bla
       const d = localStorage.getItem(DRAFT_KEY);
       if (d) {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- restore the draft once on mount (browser only)
-        setS({ ...fresh(), ...JSON.parse(d) });
+        setS(upgrade(JSON.parse(d), blank));
         setLoadKey((k) => k + 1);
       }
       setSaved(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"));
@@ -107,14 +125,24 @@ export function EstimateCalculator({ name, blank, presets }: { name: string; bla
   }, [s]);
 
   const c = useMemo(() => calculate(s), [s]);
-  const j = JURISDICTIONS[s.juris];
+  const j = resolveJurisdiction(s.juris);
+  const applyCity = (value: string) => {
+    const r = resolveJurisdiction(value);
+    setS((p) => ({ ...p, juris: value, ed: r.status === "custom" ? p.ed : r.ed, local: r.local.map((x) => ({ ...x })) }));
+    setCityText(null);
+    setLoadKey((k) => k + 1);
+  };
+  const setOpt = (id: string, k: "q" | "m" | "h", v: number) =>
+    setS((p) => ({ ...p, opts: { ...p.opts, [id]: { ...p.opts[id], [k]: v } } }));
+  const picked = catalog.filter((it) => num(s.opts[it.id]?.q) !== 0);
   const set = <K extends keyof EstimateInput>(k: K, v: EstimateInput[K]) => setS((p) => ({ ...p, [k]: v }));
   const say = (m: string) => {
     setMsg(m);
     window.setTimeout(() => setMsg(""), 4000);
   };
   const load = (x: EstimateInput, label: string) => {
-    setS(JSON.parse(JSON.stringify(x)));
+    setS(upgrade(JSON.parse(JSON.stringify(x)), blank));
+    setCityText(null);
     setLoadKey((k) => k + 1);
     say(`Loaded ${label}.`);
   };
@@ -123,12 +151,7 @@ export function EstimateCalculator({ name, blank, presets }: { name: string; bla
     <NumBox key={`${String(k)}-${loadKey}`} value={s[k] as number} onChange={(v) => set(k, v as never)} step={step} />
   );
 
-  const codeNote =
-    s.ed === "2017"
-      ? "2017: AFCI and GFCI only. Surge (230.67), outdoor disconnect (230.85) and outdoor-outlet GFCI (210.8(F)) are not required."
-      : s.ed === "2020"
-        ? "2020 adds whole-home surge (230.67), outdoor emergency disconnect (230.85) and GFCI on outdoor outlets (210.8(F)). Oklahoma amended 210.8(F) for HVAC: confirm with the inspector whether the A/C needs GFCI."
-        : "2023 extends kitchen and laundry GFCI to all receptacles up to 250V, including dryer and range receptacles and kitchen receptacles off the counter. The HVAC exception to 210.8(F) ended Sept 1, 2026. Oklahoma's amendments to the 2023 edition are not built in: verify locally.";
+  const codeNote = editionNote(s.ed);
 
   const own = c.yours > 0;
   const belowFloor = c.quote > 0 && c.quote < c.floorPrice;
@@ -136,7 +159,7 @@ export function EstimateCalculator({ name, blank, presets }: { name: string; bla
   const parts = [
     { l: "Labor", v: c.labor, cls: "bg-sky-500" },
     { l: "Materials", v: Math.max(0, c.materials - c.fixtureCut), cls: "bg-sky-300" },
-    { l: "Code, wire, local, site, add-ons, permit", v: other, cls: "bg-slate-400" },
+    { l: "Code, wire, local, site, options, add-ons, permit", v: other + c.optMaterial, cls: "bg-slate-400" },
     { l: "Profit", v: Math.max(0, c.profit), cls: "bg-electric-500" },
   ];
   const partsTotal = parts.reduce((a, p) => a + p.v, 0) || 1;
@@ -144,11 +167,17 @@ export function EstimateCalculator({ name, blank, presets }: { name: string; bla
   const copy = async () => {
     const lines = [
       `${s.name || "Estimate"} — ${j.label}, NEC ${s.ed}`,
-      `${num(s.sf).toLocaleString()} sq ft`,
+      `${num(s.sf).toLocaleString()} sq ft · ${j.county ? `${j.county} County` : "location typed in"}`,
       `Price: ${usd(c.quote)} (${c.sf ? usd(c.quote / c.sf, 2) : "—"}/sq ft), margin ${(c.margin * 100).toFixed(1)}%`,
       `Recommended ${usd(c.rec)} · floor ${usd(c.floorPrice)} · builder supplies fixtures ${usd(c.recBuilder)}`,
       `Cost ${usd(c.cost, 2)}: labor ${usd(c.labor)}, materials ${usd(c.materials)}, permit ${usd(c.permit)}, code ${usd(c.codeTotal)}, A/C wire ${usd(c.wire)}, local ${usd(c.local)}, site ${usd(c.site)}, add-ons ${usd(c.addOns)}${c.fixtureCut ? `, fixtures −${usd(c.fixtureCut)}` : ""}`,
       `Max tech hrs for ${num(s.target)}%: ${c.maxHrs.toFixed(1)} · Billing: ${usd((c.quote * s.rough) / 100)} rough / ${usd((c.quote * (100 - s.rough)) / 100)} final`,
+      ...(picked.length
+        ? ["Options:", ...picked.map((it) => {
+            const o = s.opts[it.id];
+            return `  ${o.q} × ${it.n}: ${usd(num(o.q) * num(o.m))} material, ${(num(o.q) * num(o.h)).toFixed(1)} hrs`;
+          })]
+        : []),
     ];
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
@@ -190,13 +219,14 @@ export function EstimateCalculator({ name, blank, presets }: { name: string; bla
     ["Final bill", usd((c.quote * (100 - s.rough)) / 100)],
   ];
   const kvCost: [string, React.ReactNode][] = [
-    ["Labor", usd(c.labor)],
+    [`Labor (${c.totalHours.toFixed(1)} tech-hrs)`, usd(c.labor)],
     ["Materials", usd(c.materials)],
     ["Permit", usd(c.permit)],
     ["Code package", usd(c.codeTotal)],
     ["6/2 A/C wire", usd(c.wire)],
     ["Local rules", usd(c.local)],
     ["Site items", usd(c.site)],
+    [`Options (${picked.length} picked, ${c.optHours.toFixed(1)} hrs in labor)`, usd(c.optMaterial)],
     ["Add-ons", usd(c.addOns)],
     ["Fixtures (builder supplies)", c.fixtureCut ? usd(-c.fixtureCut) : "$0"],
   ];
@@ -311,6 +341,7 @@ export function EstimateCalculator({ name, blank, presets }: { name: string; bla
               <Field label="Square feet" hint="As on the plans (frame / under roof)">{n("sf", "1")}</Field>
               <Field label="Bedrooms">{n("beds", "1")}</Field>
               <Field label="Bathrooms">{n("baths", "0.5")}</Field>
+              <Field label="Stories">{n("stories", "1")}</Field>
             </div>
             <button
               onClick={() => {
@@ -327,35 +358,50 @@ export function EstimateCalculator({ name, blank, presets }: { name: string; bla
 
           <Block title="Code and city" sub="The city sets the code edition and local rules. You can change the edition by hand.">
             <div className={grid}>
-              <Field label="City or jurisdiction">
-                <select
-                  value={s.juris}
+              <Field label="City, town or county" hint="All 597 Oklahoma cities and towns, plus unincorporated county areas. Type to search, or type any place.">
+                <input
+                  type="text"
+                  list="ok-places"
+                  value={cityText ?? s.juris}
                   onChange={(e) => {
-                    const k = e.target.value as JurisKey;
-                    setS((p) => ({ ...p, juris: k, ed: JURISDICTIONS[k].ed, local: JURISDICTIONS[k].local.map((x) => ({ ...x })) }));
-                    setLoadKey((x) => x + 1);
+                    const v = e.target.value;
+                    setCityText(v);
+                    if (JURIS_CHOICES.some((x) => x.value === v)) applyCity(v);
+                  }}
+                  onBlur={() => {
+                    if (cityText !== null && cityText.trim() && cityText !== s.juris) applyCity(cityText.trim());
+                    else setCityText(null);
                   }}
                   className={inputCls}
-                >
-                  {(Object.keys(JURISDICTIONS) as JurisKey[]).map((k) => (
-                    <option key={k} value={k}>{JURISDICTIONS[k].label}</option>
+                  autoComplete="off"
+                />
+                <datalist id="ok-places">
+                  {JURIS_CHOICES.map((x) => (
+                    <option key={x.value} value={x.value} label={x.label} />
+                  ))}
+                </datalist>
+              </Field>
+              <Field label="NEC edition" hint="Set by the city. Change it if the inspector says otherwise.">
+                <select value={s.ed} onChange={(e) => set("ed", e.target.value as Edition)} className={inputCls}>
+                  {EDITIONS.map((e) => (
+                    <option key={e} value={e}>NEC {e}</option>
                   ))}
                 </select>
               </Field>
-              <Field label="NEC edition">
-                <select value={s.ed} onChange={(e) => set("ed", e.target.value as Edition)} className={inputCls}>
-                  <option value="2017">NEC 2017</option>
-                  <option value="2020">NEC 2020</option>
-                  <option value="2023">NEC 2023</option>
-                </select>
-              </Field>
             </div>
-            <div className={`mt-4 rounded-xl border p-4 text-sm ${j.warn ? "border-yellow-500/40 bg-yellow-500/10 text-yellow-100" : "border-grey-600 bg-navy-900 text-slate-300"}`}>
-              <div className="font-bold text-white">{j.label}</div>
+            <div className={`mt-4 rounded-xl border p-4 text-sm ${j.status !== "researched" ? "border-yellow-500/40 bg-yellow-500/10 text-yellow-100" : "border-grey-600 bg-navy-900 text-slate-300"}`}>
+              <div className="font-bold text-white">
+                {j.label}
+                {j.county ? ` · ${j.county} County` : ""}
+                <span className="ml-2 text-xs font-semibold text-slate-300">
+                  {j.status === "researched" ? "City code on file" : j.status === "state" ? "State minimum — verify with the city" : "Typed in — set the code by hand"}
+                </span>
+              </div>
               <ul className="mt-1 list-disc space-y-0.5 pl-5">
                 {j.notes.map((x) => <li key={x}>{x}</li>)}
-                {j.ed !== s.ed && <li>This city&apos;s default is NEC {j.ed}. You have set {s.ed} by hand.</li>}
+                {j.ed !== s.ed && j.status !== "custom" && <li>This location&apos;s default is NEC {j.ed}. You have set {s.ed} by hand.</li>}
               </ul>
+              {j.source && <p className="mt-2 text-xs text-slate-400">Source: {j.source}</p>}
             </div>
           </Block>
 
@@ -443,25 +489,104 @@ export function EstimateCalculator({ name, blank, presets }: { name: string; bla
             </div>
           </Block>
 
-          <Block title="Local rules" sub="Loaded from the city. Edit the costs to match your takeoff.">
-            {s.local.length === 0 ? (
-              <p className="text-sm text-slate-400">No local extras for this city.</p>
-            ) : (
-              <ul className="divide-y divide-grey-700">
-                {s.local.map((x, i) => (
-                  <li key={x.n} className="flex items-center justify-between gap-3 py-2 text-sm text-slate-200">
-                    <span>{x.n}</span>
-                    <NumBox
-                      key={`local-${i}-${loadKey}`}
-                      value={x.c}
-                      onChange={(v) => setS((p) => ({ ...p, local: p.local.map((y, k) => (k === i ? { ...y, c: v } : y)) }))}
-                      className={smallInputCls}
-                      label={`${x.n} cost`}
-                    />
-                  </li>
-                ))}
-              </ul>
-            )}
+          <Block title="Local rules" sub="Loaded from the city. Edit, remove or add lines for anything the city or builder requires.">
+            {s.local.length === 0 && <p className="text-sm text-slate-400">No local extras for this location.</p>}
+            <ul className="space-y-2">
+              {s.local.map((x, i) => (
+                <li key={`local-${i}-${loadKey}`} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 text-sm">
+                  <input
+                    type="text"
+                    value={x.n}
+                    aria-label="Local rule"
+                    onChange={(e) => setS((p) => ({ ...p, local: p.local.map((y, k) => (k === i ? { ...y, n: e.target.value } : y)) }))}
+                    className="min-h-9 w-full rounded-md border border-grey-500 bg-navy-900 px-2 py-1 text-sm text-white focus:border-electric-500 focus:outline-none"
+                  />
+                  <NumBox value={x.c} label={`${x.n} cost`} className={smallInputCls} onChange={(v) => setS((p) => ({ ...p, local: p.local.map((y, k) => (k === i ? { ...y, c: v } : y)) }))} />
+                  <button onClick={() => setS((p) => ({ ...p, local: p.local.filter((_, k) => k !== i) }))} className="p-2 text-slate-400 hover:text-red-400" aria-label="Remove local rule">
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button
+              onClick={() => setS((p) => ({ ...p, local: [...p.local, { n: "", c: 0 }] }))}
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-grey-500 px-4 py-2 text-sm font-semibold text-slate-200 hover:border-electric-500 hover:text-white"
+            >
+              <Plus className="h-4 w-4" /> Add a local rule
+            </button>
+          </Block>
+
+          <Block
+            title="Options and extras"
+            sub={`${catalog.length} items beyond the standard house: service, appliances, HVAC, lighting, low voltage, EV, generator, pool, site and job costs. Set a quantity to include one. Material cost and tech-hours are editable; hours are added to labor.`}
+          >
+            <label className="relative block">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden />
+              <input
+                type="search"
+                value={optQuery}
+                onChange={(e) => setOptQuery(e.target.value)}
+                placeholder="Search options (e.g. EV, generator, fan, data)"
+                aria-label="Search options"
+                className={`${inputCls} !mt-0 pl-9`}
+              />
+            </label>
+            <div className="mt-4 space-y-3">
+              {GROUP_ORDER(catalog).map((g) => {
+                const items = catalog.filter((it) => it.group === g && (!optQuery || `${it.n} ${it.note ?? ""} ${it.group}`.toLowerCase().includes(optQuery.toLowerCase())));
+                if (!items.length) return null;
+                const used = items.filter((it) => num(s.opts[it.id]?.q) !== 0);
+                const groupCost = used.reduce((a, it) => a + num(s.opts[it.id].q) * (num(s.opts[it.id].m) + num(s.opts[it.id].h) * num(s.rate) * (num(s.speed) / 100)), 0);
+                return (
+                  <details key={g} open={!!optQuery || used.length > 0} className="rounded-xl border border-grey-600 bg-navy-900">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 font-semibold text-white">
+                      <span>{g}</span>
+                      <span className="text-sm font-normal text-slate-400">{used.length ? `${used.length} picked · ${usd(groupCost)} with labor` : `${items.length} item${items.length === 1 ? "" : "s"}`}</span>
+                    </summary>
+                    <div className="overflow-x-auto px-2 pb-2">
+                      <table className="w-full min-w-[620px] text-sm">
+                        <thead>
+                          <tr className="border-b border-grey-600 text-left text-xs text-slate-400">
+                            <th className="py-2 pr-2 font-semibold">Item</th>
+                            <th className="px-1 py-2 text-right font-semibold">Qty</th>
+                            <th className="px-1 py-2 text-right font-semibold">Material each</th>
+                            <th className="px-1 py-2 text-right font-semibold">Hrs each</th>
+                            <th className="py-2 pl-1 text-right font-semibold">Total</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {items.map((it) => {
+                            const o = s.opts[it.id] ?? { q: 0, m: it.m, h: it.h };
+                            const total = num(o.q) * (num(o.m) + num(o.h) * num(s.rate) * (num(s.speed) / 100));
+                            return (
+                              <tr key={it.id} className={`border-b border-grey-700 ${num(o.q) ? "bg-electric-500/5" : ""}`}>
+                                <td className="py-2 pr-2 text-slate-200">
+                                  {it.n} <span className="text-xs text-slate-400">({it.unit})</span>
+                                  {it.note && <span className="block text-xs text-slate-400">{it.note}</span>}
+                                </td>
+                                <td className="px-1 py-2 text-right">
+                                  <NumBox key={`${it.id}-q-${loadKey}`} value={o.q} label={`${it.n} quantity`} className={`${smallInputCls} !w-16`} onChange={(v) => setOpt(it.id, "q", v)} />
+                                </td>
+                                <td className="px-1 py-2 text-right">
+                                  <NumBox key={`${it.id}-m-${loadKey}`} value={o.m} label={`${it.n} material each`} className={smallInputCls} onChange={(v) => setOpt(it.id, "m", v)} />
+                                </td>
+                                <td className="px-1 py-2 text-right">
+                                  <NumBox key={`${it.id}-h-${loadKey}`} value={o.h} label={`${it.n} hours each`} className={`${smallInputCls} !w-20`} onChange={(v) => setOpt(it.id, "h", v)} />
+                                </td>
+                                <td className="py-2 pl-1 text-right font-semibold tabular-nums text-white">{usd(total)}</td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
+            <p className="mt-3 text-sm text-slate-400">
+              Picked: {picked.length} · material {usd(c.optMaterial)} · {c.optHours.toFixed(1)} tech-hrs ({usd(c.optLabor)} labor). Prices marked HD were checked at Home Depot in Dec 2026; the rest are starting estimates.
+            </p>
           </Block>
 
           <Block title="Site items" sub="Trenching is excluded unless you add it under add-ons.">
