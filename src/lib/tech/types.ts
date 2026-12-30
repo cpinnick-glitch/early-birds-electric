@@ -16,7 +16,23 @@ export type PbItem = {
   cats: number[];
   unit: string;
   covers?: Coverage; // flat rates only
+  mats?: { skuId: number; quantity: number }[]; // materials linked to a service, per one of it
 };
+
+/** One material the tech needs today, added up across the day's jobs. */
+export type LoadItem = { skuId: number; name: string; quantity: number; unit: "ft" | "each"; jobs: { jobNumber: string; customer: string; quantity: number }[] };
+
+export type LoadJob = {
+  jobId: number;
+  jobNumber: string;
+  start: string;
+  customer: string;
+  /** ok = parts found, none = nothing listed yet, error = ServiceTitan couldn't be read */
+  status: "ok" | "none" | "error";
+  missing: string[]; // flat rates on the job that have no parts linked in ServiceTitan
+};
+
+export type LoadList = { date: string; items: LoadItem[]; jobs: LoadJob[] };
 
 export type PbCategory = { name: string; parent: number | null; active?: boolean };
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ChevronRight, MapPin, RefreshCw } from "lucide-react";
+import { ChevronRight, ClipboardList, MapPin, RefreshCw } from "lucide-react";
 import type { TechJob } from "@/lib/tech/types";
 
 const TZ = "America/Chicago";
@@ -80,6 +80,18 @@ export function TechJobs({ name }: { name: string }) {
           <RefreshCw className={`h-6 w-6 ${loading ? "animate-spin" : ""}`} /> Refresh
         </button>
       </div>
+
+      <Link
+        href="/tech/inventory"
+        className="mt-6 flex min-h-20 items-center gap-4 rounded-2xl border-[3px] border-black bg-lime p-4 shadow-[5px_5px_0_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[3px_3px_0_#000]"
+      >
+        <ClipboardList className="h-9 w-9 shrink-0" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-2xl font-bold leading-tight">Today&apos;s inventory</span>
+          <span className="block text-lg">Material for all of today&apos;s jobs</span>
+        </span>
+        <ChevronRight className="h-9 w-9 shrink-0" />
+      </Link>
 
       <h2 className="mt-8 text-2xl font-bold">Pick your job</h2>
       <p className="text-lg text-neutral-700">Your visits from the last 7 days and tomorrow.</p>

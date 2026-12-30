@@ -80,6 +80,10 @@ async function loadLive(): Promise<Pricebook> {
                 (id) => materialNames.get(id),
               )
             : undefined,
+        mats:
+          t === "S" && s.serviceMaterials?.length
+            ? s.serviceMaterials.map((m) => ({ skuId: m.skuId, quantity: Number(m.quantity ?? 0) })).filter((m) => m.quantity > 0)
+            : undefined,
       });
     }
   };
