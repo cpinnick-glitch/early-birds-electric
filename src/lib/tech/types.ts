@@ -52,10 +52,24 @@ export type TechJob = {
   customer: string;
   address: string;
   city: string;
+  state: string;
+  phone: string; // today's and tomorrow's visits only
   jobType: string;
   summary: string;
   status: string;
 };
+
+/** The "Before you leave" checklist a tech sends to the office from the job page. */
+export const WRAP_UP_ITEMS = [
+  { key: "tested", label: "Tested everything we touched" },
+  { key: "clean", label: "Cleaned up. Only the finished work shows we were here" },
+  { key: "photos", label: "Notes and before-and-after photos are in ServiceTitan" },
+  { key: "shown", label: "Showed the customer what we did" },
+  { key: "paid", label: "Signature and payment, if it's a service call" },
+  { key: "review", label: "Asked for a Google review" },
+] as const;
+export type WrapUpTime = "on" | "long" | "short";
+export type WrapUpRequest = { jobId: number; done: string[]; time: WrapUpTime; timeReason: string; zeroReason: string };
 
 export type InvoiceLine = {
   itemId: number | null; // ServiceTitan invoice item id (null = not saved yet)

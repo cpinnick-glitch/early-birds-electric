@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Check, ChevronRight, ClipboardList, Lock, Minus, Plus, Search, Trash2, X } from "lucide-react";
 import type { Coverage, EstimateItem, InvoiceLine, PbItem, Pricebook, SaveLine, TechInvoice } from "@/lib/tech/types";
 import { indexItems, search, type Indexed } from "./search";
+import { WrapUp } from "./WrapUp";
 
 type Line = {
   key: string;
@@ -321,6 +322,13 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
         </button>
       )}
 
+      <WrapUp
+        jobId={jobId}
+        total={total}
+        dirty={dirty}
+        plannedHours={covered.filter((c) => c.committed).reduce((s, c) => s + (c.covers.hours ?? 0) * c.qty, 0)}
+      />
+
       {/* Sticky total + save */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t-[3px] border-black bg-white px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         <div className="mx-auto max-w-xl">
@@ -382,7 +390,7 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
   );
 }
 
-type CoveredItem = { skuId: number; name: string; qty: number; from: string; covers: Coverage };
+type CoveredItem = { skuId: number; name: string; qty: number; from: string; committed: boolean; covers: Coverage };
 
 /** Flat rates on this job's invoice (saved or not) plus its open and sold estimates, each listed once. */
 function coveredWork(pb: Pricebook, lines: Line[], estimateItems: EstimateItem[]): CoveredItem[] {
@@ -393,12 +401,12 @@ function coveredWork(pb: Pricebook, lines: Line[], estimateItems: EstimateItem[]
     if (!item?.covers) continue;
     const prev = out.get(item.id);
     if (prev) prev.qty += l.qty;
-    else out.set(item.id, { skuId: item.id, name: item.name, qty: l.qty, from: "On the invoice", covers: item.covers });
+    else out.set(item.id, { skuId: item.id, name: item.name, qty: l.qty, from: "On the invoice", committed: true, covers: item.covers });
   }
   for (const e of [...estimateItems].sort((a, b) => Number(b.sold) - Number(a.sold))) {
     const item = byId.get(e.skuId);
     if (!item?.covers || out.has(item.id)) continue;
-    out.set(item.id, { skuId: item.id, name: item.name, qty: e.quantity, from: `${e.sold ? "Sold estimate" : "Estimate, not sold yet"}: ${e.estimate}`, covers: item.covers });
+    out.set(item.id, { skuId: item.id, name: item.name, qty: e.quantity, from: `${e.sold ? "Sold estimate" : "Estimate, not sold yet"}: ${e.estimate}`, committed: e.sold, covers: item.covers });
   }
   return [...out.values()];
 }

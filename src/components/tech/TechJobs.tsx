@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ChevronRight, ClipboardList, MapPin, RefreshCw } from "lucide-react";
+import { ChevronRight, ClipboardList, MapPin, Phone, RefreshCw } from "lucide-react";
 import type { TechJob } from "@/lib/tech/types";
 
 const TZ = "America/Chicago";
@@ -113,28 +113,7 @@ export function TechJobs({ name }: { name: string }) {
           <h3 className="mb-3 text-xl font-extrabold uppercase tracking-wide">{g.label}</h3>
           <div className="grid gap-4">
             {g.jobs.map((j) => (
-              <Link
-                key={j.jobId}
-                href={`/tech/job/${j.jobId}`}
-                className="block rounded-2xl border-[3px] border-black bg-white p-5 shadow-[5px_5px_0_#000] active:translate-x-[2px] active:translate-y-[2px] active:bg-lime active:shadow-[3px_3px_0_#000]"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="text-lg font-semibold text-neutral-700">
-                      {timeFmt.format(new Date(j.start))} · Job #{j.jobNumber}
-                    </div>
-                    <div className="mt-1 text-2xl font-bold leading-tight">{j.customer}</div>
-                    {(j.address || j.city) && (
-                      <div className="mt-1 flex items-center gap-1.5 text-lg">
-                        <MapPin className="h-5 w-5 shrink-0" /> {[j.address, j.city].filter(Boolean).join(", ")}
-                      </div>
-                    )}
-                    {j.jobType && <div className="mt-1 text-lg text-neutral-700">{j.jobType}</div>}
-                  </div>
-                  <ChevronRight className="mt-6 h-9 w-9 shrink-0" />
-                </div>
-                <div className="mt-4 rounded-xl bg-lime px-4 py-3 text-center text-xl font-bold">Open invoice</div>
-              </Link>
+              <JobCard key={j.jobId} job={j} />
             ))}
           </div>
         </section>
@@ -144,5 +123,50 @@ export function TechJobs({ name }: { name: string }) {
         Sign out
       </button>
     </main>
+  );
+}
+
+function JobCard({ job: j }: { job: TechJob }) {
+  const [open, setOpen] = useState(false);
+  const place = [j.address, j.city, j.state].filter(Boolean).join(", ");
+  const long = j.summary.length > 170;
+  const action = "flex min-h-14 flex-1 items-center justify-center gap-2 rounded-xl border-[3px] border-black bg-white px-3 text-lg font-bold active:bg-lime";
+  return (
+    <article className="rounded-2xl border-[3px] border-black bg-white p-5 shadow-[5px_5px_0_#000]">
+      <div className="text-lg font-semibold text-neutral-700">
+        {timeFmt.format(new Date(j.start))} · Job #{j.jobNumber}
+      </div>
+      <h4 className="mt-1 break-words text-2xl font-bold leading-tight">{j.customer}</h4>
+      {place && <div className="mt-1 text-lg">{place}</div>}
+      {j.jobType && <div className="mt-1 text-lg text-neutral-700">{j.jobType}</div>}
+      {j.summary && (
+        <div className="mt-3 rounded-xl bg-neutral-100 p-3 text-lg">
+          <div className="font-bold">Job notes</div>
+          <p className="break-words">{long && !open ? `${j.summary.slice(0, 160).trimEnd()}…` : j.summary}</p>
+          {long && (
+            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="min-h-12 font-bold underline underline-offset-4">
+              {open ? "Show less" : "Show all"}
+            </button>
+          )}
+        </div>
+      )}
+      {(j.address || j.phone) && (
+        <div className="mt-4 flex gap-3">
+          {j.address && (
+            <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place)}`} target="_blank" rel="noopener noreferrer" className={action}>
+              <MapPin className="h-6 w-6 shrink-0" /> Directions
+            </a>
+          )}
+          {j.phone && (
+            <a href={`tel:${j.phone.replace(/[^\d+]/g, "")}`} aria-label={`Call ${j.customer}`} className={action}>
+              <Phone className="h-6 w-6 shrink-0" /> Call
+            </a>
+          )}
+        </div>
+      )}
+      <Link href={`/tech/job/${j.jobId}`} className="mt-3 flex min-h-14 items-center justify-center rounded-xl border-[3px] border-black bg-lime px-4 text-xl font-bold active:bg-white">
+        Open job and invoice
+      </Link>
+    </article>
   );
 }

@@ -1,7 +1,7 @@
 // ServiceTitan reads/writes for the tech invoicing tool. A tech only ever sees jobs they are assigned to.
 import { stFetch } from "@/lib/servicetitan";
 import { pricebookIndex } from "./pricebook";
-import type { EstimateItem, InvoiceLine, SaveRequest, TechInvoice, TechJob } from "./types";
+import { WRAP_UP_ITEMS, type EstimateItem, type InvoiceLine, type SaveRequest, type TechInvoice, type TechJob, type WrapUpRequest } from "./types";
 import { ST_TECHNICIANS } from "./roster";
 
 const TECH_NAMES = new Map(ST_TECHNICIANS.map((t) => [t.id, t.name]));
@@ -51,6 +51,22 @@ async function jobTypeNames(): Promise<Map<number, string>> {
   }
   jobTypeCache = { at: Date.now(), map };
   return map;
+}
+
+/** Best number for the visit: the location's own contact first, then the customer's. Empty if there isn't one. */
+async function contactPhone(locationId: number | undefined, customerId: number): Promise<string> {
+  const paths = [locationId ? `locations/${locationId}` : "", `customers/${customerId}`].filter(Boolean);
+  for (const path of paths) {
+    try {
+      const res = await stFetch<Page<{ type?: string; value?: string; active?: boolean }>>(`/crm/v2/tenant/{tenant}/${path}/contacts?pageSize=50`);
+      const phones = (res.data ?? []).filter((c) => c.active !== false && /phone/i.test(c.type ?? "") && (c.value ?? "").replace(/\D/g, "").length >= 10);
+      const best = phones.find((c) => /mobile/i.test(c.type ?? "")) ?? phones[0];
+      if (best?.value) return best.value.trim();
+    } catch (err) {
+      console.error("[tech] contact read failed:", (err as Error).message);
+    }
+  }
+  return "";
 }
 
 /** Visits assigned to this tech from 7 days ago through tomorrow, newest-relevant first. */
@@ -106,13 +122,13 @@ export async function getTechJobs(stTechId: number): Promise<TechJob[]> {
       return m;
     })(),
     (async () => {
-      const m = new Map<number, { street: string; city: string }>();
+      const m = new Map<number, { street: string; city: string; state: string }>();
       for (let i = 0; i < locIds.length; i += 50) {
         try {
-          const r = await stFetch<Page<{ id: number; address?: { street?: string; city?: string } }>>(
+          const r = await stFetch<Page<{ id: number; address?: { street?: string; city?: string; state?: string } }>>(
             `/crm/v2/tenant/{tenant}/locations?ids=${locIds.slice(i, i + 50).join(",")}&active=Any&pageSize=50`,
           );
-          for (const l of r.data ?? []) m.set(l.id, { street: l.address?.street ?? "", city: l.address?.city ?? "" });
+          for (const l of r.data ?? []) m.set(l.id, { street: l.address?.street ?? "", city: l.address?.city ?? "", state: l.address?.state ?? "" });
         } catch {
           /* optional */
         }
@@ -135,14 +151,25 @@ export async function getTechJobs(stTechId: number): Promise<TechJob[]> {
       customer: customers.get(j.customerId) ?? "Customer",
       address: loc?.street ?? "",
       city: loc?.city ?? "",
+      state: loc?.state ?? "",
+      phone: "",
       jobType: types.get(j.jobTypeId ?? 0) ?? "",
-      summary: strip(j.summary).slice(0, 160),
+      summary: strip(j.summary).slice(0, 1200),
       status: j.jobStatus ?? "",
     });
   }
   // Today's visits first (in time order), then the rest newest first.
   const dayKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date(iso));
   const today = dayKey(new Date().toISOString());
+  const tomorrow = dayKey(new Date(now + DAY).toISOString());
+  await Promise.all(
+    out
+      .filter((j) => [today, tomorrow].includes(dayKey(j.start)))
+      .map(async (j) => {
+        const st = jobs.get(j.jobId);
+        if (st) j.phone = await contactPhone(st.locationId, st.customerId);
+      }),
+  );
   return out.sort((x, y) => {
     const xt = dayKey(x.start) === today ? 0 : 1;
     const yt = dayKey(y.start) === today ? 0 : 1;
@@ -343,6 +370,26 @@ export async function noteInvoiceActivity(jobId: number, techName: string, activ
     console.error("[tech] couldn't add invoice activity note:", (err as Error).message);
     return false;
   }
+}
+
+/** Saves the tech's "Before you leave" checklist as an office-only note on the job. Throws if it can't be saved. */
+export async function saveWrapUp(req: WrapUpRequest, techName: string): Promise<void> {
+  const inv = await findInvoice(req.jobId);
+  const total = round2((inv?.items ?? []).reduce((s, i) => s + num(i.quantity) * num(i.price), 0));
+  const zeroReason = req.zeroReason.trim();
+  const timeReason = req.timeReason.trim();
+  if (total <= 0 && zeroReason.length < 3) throw new SaveError("This invoice is $0. Add what's missing and save it, or type why it should be $0.");
+  if (req.time !== "on" && timeReason.length < 3) throw new SaveError("Type a quick reason for the time.");
+  const done = new Set(req.done);
+  const missed = WRAP_UP_ITEMS.filter((i) => !done.has(i.key));
+  const time = { on: "Time: about what was planned", long: "RAN LONG", short: "RAN SHORT" }[req.time];
+  const text = [
+    `JOB WRAP-UP by ${techName}:`,
+    `- ${time}${req.time !== "on" ? `. Reason: ${timeReason}` : ""}`,
+    `- Invoice before tax: $${total.toFixed(2)}${total <= 0 ? `. Why it's $0: ${zeroReason}` : ""}`,
+    missed.length ? `- NOT CHECKED OFF: ${missed.map((i) => i.label).join("; ")}` : "- Everything on the checklist is done",
+  ].join("\n");
+  await stFetch(`/jpm/v2/tenant/{tenant}/jobs/${req.jobId}/notes`, { method: "POST", body: JSON.stringify({ text: text.slice(0, 3900), pinToTop: false }) });
 }
 
 /** Leaves an internal note on the job (office only, not the customer) for every price change. */
