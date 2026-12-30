@@ -6,7 +6,7 @@ import { useClock } from "./useClock";
 
 const btn = "min-h-16 w-full rounded-2xl border-[3px] border-black px-3 text-xl font-extrabold disabled:opacity-50";
 
-/** On my way, Start job, Finish job. Needs the website clock. */
+/** Dispatch, Arrive, Done: the same words ServiceTitan uses. Needs the website clock. */
 export function JobTimer({ jobId }: { jobId: number }) {
   const { view, error, busy, elapsed, send, reload } = useClock();
   if (!view && error)
@@ -34,10 +34,10 @@ export function JobTimer({ jobId }: { jobId: number }) {
       <div className="text-lg" role="status">
         {mine?.start != null && (
           <p>
-            Started {clock(mine.start)} · <b className="tabular-nums">{hoursText(min(mine.start, now))}</b>
+            Arrived {clock(mine.start)} · <b className="tabular-nums">{hoursText(min(mine.start, now))}</b>
           </p>
         )}
-        {mine && mine.start === null && <p>On the way since {clock(mine.enroute ?? now)}</p>}
+        {mine && mine.start === null && <p>Dispatched at {clock(mine.enroute ?? now)}</p>}
         {done.map((j) => (
           <p key={j.id}>
             {clock(j.start as number)} to {clock(j.end as number)} · {hoursText(j.minutes)}
@@ -66,19 +66,19 @@ export function JobTimer({ jobId }: { jobId: number }) {
           </Link>
           .
           <button type="button" disabled={waiting} onClick={() => go("job-finish", other.jobId)} className={`${btn} mt-3 bg-white`}>
-            {busy === "job-finish" ? "Saving…" : other.start === null ? "I'm not going there" : `Finish ${other.customer} now`}
+            {busy === "job-finish" ? "Saving…" : other.start === null ? "I'm not going there" : `Done with ${other.customer}`}
           </button>
         </div>
       ) : (
         <div className="mt-3 grid gap-3">
           {!mine && (
             <button type="button" disabled={waiting} onClick={() => go("job-enroute")} className={`${btn} bg-white`}>
-              {busy === "job-enroute" ? "Saving…" : "On my way"}
+              {busy === "job-enroute" ? "Saving…" : "Dispatch"}
             </button>
           )}
           {(!mine || mine.start === null) && (
             <button type="button" disabled={waiting} onClick={() => go("job-start")} className={`${btn} bg-lime`}>
-              {busy === "job-start" ? "Saving…" : done.length ? "Start again" : "Start job"}
+              {busy === "job-start" ? "Saving…" : done.length ? "Arrive again" : "Arrive"}
             </button>
           )}
           {mine && mine.start === null && (
@@ -88,7 +88,7 @@ export function JobTimer({ jobId }: { jobId: number }) {
           )}
           {mine?.start != null && (
             <button type="button" disabled={waiting} onClick={() => go("job-finish")} className={`${btn} bg-black text-white`}>
-              {busy === "job-finish" ? "Saving…" : "Finish job"}
+              {busy === "job-finish" ? "Saving…" : "Done"}
             </button>
           )}
         </div>

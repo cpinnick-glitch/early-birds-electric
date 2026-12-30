@@ -77,7 +77,7 @@ export function TimeClock() {
           </span>
           {working && (
             <button type="button" disabled={waiting} onClick={() => view.job && void send("job-finish", { jobId: view.job.jobId })} className="min-h-12 rounded-xl border-[3px] border-black bg-white px-3 font-bold disabled:opacity-50">
-              {busy === "job-finish" ? "Saving…" : view.job.start === null ? "Not going" : "Finish job"}
+              {busy === "job-finish" ? "Saving…" : view.job.start === null ? "Not going" : "Done with job"}
             </button>
           )}
         </div>

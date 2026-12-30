@@ -167,19 +167,19 @@ export function applyAction(w: Week, action: Action, now: number, requestId: str
   if (action === "job-finish") {
     if (!mine) throw new ClockError("This job isn't running.");
     mine.end = now;
-    return done(date, mine.start === null ? `Stopped heading to job #${mine.jobNumber}` : `Finished job #${mine.jobNumber}`);
+    return done(date, mine.start === null ? `Not going to job #${mine.jobNumber}` : `Done with job #${mine.jobNumber}`);
   }
-  if (current && !mine) throw new ClockError(`Finish ${current.customer} (job #${current.jobNumber}) first.`);
+  if (current && !mine) throw new ClockError(`Tap Done on ${current.customer} (job #${current.jobNumber}) first.`);
   if (action === "job-enroute") {
-    if (mine) throw new ClockError(mine.start === null ? "You're already on the way." : "You already started this job.");
+    if (mine) throw new ClockError(mine.start === null ? "You're already dispatched to this job." : "You already arrived at this job.");
     day.jobs.push({ id: requestId, ...job, enroute: now, start: null, end: null });
-    return done(date, `On the way to job #${job.jobNumber}`);
+    return done(date, `Dispatched to job #${job.jobNumber}`);
   }
   if (mine) {
-    if (mine.start !== null) throw new ClockError("You already started this job.");
+    if (mine.start !== null) throw new ClockError("You already arrived at this job.");
     mine.start = now;
   } else day.jobs.push({ id: requestId, ...job, enroute: null, start: now, end: null });
-  return done(date, `Started job #${job.jobNumber}`);
+  return done(date, `Arrived at job #${job.jobNumber}`);
 }
 
 export function addFixRequest(w: Week, date: string, text: string, now: number, requestId: string): boolean {
