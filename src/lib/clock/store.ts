@@ -171,3 +171,25 @@ export async function markAlerted(x: LongShift): Promise<void> {
     if (s) s.alerted = Date.now();
   });
 }
+
+/** Open fix requests from the last five weeks whose email to the office hasn't gone out. */
+export async function unsentRequests(now = Date.now()): Promise<{ username: string; name: string; email?: string; date: string; id: string; text: string }[]> {
+  const week = weekStartOf(dayOf(now));
+  const [{ people }, techs] = await Promise.all([getTimesheets([0, 1, 2, 3, 4, 5].map((n) => addDays(week, -7 * n))), listTechs(true)]);
+  return people.flatMap((p) =>
+    p.weeks.flatMap((w) =>
+      Object.entries(w.days).flatMap(([date, d]) =>
+        d.requests.filter((r) => !r.done && !r.emailed).map((r) => ({ username: p.username, name: p.name, email: techs.find((t) => t.username === p.username)?.email, date, id: r.id, text: r.text })),
+      ),
+    ),
+  );
+}
+
+export async function markRequestEmailed(username: string, date: string, id: string): Promise<void> {
+  const weekStart = weekStartOf(date);
+  await updateJson(weekPath(username, weekStart), () => emptyWeek(username, "", weekStart), (w) => {
+    const r = w.days[date]?.requests.find((x) => x.id === id);
+    if (!r) throw new Error("storage hasn't caught up");
+    r.emailed = Date.now();
+  });
+}

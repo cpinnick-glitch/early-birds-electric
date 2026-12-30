@@ -5,7 +5,7 @@ export type Meal = { start: number; end: number | null };
 /** `alerted` is when the office was emailed that this shift is still open after 12 hours. */
 export type Shift = { id: string; in: number; out: number | null; meals: Meal[]; alerted?: number };
 export type JobTime = { id: string; jobId: number; jobNumber: string; customer: string; enroute: number | null; start: number | null; end: number | null };
-export type FixRequest = { id: string; at: number; text: string; done: { at: number; by: string } | null };
+export type FixRequest = { id: string; at: number; text: string; done: { at: number; by: string } | null; emailed?: number };
 export type Day = { shifts: Shift[]; jobs: JobTime[]; requests: FixRequest[] };
 export type LogEntry = { at: number; by: string; role: "tech" | "office"; date: string; what: string; reason?: string };
 export type Week = { v: 1; rev: number; username: string; name: string; weekStart: string; days: Record<string, Day>; log: LogEntry[]; seen: string[] };

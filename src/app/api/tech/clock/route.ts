@@ -1,4 +1,6 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, after, type NextRequest } from "next/server";
+import { emailFixRequest } from "@/lib/clock/alerts";
+import { listTechs } from "@/lib/tech/store";
 import { getTechSession, type TechSession } from "@/lib/tech/auth";
 import { getTechInvoice, techOwnsJob } from "@/lib/tech/servicetitan";
 import { ACTIONS, ClockError, dayFlags, jobMinutes, openJob, openMeal, paidMinutes, weekTotals, type Action, type JobRef, type Week } from "@/lib/clock/rules";
@@ -75,7 +77,20 @@ export async function POST(req: NextRequest) {
       const today = dayOf(Date.now());
       if (!isDate(raw.date) || raw.date > today || raw.date < addDays(today, -35)) return fail("Pick a day in the last 5 weeks.", 400);
       if (what.length < 5) return fail("Say what needs to be fixed.", 400);
-      return NextResponse.json(await view(s, await askForFix(s, raw.date, what, requestId)), { headers: NO_STORE });
+      const date = raw.date;
+      const week = await askForFix(s, date, what, requestId);
+      const saved = week.days[date]?.requests.find((r) => r.id === requestId);
+      // The email goes out after the phone gets its answer. If it fails, the evening check sends it.
+      if (saved && !saved.emailed)
+        after(async () => {
+          try {
+            const email = (await listTechs()).find((t) => t.username === s.username)?.email;
+            await emailFixRequest({ username: s.username, name: s.name, email, date, id: requestId, text: saved.text });
+          } catch (err) {
+            console.error("[clock] fix request email failed:", (err as Error).message);
+          }
+        });
+      return NextResponse.json(await view(s, week), { headers: NO_STORE });
     } else {
       const action = raw.action as Action;
       if (!ACTIONS.includes(action)) return fail("Something went wrong. Reload the page.", 400);
