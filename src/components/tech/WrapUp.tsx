@@ -68,7 +68,7 @@ export function WrapUp({ jobId, total, dirty, plannedHours }: { jobId: number; t
       if (!res.ok) throw new Error(data.error ?? "That didn't send. Try again.");
       store({ ...s, sentAt: Date.now() });
     } catch (e) {
-      setError((e as Error).message || "That didn't send. Check your signal and try again.");
+      setError((!(e instanceof TypeError) && (e as Error).message) || "That didn't send. Check your signal and try again.");
     } finally {
       setSending(false);
     }

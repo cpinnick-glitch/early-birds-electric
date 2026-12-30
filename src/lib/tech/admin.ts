@@ -13,6 +13,7 @@ import {
   usernameFor,
   type TechRecord,
 } from "./store";
+import { usernamesWithHours } from "@/lib/clock/store";
 
 const SITE = "https://earlybirdselectric.com";
 const FROM = "Early Birds Electric <estimates@earlybirdselectric.com>";
@@ -56,6 +57,7 @@ export async function upsertTech(input: { name: string; email: string; stTechId:
   if (name.length < 2) throw new AdminError("Enter the tech's name.");
   if (!EMAIL_RE.test(email)) throw new AdminError("That email doesn't look right.");
   if (!(stTechId > 0)) throw new AdminError("Pick the tech's ServiceTitan name.");
+  const hoursTaken = await usernamesWithHours(stTechId);
   return updateTechs((techs) => {
     const now = new Date().toISOString();
     const existing = techs.find((t) => t.stTechId === stTechId);
@@ -66,7 +68,7 @@ export async function upsertTech(input: { name: string; email: string; stTechId:
       return summarize(existing);
     }
     const t: TechRecord = {
-      username: usernameFor(name, techs.map((x) => x.username)),
+      username: usernameFor(name, [...techs.map((x) => x.username), ...hoursTaken]),
       name,
       email,
       stTechId,

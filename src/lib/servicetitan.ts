@@ -67,6 +67,21 @@ export async function stFetch<T>(path: string, init: RequestInit = {}): Promise<
   return (text ? JSON.parse(text) : {}) as T;
 }
 
+/** Sends a file to ServiceTitan. The file only passes through; nothing is kept here. */
+export async function stUpload(path: string, file: Blob, fileName: string): Promise<void> {
+  const token = await getToken();
+  const form = new FormData();
+  form.append("file", file, fileName);
+  const res = await fetch(`${API_BASE}${path.replace("{tenant}", env("ST_TENANT_ID"))}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "ST-App-Key": env("ST_APP_KEY") },
+    body: form,
+    cache: "no-store",
+    signal: AbortSignal.timeout(40_000),
+  });
+  if (!res.ok) throw new Error(`ServiceTitan upload ${path} failed (${res.status}): ${(await res.text()).slice(0, 300)}`);
+}
+
 // ---------- Bookings (Scheduling) ----------
 
 export type BookingInput = {

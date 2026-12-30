@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { Calculator, CalendarDays, ExternalLink, LogOut, Phone, RefreshCw, ShieldCheck } from "lucide-react";
+import { Calculator, CalendarDays, Clock, ExternalLink, LogOut, Phone, RefreshCw, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import type { DashboardPayload } from "@/app/api/owner/data/route";
 import type { RangeKey } from "@/lib/owner/dates";
@@ -175,6 +175,13 @@ export function Dashboard({ name }: { name: string }) {
               >
                 <Calculator className="w-4 h-4" />
                 <span className="hidden sm:inline">Estimate calculator</span>
+              </Link>
+              <Link
+                href="/owner/timesheet"
+                className="inline-flex items-center gap-2 rounded-lg border border-grey-500 px-3 py-2 text-sm font-semibold text-slate-200 hover:border-electric-500 hover:text-white"
+              >
+                <Clock className="w-4 h-4" />
+                <span className="hidden sm:inline">Timesheets</span>
               </Link>
               <button
                 onClick={() => load({ refresh: true })}

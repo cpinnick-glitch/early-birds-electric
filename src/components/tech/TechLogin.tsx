@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { photosWaiting } from "./photoStore";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { Delete } from "lucide-react";
@@ -9,6 +11,7 @@ const PIN_LENGTH = 4;
 type RosterTech = { username: string; name: string; hasPin: boolean };
 
 export function TechLogin({ roster, configured }: { roster: RosterTech[]; configured: boolean }) {
+  const router = useRouter();
   const [who, setWho] = useState<RosterTech | null>(null);
   const [linkMsg, setLinkMsg] = useState("");
   const [linkBusy, setLinkBusy] = useState(false);
@@ -51,14 +54,16 @@ export function TechLogin({ roster, configured }: { roster: RosterTech[]; config
           setBusy(false);
           return;
         }
-        window.location.reload();
+        // A reload would drop photos that are still waiting, so keep the page when there are any.
+        if (photosWaiting()) router.refresh();
+        else window.location.reload();
       } catch {
         setError("No signal? Check your connection and try again.");
         setPin("");
         setBusy(false);
       }
     },
-    [who],
+    [who, router],
   );
 
   const press = useCallback(

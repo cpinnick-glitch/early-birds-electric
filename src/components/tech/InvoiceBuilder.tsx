@@ -5,6 +5,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Check, ChevronRight, ClipboardList, Lock, Minus, Plus, Search, Trash2, X } from "lucide-react";
 import type { Coverage, EstimateItem, InvoiceLine, PbItem, Pricebook, SaveLine, TechInvoice } from "@/lib/tech/types";
 import { indexItems, search, type Indexed } from "./search";
+import { JobPhotos } from "./JobPhotos";
+import { JobTimer } from "./JobTimer";
+import { SignaturePad } from "./SignaturePad";
 import { WrapUp } from "./WrapUp";
 
 type Line = {
@@ -82,7 +85,7 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
         } else setPbError(true);
       }
     } catch (e) {
-      setLoadError((e as Error).message || "Couldn't load the invoice. Check your signal and try again.");
+      setLoadError((!(e instanceof TypeError) && (e as Error).message) || "Couldn't load the invoice. Check your signal and try again.");
     }
   }, [jobId, pb]);
 
@@ -192,7 +195,7 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
       setSavedAt(Date.now());
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (e) {
-      setSaveError((e as Error).message || "Saving didn't work. Check your signal and try again.");
+      setSaveError((!(e instanceof TypeError) && (e as Error).message) || "Saving didn't work. Check your signal and try again.");
     } finally {
       setSaving(false);
     }
@@ -223,6 +226,8 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
         <div className="text-lg font-semibold text-neutral-700">Job #{invoice.jobNumber}</div>
         <h1 className="text-3xl font-bold leading-tight">{invoice.customer || "Invoice"}</h1>
       </div>
+
+      <JobTimer jobId={jobId} />
 
       {locked && (
         <p className="mt-4 flex gap-3 rounded-xl border-[3px] border-black bg-amber-100 p-4 text-xl font-semibold">
@@ -283,9 +288,9 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
                 </div>
               )}
 
-              <div className="mt-4 flex items-center justify-between gap-3">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <QtyStepper value={l.qty} disabled={!editable(l)} onChange={(q) => setQty(l.key, q)} />
-                <div className="text-right">
+                <div className="ml-auto text-right">
                   <div className="text-2xl font-extrabold tabular-nums">{money(l.qty * l.price)}</div>
                   <div className="text-base text-neutral-700 tabular-nums">{money(l.price)} each</div>
                 </div>
@@ -322,6 +327,8 @@ export function InvoiceBuilder({ jobId, techName }: { jobId: number; techName: s
         </button>
       )}
 
+      <JobPhotos jobId={jobId} />
+      <SignaturePad jobId={jobId} jobNumber={invoice.jobNumber} customer={invoice.customer} total={invoice.total} dirty={dirty} />
       <WrapUp
         jobId={jobId}
         total={total}

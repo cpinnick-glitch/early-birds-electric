@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ChevronRight, ClipboardList, MapPin, Phone, RefreshCw } from "lucide-react";
 import type { TechJob } from "@/lib/tech/types";
+import { TimeClock } from "./TimeClock";
 
 const TZ = "America/Chicago";
 const dayFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long", month: "short", day: "numeric" });
@@ -30,6 +31,7 @@ export function TechJobs({ name }: { name: string }) {
   const [jobs, setJobs] = useState<TechJob[] | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [refreshes, setRefreshes] = useState(0);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -44,7 +46,7 @@ export function TechJobs({ name }: { name: string }) {
       if (!res.ok) throw new Error(data.error ?? "Couldn't load your jobs.");
       setJobs(data.jobs ?? []);
     } catch (e) {
-      setError((e as Error).message || "Couldn't load your jobs. Check your signal and try again.");
+      setError((!(e instanceof TypeError) && (e as Error).message) || "Couldn't load your jobs. Check your signal and try again.");
     } finally {
       setLoading(false);
     }
@@ -73,13 +75,18 @@ export function TechJobs({ name }: { name: string }) {
         </div>
         <button
           type="button"
-          onClick={() => void load()}
+          onClick={() => {
+            setRefreshes(refreshes + 1);
+            void load();
+          }}
           disabled={loading}
           className="flex min-h-14 items-center gap-2 rounded-xl border-[3px] border-black px-4 text-lg font-bold active:bg-lime disabled:opacity-50"
         >
           <RefreshCw className={`h-6 w-6 ${loading ? "animate-spin" : ""}`} /> Refresh
         </button>
       </div>
+
+      <TimeClock key={refreshes} />
 
       <Link
         href="/tech/inventory"

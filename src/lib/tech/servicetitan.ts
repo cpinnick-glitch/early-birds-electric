@@ -411,3 +411,14 @@ export async function notePriceChanges(
     return false;
   }
 }
+
+/** Office-only note on a job. False if ServiceTitan didn't take it. */
+export async function addJobNote(jobId: number, text: string): Promise<boolean> {
+  try {
+    await stFetch(`/jpm/v2/tenant/{tenant}/jobs/${jobId}/notes`, { method: "POST", body: JSON.stringify({ text: text.slice(0, 3900), pinToTop: false }) });
+    return true;
+  } catch (err) {
+    console.error("[tech] couldn't add a job note:", (err as Error).message);
+    return false;
+  }
+}

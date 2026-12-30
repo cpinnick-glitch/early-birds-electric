@@ -9,7 +9,7 @@
 // Env vars: BLOB_READ_WRITE_TOKEN (added when the store was connected), TECH_PIN_KEY (sensitive, random).
 // Every change is a read-modify-write guarded by the file's ETag, so two saves can't overwrite each other.
 import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync } from "node:crypto";
-import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
+import { isSaveConflict, readJson, writePrivate } from "@/lib/blob";
 
 const FILE = "tech/accounts.json";
 
@@ -42,13 +42,9 @@ export function isStoreConfigured(): boolean {
 }
 
 async function readFile(): Promise<{ techs: TechRecord[]; etag: string | null }> {
-  const res = await get(FILE, { access: "private", useCache: false });
-  if (!res || res.statusCode !== 200) return { techs: [], etag: null };
-  const text = await new Response(res.stream).text();
-  const parsed = JSON.parse(text) as FileShape;
-  // Reads can come back compressed with a "weak" tag (W/"..."); saves need the plain tag.
-  const etag = res.blob.etag ? res.blob.etag.replace(/^W\//, "") : null;
-  return { techs: Array.isArray(parsed.techs) ? parsed.techs : [], etag };
+  const res = await readJson<FileShape>(FILE);
+  if (!res) return { techs: [], etag: null };
+  return { techs: Array.isArray(res.data.techs) ? res.data.techs : [], etag: res.etag };
 }
 
 export async function listTechs(fresh = false): Promise<TechRecord[]> {
@@ -74,18 +70,15 @@ export async function updateTechs<T>(change: (techs: TechRecord[]) => T): Promis
     const result = change(techs);
     const body = JSON.stringify({ version: 1, techs } satisfies FileShape, null, 2);
     try {
-      await put(FILE, body, {
-        access: "private",
+      await writePrivate(FILE, body, {
         contentType: "application/json",
-        addRandomSuffix: false,
         cacheControlMaxAge: 60,
         ...(etag ? { ifMatch: etag } : { allowOverwrite: false }),
       });
       cache = { at: Date.now(), techs };
       return result;
     } catch (err) {
-      const conflict = err instanceof BlobPreconditionFailedError || /already exists/i.test((err as Error).message);
-      if (!conflict || attempt === waits.length) throw err;
+      if (!isSaveConflict(err) || attempt === waits.length) throw err;
       await new Promise((r) => setTimeout(r, waits[attempt]));
     }
   }
