@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AlertTriangle, Clock } from "lucide-react";
 import type { ClockView } from "@/lib/clock/view";
 import { addDays, clock, hoursText } from "@/lib/clock/time";
+import { OVER_12 } from "@/lib/clock/rules";
 import { useClock } from "./useClock";
 
 const dayFmt = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "long", month: "short", day: "numeric" });
@@ -82,7 +83,8 @@ export function TimeClock() {
         </div>
       )}
       {view.status === "in" && view.meals.length === 0 && paid >= 330 && <p className="mt-3 rounded-xl bg-amber-100 p-3 text-lg font-semibold">No meal logged yet today.</p>}
-      {view.status === "meal" && mealMin < 30 && <p className="mt-3 rounded-xl bg-neutral-100 p-3 text-lg">A meal under 30 minutes stays on the clock, and the office will see it.</p>}
+      {view.status === "meal" && <p className="mt-3 rounded-xl bg-neutral-100 p-3 text-lg">You&apos;re off the clock. Tap End meal when you&apos;re back to work.</p>}
+      {view.flags.includes(OVER_12) && <p className="mt-3 rounded-xl bg-amber-100 p-3 text-lg font-semibold">You&apos;ve been clocked in over 12 hours. If you already quit for the day, clock out and tell the office what time you left.</p>}
 
       {error && (
         <p className="mt-3 rounded-xl border-[3px] border-black bg-red-100 p-3 text-lg font-semibold" role="alert">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ChevronRight, ClipboardList, MapPin, Phone, RefreshCw } from "lucide-react";
 import type { TechJob } from "@/lib/tech/types";
+import { AddToHome } from "./AddToHome";
 import { TimeClock } from "./TimeClock";
 
 const TZ = "America/Chicago";
@@ -125,6 +126,8 @@ export function TechJobs({ name }: { name: string }) {
           </div>
         </section>
       ))}
+
+      <AddToHome />
 
       <button type="button" onClick={() => void signOut()} className="mt-12 text-lg font-semibold underline underline-offset-4">
         Sign out

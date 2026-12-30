@@ -2,7 +2,8 @@
 import { MIN, addDays, centralOffset, centralTimes, clock, dayOf, hm, weekStartOf } from "./time";
 
 export type Meal = { start: number; end: number | null };
-export type Shift = { id: string; in: number; out: number | null; meals: Meal[] };
+/** `alerted` is when the office was emailed that this shift is still open after 12 hours. */
+export type Shift = { id: string; in: number; out: number | null; meals: Meal[]; alerted?: number };
 export type JobTime = { id: string; jobId: number; jobNumber: string; customer: string; enroute: number | null; start: number | null; end: number | null };
 export type FixRequest = { id: string; at: number; text: string; done: { at: number; by: string } | null };
 export type Day = { shifts: Shift[]; jobs: JobTime[]; requests: FixRequest[] };
@@ -15,9 +16,9 @@ export type JobRef = { jobId: number; jobNumber: string; customer: string };
 
 /** A shift still open after this long means someone forgot to clock out. */
 export const STALE_MS = 16 * 60 * MIN;
-/** Meals shorter than this stay on the clock (paid) and are flagged for the office. */
-export const UNPAID_MEAL_MIN = 30;
-/** Longer than a normal 10-hour day plus a meal: worth a look, in case someone tapped out the next morning. */
+/** Meals are never paid. One shorter than this is flagged, because the office may have to treat a short break as paid time. */
+export const SHORT_MEAL_MIN = 30;
+/** Still open after this long: the office gets a flag and an email. A finished shift this long is flagged too. */
 export const LONG_SHIFT_MIN = 12 * 60;
 export const OVERTIME_AFTER_MIN = 40 * 60;
 
@@ -39,9 +40,7 @@ export function paidMinutes(s: Shift, now?: number): number {
   if (end === undefined) return 0;
   let ms = end - s.in;
   for (const m of s.meals) {
-    const stop = Math.min(m.end ?? end, end);
-    // A meal that's still going is off the clock on screen; if it ends short it goes back on.
-    if (m.end === null || mealMin(m, end) >= UNPAID_MEAL_MIN) ms -= Math.max(0, stop - m.start);
+    ms -= Math.max(0, Math.min(m.end ?? end, end) - m.start);
   }
   return Math.max(0, Math.round(ms / MIN));
 }
@@ -56,14 +55,16 @@ export function jobMinutes(j: JobTime, day: Day, now?: number): number {
   return Math.max(0, Math.round(ms / MIN));
 }
 
+export const OVER_12 = `Clocked in over ${LONG_SHIFT_MIN / 60} hours. Forgot to clock out?`;
+
 export function shiftFlags(date: string, s: Shift, now: number): string[] {
   const flags: string[] = [];
-  if (s.out === null) return now - s.in > STALE_MS ? ["Missing clock-out"] : ["Still on the clock"];
+  if (s.out === null) return now - s.in > STALE_MS ? ["Missing clock-out"] : now - s.in >= LONG_SHIFT_MIN * MIN ? [OVER_12] : ["Still on the clock"];
   if (s.out - s.in > LONG_SHIFT_MIN * MIN) flags.push(`Shift over ${LONG_SHIFT_MIN / 60} hours`);
   if (dayOf(s.out) !== date) flags.push(weekStartOf(dayOf(s.out)) !== weekStartOf(date) ? "Runs into next week (check overtime)" : "Ended after midnight");
   const twice = [s.in, s.out, ...s.meals.flatMap((m) => [m.start, m.end ?? m.start])].some((t) => centralTimes(dayOf(t), hm(t)).length > 1);
   if (twice || centralOffset(s.in) !== centralOffset(s.out)) flags.push("Clocks changed that night");
-  if (s.meals.some((m) => m.end !== null && mealMin(m, 0) < UNPAID_MEAL_MIN)) flags.push(`Meal under ${UNPAID_MEAL_MIN} min (paid)`);
+  if (s.meals.some((m) => m.end !== null && mealMin(m, 0) < SHORT_MEAL_MIN)) flags.push(`Meal under ${SHORT_MEAL_MIN} min`);
   return flags;
 }
 
@@ -248,7 +249,7 @@ export function applyOfficeEdit(w: Week, date: string, input: ShiftInput[], reas
     });
     meals.sort((a, b) => a.start - b.start);
     for (let k = 1; k < meals.length; k++) if ((meals[k - 1].end ?? Infinity) > meals[k].start) throw new ClockError(`${label}The meals overlap.`, 400);
-    return { id: old?.id ?? newId(), in: start, out, meals };
+    return { id: old?.id ?? newId(), in: start, out, meals, ...(out === null && old?.alerted ? { alerted: old.alerted } : {}) };
   });
   next.sort((a, b) => a.in - b.in);
   for (let k = 1; k < next.length; k++) {

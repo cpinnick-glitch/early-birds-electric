@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { AddToHome } from "./AddToHome";
 import { photosWaiting } from "./photoStore";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
@@ -95,8 +96,8 @@ export function TechLogin({ roster, configured }: { roster: RosterTech[]; config
       <div className="flex items-center gap-3">
         <Image src="/eb-logo.png" alt="Early Birds Electric" width={640} height={695} className="h-16 w-auto" priority />
         <div>
-          <div className="font-display text-3xl font-extrabold uppercase leading-none">Tech Invoices</div>
-          <div className="text-base text-neutral-600">Early Birds Electric</div>
+          <div className="font-display text-3xl font-extrabold uppercase leading-none">Early Birds Tech</div>
+          <div className="text-base text-neutral-600">Time clock, jobs and invoices</div>
         </div>
       </div>
 
@@ -124,6 +125,7 @@ export function TechLogin({ roster, configured }: { roster: RosterTech[]; config
               </button>
             ))}
           </div>
+          <AddToHome />
         </>
       ) : !who.hasPin ? (
         <>

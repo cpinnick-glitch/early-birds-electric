@@ -1,6 +1,16 @@
 {
   "crons": [
     { "path": "/api/cron/review-requests", "schedule": "0 23 * * *" },
-    { "path": "/api/cron/indexnow", "schedule": "0 15 * * *" }
+    { "path": "/api/cron/indexnow", "schedule": "0 15 * * *" },
+    { "path": "/api/cron/clock-check/0", "schedule": "0 0 * * *" },
+    { "path": "/api/cron/clock-check/1", "schedule": "0 1 * * *" },
+    { "path": "/api/cron/clock-check/2", "schedule": "0 2 * * *" },
+    { "path": "/api/cron/clock-check/3", "schedule": "0 3 * * *" },
+    { "path": "/api/cron/clock-check/4", "schedule": "0 4 * * *" },
+    { "path": "/api/cron/clock-check/5", "schedule": "0 5 * * *" },
+    { "path": "/api/cron/clock-check/6", "schedule": "0 6 * * *" },
+    { "path": "/api/cron/clock-check/7", "schedule": "0 7 * * *" },
+    { "path": "/api/cron/clock-check/8", "schedule": "0 8 * * *" },
+    { "path": "/api/cron/clock-check/12", "schedule": "0 12 * * *" }
   ]
 }

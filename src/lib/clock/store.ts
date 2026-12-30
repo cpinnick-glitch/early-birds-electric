@@ -1,14 +1,14 @@
 // Saved time clock data (private storage, never in this public repo):
 //   timeclock/settings.json              who is on the website clock
-//   timeclock/<username>/<monday>.json   one person's work week: shifts, meals, job times and every change
+//   timeclock/<username>/<sunday>.json   one person's work week: shifts, meals, job times and every change
 import { randomBytes } from "node:crypto";
 import { readJson, updateJson } from "@/lib/blob";
 import { listTechs } from "@/lib/tech/store";
 import {
-  ClockError, STALE_MS, activeShift, addFixRequest, applyAction, applyOfficeEdit, closeFixRequest, emptyWeek,
+  ClockError, LONG_SHIFT_MIN, STALE_MS, activeShift, addFixRequest, applyAction, applyOfficeEdit, closeFixRequest, emptyWeek,
   type Action, type JobRef, type ShiftInput, type Week,
 } from "./rules";
-import { addDays, clock, dayOf, weekStartOf } from "./time";
+import { MIN, addDays, clock, dayOf, weekStartOf } from "./time";
 
 export type Person = { name: string; stTechId?: number; on: boolean; changedAt: number; by: string };
 export type Settings = { v: 1; people: Record<string, Person>; log: { at: number; by: string; what: string }[] };
@@ -147,4 +147,27 @@ export async function editDay(username: string, date: string, rev: number, shift
 
 export async function finishRequest(username: string, date: string, id: string, by: string): Promise<Week> {
   return officeUpdate(username, date, (w) => closeFixRequest(w, date, id, by, Date.now()));
+}
+
+export type LongShift = { username: string; name: string; weekStart: string; date: string; id: string; in: number };
+
+/** Shifts still open after 12 hours that the office hasn't been emailed about yet. */
+export async function longOpenShifts(now = Date.now()): Promise<LongShift[]> {
+  const week = weekStartOf(dayOf(now));
+  const { people } = await getTimesheets([week, addDays(week, -7)]);
+  return people.flatMap((p) =>
+    p.weeks.flatMap((w) =>
+      Object.entries(w.days).flatMap(([date, d]) =>
+        d.shifts.filter((s) => s.out === null && !s.alerted && now - s.in >= LONG_SHIFT_MIN * MIN).map((s) => ({ username: p.username, name: p.name, weekStart: w.weekStart, date, id: s.id, in: s.in })),
+      ),
+    ),
+  );
+}
+
+/** Remembers that the office was told. The hours don't change, so an open "Fix time" window can still save. */
+export async function markAlerted(x: LongShift): Promise<void> {
+  await updateJson(weekPath(x.username, x.weekStart), () => emptyWeek(x.username, x.name, x.weekStart), (w) => {
+    const s = w.days[x.date]?.shifts.find((q) => q.id === x.id);
+    if (s) s.alerted = Date.now();
+  });
 }

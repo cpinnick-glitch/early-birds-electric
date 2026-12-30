@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, Download } from "lucide-react";
-import { activeShift, dayFlags, emptyDay, jobMinutes, paidMinutes, weekTotals, type Day, type Week } from "@/lib/clock/rules";
+import { OVER_12, activeShift, dayFlags, emptyDay, jobMinutes, paidMinutes, weekTotals, type Day, type Week } from "@/lib/clock/rules";
 import { addDays, clock, dayOf, hm, hoursDecimal, hoursText, weekStartOf } from "@/lib/clock/time";
 import { Badge, Card, Empty, SectionError } from "./ui";
 
@@ -99,7 +99,7 @@ export function Timesheet() {
         <ArrowLeft className="h-5 w-5" /> Dashboard
       </Link>
       <h1 className="mt-2 text-3xl font-bold text-white">Timesheets</h1>
-      <p className="mt-1 text-sm text-slate-400">Hours from the website clock only. Anyone still on the ServiceTitan clock won&apos;t show up here. Weeks run Monday to Sunday.</p>
+      <p className="mt-1 text-sm text-slate-400">Hours from the website clock only. Anyone still on the ServiceTitan clock won&apos;t show up here. Weeks run Sunday to Saturday. Meals aren&apos;t paid.</p>
 
       <div className="mt-5 flex flex-wrap items-center gap-2">
         <button type="button" aria-label="Earlier" className={btn} onClick={() => setWeek(addDays(week, -7))}>
@@ -257,7 +257,7 @@ function PersonCard({ p, data, onEdit, post }: { p: Person; data: Data; onEdit: 
                     {flags.length > 0 && (
                       <div className="mt-1 flex flex-wrap gap-1">
                         {flags.map((f) => (
-                          <Badge key={f} tone={f === "Missing clock-out" ? "red" : "yellow"}>
+                          <Badge key={f} tone={f === "Missing clock-out" || f === OVER_12 ? "red" : "yellow"}>
                             {f}
                           </Badge>
                         ))}

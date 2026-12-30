@@ -27,10 +27,10 @@ export function centralOffset(ms: number): number {
   return Math.round((ms - wall) / (60 * MIN));
 }
 
-/** The Monday that starts the work week. */
+/** The Sunday that starts the work week. */
 export function weekStartOf(date: string): string {
   const dow = new Date(`${date}T12:00:00Z`).getUTCDay(); // 0 = Sunday
-  return addDays(date, -((dow + 6) % 7));
+  return addDays(date, -dow);
 }
 
 /** Central wall-clock time to UTC milliseconds: none if it isn't a real time (including the hour skipped each March), two in the hour that repeats each November. */
