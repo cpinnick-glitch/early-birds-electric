@@ -129,6 +129,19 @@ export default function AboutPage() {
               className="w-full h-auto rounded-xl border border-ink/15"
             />
           </div>
+          <figure className="mt-10 max-w-3xl mx-auto">
+            <Image
+              src="/team/crew-topgolf.jpg"
+              alt="The Early Birds Electric crew at Topgolf for their year-end get-together"
+              width={1600}
+              height={900}
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="w-full h-auto rounded-xl border border-ink/15"
+            />
+            <figcaption className="text-center text-ink/75 text-lg mt-4">
+              Off the clock: our year-end crew day at Topgolf.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
